@@ -7,6 +7,8 @@ Link: https://github.com/alastria/alastria-identity/blob/feature/newIdentityMana
 
 ## Proxy
 
+Link: https://github.com/alastria/alastria-identity/blob/feature/newIdentityManager/contracts/proxy.sol
+
 ## AlastriaAtesttationRegistry
 
 ## AlastriaPublicKeyRegistry
