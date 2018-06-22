@@ -1,3 +1,6 @@
 # Alastria Identity
 The Alastria Identity project is an ongoing inciative to develop the Alastria Identity System to provide the Alastria Network ...
 
+Link to Dropbox info: https://www.dropbox.com/sh/1v60yjr4bbvuok2/AADU_N6Sae0OuqZGf5isoOAQa?dl=0&lst=
+
+Link to taiga board: https://tree.taiga.io/project/marcossanlab-alastria-identity-core-team/
