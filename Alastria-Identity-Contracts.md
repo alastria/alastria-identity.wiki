@@ -11,7 +11,12 @@ Link: https://github.com/alastria/alastria-identity/blob/feature/newIdentityMana
 
 ## AlastriaAtesttationRegistry
 
+Link: https://github.com/alastria/alastria-identity/blob/feature/Registry/contracts/AlastriaAttestationRegistry.sol
+
 ## AlastriaPublicKeyRegistry
 
-## AlastriaClaimRegistry
+Link: https://github.com/alastria/alastria-identity/blob/feature/Registry/contracts/AlastriaPublicKeyRegistry.sol
 
+## AlastriaClaimRegistry (WIP)
+
+Link: 
