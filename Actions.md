@@ -166,9 +166,9 @@ NOTA: Aunque cualquiera pueda registrar una revocación de un testimonio en el r
 
 Para revocar un testimonio, se requiere remitir una transacción al blockchain de Alastria con los siguientes parámetros:
 
-    De: Llave del revocador (emisor/usuario).
-    Para: Registry.
-    Función: revoke (SHA-3 del testimonio)
+* De: Llave del revocador (emisor/usuario).
+* Para: Registry.
+Función: revoke (SHA-3 del testimonio)
 
 Recuperación de claves privadas
 
@@ -179,21 +179,20 @@ Cada clave se troceara en n partes (al menos 3) de forma que se pueda reconstrui
 La recuperación de la clave la iniciará el usuario mediante un dispositivo con la aplicación Alastria instalada en la que se habrá creado el par de claves de dispositivo.
 Proceso
 
-    Identificación ante los sistema tradicionales (off chain) del socio y selección de opción de recuperación de claves Alastria.
-    a. Se genera un token de sesión que permita enlazar esta identificación con el paso siguiente.
-    b. Se entrega el Alastria Id correspondiente al usuario identificado.
-    c. Se solicita al usuario la llave pública de dispositivo.
+Identificación ante los sistema tradicionales (off chain) del socio y selección de opción de recuperación de claves Alastria.
+a. Se genera un token de sesión que permita enlazar esta identificación con el paso siguiente.
+b. Se entrega el Alastria Id correspondiente al usuario identificado.
+c. Se solicita al usuario la llave pública de dispositivo.
 
-    Inicio de la recuperación de clave, enviando al GW los siguientes datos:
-    a. Token de sesión.
-    b. Llave de dispositivo firmada por la clave de dispositivo (en este momento el usuario no tiene la clave personal).
+Inicio de la recuperación de clave, enviando al GW los siguientes datos:
+a. Token de sesión.
+b. Llave de dispositivo firmada por la clave de dispositivo (en este momento el usuario no tiene la clave personal).
 
-    El GW verifica que no haya otro Alastria ID para ese dispositivo (la comprobación se hace sobre la llave de dispositivo) ¿y no haya otro dispositivo asociado a ese Alastria Id?.
+El GW verifica que no haya otro Alastria ID para ese dispositivo (la comprobación se hace sobre la llave de dispositivo) ¿y no haya otro dispositivo asociado a ese Alastria Id?.
 
-    El GW solicita al sistema tradicional la parte de la clave personal Alastria correspondiente al AlastriaId y token de sesión.
+El GW solicita al sistema tradicional la parte de la clave personal Alastria correspondiente al AlastriaId y token de sesión.
 
-    Se repetirá el proceso hasta obtener n-1 claves.
-
-    Con las n-1 partes de recompondrá y descifrará el par de claves.
+Se repetirá el proceso hasta obtener n-1 claves.
+Con las n-1 partes de recompondrá y descifrará el par de claves.
 
 En este punto se podría comprobar que el registro de la clave publica en el registry coincide.
