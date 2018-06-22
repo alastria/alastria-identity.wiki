@@ -1,5 +1,7 @@
 # Alastria Identity
-The Alastria Identity project is an ongoing inciative to develop the Alastria Identity System to provide the Alastria Network ...
+The Alastria Identity project is an ongoing initiative to develop the Alastria Identity System to provide the Alastria Network an identity system.
+
+In the link below you can find more information about the project and the team:
 
 Link to Dropbox info: https://www.dropbox.com/sh/1v60yjr4bbvuok2/AADU_N6Sae0OuqZGf5isoOAQa?dl=0&lst=
 
