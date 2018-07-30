@@ -4,7 +4,8 @@ The Alastria Identity project is an ongoing initiative to develop the Alastria I
 In the links below you can find more information about the Identity project and the team:
 
 ## Most current Alastria ID proposal overview:
-Alastria Id model: https://www.dropbox.com/sh/1v60yjr4bbvuok2/AABX8b4U1cQsEFONzIUS7enxa/Modelo%202018_06?dl=0&lst=
+
+Alastria Id model: https://www.dropbox.com/sh/ctlet9hx1f9n0tv/AAB83MTJtgZLLbVp-7rcBpgNa?dl=0
 
 To understand Alastria Id model and proposal we recommend to read at least main presentation: Alastria_Id_2018_MM_DD_EN.pdf
 
