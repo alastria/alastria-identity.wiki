@@ -19,4 +19,4 @@ Link: https://github.com/alastria/alastria-identity/blob/feature/Registry/contra
 
 ## AlastriaClaimRegistry (WIP)
 
-Link: 
+Link: https://github.com/alastria/alastria-identity/blob/feature/Registry/contracts/AlastriaClaimRegistry.sol
