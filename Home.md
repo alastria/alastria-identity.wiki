@@ -1,5 +1,5 @@
 # Alastria Identity
-The Alastria Identity project is an ongoing initiative to develop the Alastria Identity System to provide the Alastria Network an identity system.
+The Alastria Identity project is an ongoing initiative to develop the Alastria Identity System, in order to provide the Alastria Network a legally binding Identity solution fully compliant with GDPR and based on the Self Sovereign Identity model.
 
 In the links below you can find more information about the Identity project and the team:
 
