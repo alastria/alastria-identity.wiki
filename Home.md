@@ -9,15 +9,18 @@ Alastria Id model: https://www.dropbox.com/sh/ctlet9hx1f9n0tv/AAB83MTJtgZLLbVp-7
 
 To understand Alastria Id model and proposal we recommend to read at least main presentation: Alastria_Id_2018_MM_DD_EN.pdf
 
-### User Experience
-https://www.dropbox.com/sh/6obbuugzny308mx/AAB2RkKYtFf_R9CpuLF5cB8La?dl=0
-
 ### Alastria Id model details
 To get into the details, we recommend to read the document defining Alastria ID related actions, before going deep in all the information, code, test, etc. available on the Git.
 
 https://github.com/alastria/alastria-identity/blob/develop/Docs/Acciones.md
 
-### General Identity info
+## User Experience
+https://www.dropbox.com/sh/6obbuugzny308mx/AAB2RkKYtFf_R9CpuLF5cB8La?dl=0
+
+### Alastria wallet Git
+https://github.com/alastria/alastria-wallet
+
+## General Identity info
 https://www.dropbox.com/sh/1v60yjr4bbvuok2/AADU_N6Sae0OuqZGf5isoOAQa?dl=0&lst=
 
 ## Trello
