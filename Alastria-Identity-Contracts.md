@@ -11,14 +11,14 @@ Each Proxy Contract acts on behalf of the corresponding user, Proxy Contract add
 Link: https://github.com/alastria/alastria-identity/blob/feature/newIdentityManager/contracts/proxy.sol
 
 ## AlastriaAtesttationRegistry
-Holds Attestation State for all the users.  There is a single instance.
+Holds Attestation State for every user.  There is a single instance.
 
 Link: https://github.com/alastria/alastria-identity/blob/feature/Registry/contracts/AlastriaAttestationRegistry.sol
 
 Test: https://github.com/alastria/alastria-identity/blob/feature/Registry/test/AlastriaAttestationRegistry.js
 
 ## AlastriaPublicKeyRegistry
-Holds PublicKey value & state for all the users. There is a single instance.
+Holds PublicKey value & state for every user. There is a single instance.
 
 Link: https://github.com/alastria/alastria-identity/blob/feature/Registry/contracts/AlastriaPublicKeyRegistry.sol
 
