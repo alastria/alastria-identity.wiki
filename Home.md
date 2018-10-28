@@ -18,7 +18,7 @@ https://github.com/alastria/alastria-identity/blob/develop/Docs/Acciones.md
 The Alastria DID Method Specification document describes the Alastria DID Scheme and the Alastria DID Document.
 It also includes the format for Alastria Attestations and Claim Presentations in the current Alastria Testnet, based on Quorum.
 
-https://github.com/alastria/alastria-identity/blob/develop/Docs/Acciones.md
+[Alastria DID Method Specification - Quorum](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification-(Quorum-version))
 
 ## User Experience
 https://www.dropbox.com/sh/6obbuugzny308mx/AAB2RkKYtFf_R9CpuLF5cB8La?dl=0
