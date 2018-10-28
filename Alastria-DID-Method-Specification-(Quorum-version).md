@@ -35,13 +35,13 @@ The approach in Alastria is twofold:
 
 Alastria DIDs have the following format:
 
-<pre>
-did                = "<b>did:ala:</b>" network "<b>:</b>" specific-idstring
+```
+did                = "did:ala:" network ":" specific-idstring
 
-network            = ("<b>quor</b>" / "<b>fabr</b>") "<b>:</b>" net-id
+network            = ("quor" / "fabr") ":" net-id
 
 specific-idstring  = depends on the network, see below
-</pre>
+```
 
 The components specific to the Alastria DID are the following:
 
@@ -92,9 +92,9 @@ For the moment, in Alastria we will not use the "**authentication**" and “**se
 
 As per the  [DID specification](https://w3c-ccg.github.io/did-spec/), Alastria will use the context defined here: [https://w3id.org/did/v1](https://w3id.org/did/v1):
 
-<pre>
-<b>"@context"</b>: "https://w3id.org/did/v1"
-</pre>
+```javascript
+"@context": "https://w3id.org/did/v1"
+```
 
 ### 2.2.3. Public keys
 
@@ -104,7 +104,7 @@ The suggested name is "**_EcdsaKoblitzPublicKey_**" given that Bitcoin and Ether
 
 An example publicKey entry in the DID Document, with a single key, could be:
 
-```json
+```javascript
 ...
 "publicKey": [{
     "id": "did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
@@ -124,7 +124,7 @@ The "id" of the “publicKey” has two components:
 
 ### 2.2.4. A complete example of an Alastria DID Document
 
-```json
+```javascript
 {
   "@context": "https://w3id.org/did/v1",
   "id": "did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
@@ -163,7 +163,7 @@ As mentioned above, we will use the JSON Web Token format to represent a verifia
 
 The header part defines the type of the format (always "JWT"), the signature scheme employed and the id of the public key used to verify the signature.
 
-```json
+```javascript
 {
     "alg": "ES256K",
     "typ": "JWT",
@@ -189,7 +189,7 @@ For some fields of the JWT payload, their names are different than the ones bein
 
 An example payload for an attestation of the name of a natural person is the following:
 
-```json
+```javascript
 {
   "@context": "https://w3id.org/credentials/v1",
   "jti": "https://www.metrovacesa.com/alastria/credentials/3732",
