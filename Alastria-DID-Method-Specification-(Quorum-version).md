@@ -20,9 +20,9 @@ Alastria is technology-agnostic, and the first implementation of the blockchain 
 As described in the [DID specification](https://w3c-ccg.github.io/did-spec/),
 
 > "A DID MUST be persistent and immutable, i.e., bound to an entity once and never changed (forever). **Ideally a DID would be a completely abstract decentralized identifier (like a UUID) that could be bound to multiple underlying distributed ledgers or networks over time**, thus maintaining its persistence independent of any particular ledger or network. However registering the same identifier on multiple ledgers or networks introduces extremely hard entityship and start-of-authority (SOA) problems. It also greatly increases implementation complexity for developers.
-
+>
 > To avoid these issues, it is RECOMMENDED that DID method specifications only produce DIDs and DID methods bound to strong, stable ledgers or networks capable of making the highest level of commitment to persistence of the DID and DID method over time.
-
+>
 > NOTE: Although not included in this version, **future versions of this specification may support a DID Document equivID property to establish verifiable equivalence relations between DID records representing the same identifier** owner on multiple ledgers or networks. Such equivalence relations can produce the practical equivalent of a single persistent abstract DID."
 
 The approach in Alastria is twofold:
@@ -71,7 +71,7 @@ If we think of a DID as the index key in a key-value pair, then the DID Document
 
 A DID Document is a single JSON object conforming to [RFC7159](https://tools.ietf.org/html/rfc7159). In Alastria, the instance of the DID Document associated to a specific DID does not have to exist in a physical storage system, but it is in reality "virtual". This means that given a DID, there is a procedure to construct a DID Document with all the information related to the associated basic Alastria.ID as per the [DID specification](https://w3c-ccg.github.io/did-spec/). The DID Document does not contain any information related to the attestations or claim presentations associated to the ID.
 
-### *2.2.1. A simple DID document*
+### 2.2.1. A simple DID document
 
 A simple DID document has the following structure:
 
@@ -88,7 +88,7 @@ A simple DID document has the following structure:
 
 For the moment, in Alastria we will not use the "**authentication**" and “**service**” sections.
 
-### *2.2.2. DID Document Context*
+### 2.2.2. DID Document Context
 
 As per the  [DID specification](https://w3c-ccg.github.io/did-spec/), Alastria will use the context defined here: [https://w3id.org/did/v1](https://w3id.org/did/v1):
 
@@ -96,7 +96,7 @@ As per the  [DID specification](https://w3c-ccg.github.io/did-spec/), Alastria w
 <b>"@context"</b>: "https://w3id.org/did/v1"
 </pre>
 
-### *2.2.3. Public keys*
+### 2.2.3. Public keys
 
 The keys associated to the Alastria.ID in the Quorum implementation have to be generated according to the Ethereum specifications. In the current version of the DID specification "[Decentralized Identifiers (DIDs) v0.11](https://w3c-ccg.github.io/did-spec/)" such keys are not yet supported, so we have to define a new key type.
 
