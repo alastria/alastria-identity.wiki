@@ -15,7 +15,7 @@ Alastria Id uses a pair of hashes to allow subject and issuer to update the atte
 ## Subject Attestation Hash
 Subject will use *hash (attestation + SubjectAlastriaId)*, aka UserAttestationHash, aka dataHash, to refer to and update the attestation. Attestation is the full attestation including all the fields and the original signature from issuer. UserAlastriaId is the AlastriaId of the user or subject.  Attestation and SubjectAlastriaId are concatenated to calculate the hash.
 
-## Issuer Revocation Hash
+## Issuer Attestation Hash
 Issuer will use *hash (attestation + IssuerAlastriaId)*, aka revocation hash or revHash, to refer to and update the attestation. Attestation and IssuerAlastriaId are concatenated to calculate the hash.
 
 ## Relationship between Attestation Hash and Revocation Hash 
