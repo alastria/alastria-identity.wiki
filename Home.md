@@ -21,7 +21,7 @@ It also includes the format for Alastria Attestations and Claim Presentations in
 [Alastria DID Method Specification - Quorum](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification-(Quorum-version))
 
 ## User Experience
-https://www.dropbox.com/sh/6obbuugzny308mx/AAB2RkKYtFf_R9CpuLF5cB8La?dl=0
+https://www.dropbox.com/sh/8rhip3ceqw0fzyx/AABy21TnYzB65P6mnlHx5Bhxa?dl=0
 
 ### Alastria wallet Git
 https://github.com/alastria/alastria-wallet
