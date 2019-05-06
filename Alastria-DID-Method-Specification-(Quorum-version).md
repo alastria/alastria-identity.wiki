@@ -1,4 +1,28 @@
+<!-- TOC -->
 
+- [1. Introduction](#1-introduction)
+- [2. DID Method Specification for Alastria](#2-did-method-specification-for-alastria)
+  - [2.1. Alastria DID Scheme](#21-alastria-did-scheme)
+  - [2.2. Alastria DID Document specification](#22-alastria-did-document-specification)
+    - [2.2.1. A simple DID document](#221-a-simple-did-document)
+    - [2.2.2. DID Document Context](#222-did-document-context)
+    - [2.2.3. Public keys](#223-public-keys)
+    - [2.2.4. A complete example of an Alastria DID Document](#224-a-complete-example-of-an-alastria-did-document)
+    - [2.2.5. DID Document resolution: from DID to a DID Document](#225-did-document-resolution-from-did-to-a-did-document)
+- [3. Attestations (aka Credentials in VCWG)](#3-attestations-aka-credentials-in-vcwg)
+  - [3.1. Attestation Header](#31-attestation-header)
+  - [3.2. Attestation Payload](#32-attestation-payload)
+  - [3.3. Attestation Signature](#33-attestation-signature)
+- [4. Claims Presentation (aka Presentation in the VCWG)](#4-claims-presentation-aka-presentation-in-the-vcwg)
+  - [4.1. Claims Presentation Header](#41-claims-presentation-header)
+  - [4.2. Claims Presentation Payload](#42-claims-presentation-payload)
+  - [4.3. Claims Presentation Signature](#43-claims-presentation-signature)
+- [5. Presentation Request](#5-presentation-request)
+  - [5.1. Presentation Request Header](#51-presentation-request-header)
+  - [5.2. Presentation Request Payload](#52-presentation-request-payload)
+  - [5.3. Presentation Request Signature](#53-presentation-request-signature)
+
+<!-- /TOC -->
 
 # 1. Introduction
 
