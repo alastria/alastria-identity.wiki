@@ -359,3 +359,95 @@ The following is a brief description of the fields in the example Claims Present
 
 The signature part is computed according to the JWS specification, without any modification or extension.
 
+# 5. Presentation Request
+
+In Alastria, a Presentation Request object is a collection of one or more data items which are required from a service provider.
+The entity receiving the Presentation Request (normally the subject) use it to create an appropriate Claims Presentation object that satisfies the requirements from the service provider.
+
+The Presentation Request is a signed JWT (signed by the entity sending the request), containing in its payload the collection of one or more data items and the required LoA.
+
+## 5.1. Presentation Request Header
+
+The header of a Presentation Request object has the same structure as the other objects described before in this document, where the value of the "**kid**" (key ID) parameter is the DID reference of the public key as it appears in the DID Document associated to the Alastria.ID of the entity sending the Presentation Request (normally the service provider).
+
+```javascript
+{
+    "alg": "ES256K",
+    "typ": "JWT",
+    "kid": "did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
+}
+```
+
+
+## 5.2. Presentation Request Payload
+
+The Presentation Request data and metadata is encoded as a JSON object that is used as the payload of the JWT.
+
+We are going to use an example payload for a Presentation Request to explain its format:
+
+```javascript
+{
+  "@context": "https://w3id.org/credentials/v1",
+  "jti": "https://www.metrovacesa.com/alastria/presentationrequest/7864",
+  "iss": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "iat": 1525465044,
+  "exp": 1530735444,
+  "nbf": 1525465044,
+  "data": [
+    {
+      "@context": "JWT",
+      "levelOfAssurance": "High",
+      "required": true,
+      "field_name": "name",
+    },
+    {
+      "@context": "JWT",
+      "levelOfAssurance": "High",
+      "required": true,
+      "field_name": "email",
+    }
+  ],
+}
+```
+
+
+The following is a brief description of the fields in the example Presentation Request:
+
+* **"@context"**: Points to the Presentation Request context. All Presentation Requests have this first-level @context value. There is another “@context” attribute inside each element of the “**fields**” array, specifying the semantic of the required field.
+
+* **"jti"** (JWT ID, or “id” in the VC spec): This is the identification of this specific Presentation Request (it is NOT the identifier of the holder or of any other actor). The requirement is that it is a unique identifier for all possible Presentation Requests. In this example it is formatted as an URL, but it could be any unique identifier:
+
+    The identifier value MUST be assigned in a manner that ensures that there is a negligible probability that the same value will be accidentally assigned to a different Presentation Request. Collisions MUST be prevented among values produced by different issuers. It could be a simple hash (making sure to include some fields which are unique globally, like a nonce), or it could be formatted as an URI).  
+
+    The "jti" claim can be used to prevent the JWT from being replayed, as mentioned in section 4.1.7 of the [JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519#section-4.1.7) specification.
+
+* **"iss"** (“issuer” in the VC spec): The value of this property is a DID representing the Alastria.ID of the entity that sent the Presentation Request. Dereferencing the DID results in a document containing machine-readable information about the requester that may be used to verify the information expressed in the Presentation Request.
+
+* **"iat"** (Issued at): Identifies the time at which the JWT (that is, the Presentation Request) was issued. This field can be used to determine the age of the Presentation Request.  Its value MUST be a number containing a NumericDate value.
+
+    A **NumericDate** value is a JSON numeric value representing the number of seconds from 1970-01-01T00:00:00Z UTC until the specified UTC date/time, ignoring leap seconds. This is equivalent to the IEEE Std 1003.1,  2013 Edition [POSIX.1] definition "Seconds Since the Epoch", in which each day is accounted for by exactly 86400 seconds, other than that non-integer values can be represented.  See RFC 3339 [RFC3339] for details regarding date/times in general and UTC in particular.
+
+* **"exp"** (Expiration time): The "exp" (expiration time) field identifies the expiration time on or after which the JWT (Presentation Request) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field.
+
+    Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
+
+* **"data"**: It is the structure (JSON Array) that contains the actual Presentation Request data items. Each item in the array specifies a different field:
+
+    * **"@context"**: In the example we are using the implicit “**JWT**” context, which means that the claim names are the ones registered in the [IANA JSON Web Token Claims registry](https://www.iana.org/assignments/jwt/jwt.xhtml). Some of the registered claims are: “name”, “given-name”, “family_name”, “email”, “email_verified”, “phone_number”, “address”.
+
+        Given that the Alastria Attestation specification adopts very closely the JWT representation, it makes sense to recommend to use the existing JWT claim names if possible.
+
+        In this way, we improve interoperability with applications or libraries that already understand the JWT registered claims.
+
+        For other contexts (eg. schema.org), its use is described in the [JSON-LD specification](https://www.w3.org/TR/json-ld/).
+
+    * **"levelOfAssurance"**: Corresponds to the eIDAS assurance levels (“Low”, “Substantial”, “High”), plus an additional lower level “Self” for self-asserted data. It specifies the minimum LoA for the data field which is required by the entity sending the Presentation Request.
+
+    * **required**: Its value specifies if the field is compulsory (true) or optional (false).
+
+    * **field_name**: The name of the required field, as defined in the ontology specified in **@context**.
+
+
+## 5.3. Presentation Request Signature
+
+The signature part is computed according to the JWS specification, without any modification or extension.
