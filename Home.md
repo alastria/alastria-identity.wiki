@@ -12,8 +12,8 @@ To understand Alastria Id model and proposal we recommend to read at least main 
 
 All the presentations and material is available at [Alastria Dropbox](https://www.dropbox.com/sh/1v60yjr4bbvuok2/AADU_N6Sae0OuqZGf5isoOAQa?dl=0&lst=)
 
-To get into the model details, we suggest to read the following document defining Alastria ID related actions, before going deep in all the information, code, test, etc. available on the Git: 
-https://github.com/alastria/alastria-identity/blob/develop/Docs/Acciones.md
+To get into the model details, we suggest to read [Acciones.md](https://github.com/alastria/alastria-identity/blob/develop/Docs/Acciones.md) defining Alastria ID related actions, before going deep in all the information, code, test, etc. available on the Git: 
+
 
 ### Alastria DID Method Specification
 The Alastria DID Method Specification document describes the Alastria DID Scheme and the Alastria DID Document.
