@@ -3,15 +3,16 @@ The Alastria Identity project is an ongoing initiative to develop the Alastria I
 
 In the links below you can find more information about the Identity project and the team:
 
-## Most current Alastria ID proposal overview:
+##  Alastria ID model
 
-Alastria Id model: https://www.dropbox.com/sh/ctlet9hx1f9n0tv/AAB83MTJtgZLLbVp-7rcBpgNa?dl=0
+The most current Alastria Id proposal overview is available at: 
+https://www.dropbox.com/sh/ctlet9hx1f9n0tv/AAB83MTJtgZLLbVp-7rcBpgNa?dl=0
 
 To understand Alastria Id model and proposal we recommend to read at least main presentation: Alastria_Id_2018_MM_DD_EN.pdf
 
-### Alastria Id model details
-To get into the details, we recommend to read the document defining Alastria ID related actions, before going deep in all the information, code, test, etc. available on the Git.
+All the presentations and material is available at [Alastria Dropbox](https://www.dropbox.com/sh/1v60yjr4bbvuok2/AADU_N6Sae0OuqZGf5isoOAQa?dl=0&lst=)
 
+To get into the model details, we suggest to read the following document defining Alastria ID related actions, before going deep in all the information, code, test, etc. available on the Git: 
 https://github.com/alastria/alastria-identity/blob/develop/Docs/Acciones.md
 
 ### Alastria DID Method Specification
@@ -20,17 +21,25 @@ It also includes the format for Alastria Attestations and Claim Presentations in
 
 [Alastria DID Method Specification - Quorum](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification-(Quorum-version))
 
+## GitHub Repositories
+The Alastria Identity project has different repositories:
+
+|Repository| URL |What it is |  
+|:----------------- |:-------------|:-------------| 
+| alastria-wallet     |https://github.com/alastria/alastria-wallet | IONIQ application for final users to manage identity and credentials|  
+| alastria-identity     |https://github.com/alastria/alastria-identity     |Smart Contracts in Solidity| 
+| alastria-identity-lib    |https://github.com/alastria/alastria-identity-lib |Typescript Library to easily interact with the alastria-identity smart contracts| 
+
 ## User Experience
 https://www.dropbox.com/sh/8rhip3ceqw0fzyx/AABy21TnYzB65P6mnlHx5Bhxa?dl=0
+TODO -> ENLACE DE FIGMA
 
-### Alastria wallet Git
-https://github.com/alastria/alastria-wallet
+## Core Identity Team 
+|Tool | What | URL |
+|:----------------- |:------------- |:-------------|
+|Trello| Scrum Tasks| https://trello.com/alastriaidentitycoreteam/home|
+|Miro|Scrum Board | https://miro.com/app/board/o9J_kxpB12g=/|
+|Miro|Screens flows| https://miro.com/app/board/o9J_kxxoLS0=/|
 
-## General Identity info
-https://www.dropbox.com/sh/1v60yjr4bbvuok2/AADU_N6Sae0OuqZGf5isoOAQa?dl=0&lst=
-
-## Trello
-https://trello.com/alastriaidentitycoreteam/home
-
-https://trello.com/alastriaidappux/home
-
+## Need Help?
+Our identity core team will be happy to listen to you at [slack #identidaddigital](https://github.com/alastria/alastria-node/wiki/HELP)
