@@ -30,7 +30,7 @@ The Alastria Identity project has different repositories:
 ## User Experience
 [Dropbox](https://www.dropbox.com/sh/8rhip3ceqw0fzyx/AABy21TnYzB65P6mnlHx5Bhxa?dl=0) with MP4 and screenshots
 
-[Figma](https://www.figma.com/file/ZB434MKfRBpkGwDKnDjUoOgO/AlastriaID?node-id=685%3A54) with editable mocks
+[Figma](https://www.figma.com/file/4PFn0dgO6vAd0JPzmEwnHN/AlastriaID?node-id=65%3A37) with editable mocks
 
 ## Core Identity Team 
 |Tool | What | URL |
