@@ -23,7 +23,7 @@ The Alastria Identity project has different repositories:
 
 |Repository| URL |What it is |  
 |:----------------- |:-------------|:-------------| 
-| alastria-wallet     |https://github.com/alastria/alastria-wallet | IONIQ application for final users to manage identity and credentials|  
+| alastria-wallet     |https://github.com/alastria/alastria-wallet | IONIC application for final users to manage identity and credentials|  
 | alastria-identity     |https://github.com/alastria/alastria-identity     |Smart Contracts in Solidity| 
 | alastria-identity-lib    |https://github.com/alastria/alastria-identity-lib |Typescript Library to easily interact with the alastria-identity smart contracts| 
 
