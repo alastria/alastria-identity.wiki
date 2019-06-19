@@ -35,6 +35,8 @@ To deepen in the customer journeys go to [User Experience](https://github.com/al
 [Figma](https://www.figma.com/file/4PFn0dgO6vAd0JPzmEwnHN/AlastriaID?node-id=65%3A37) with editable mocks
 
 ## Core Identity Team 
+We are a SCRUM team. This is our story mapping and our tools.
+![Story Mapping](https://github.com/alastria/alastria-identity/blob/develop/docs/img/1_StoryMapping19.06.2019.jpg)
 |Tool | What | URL |
 |:----------------- |:------------- |:-------------|
 |Trello| Scrum Tasks| https://trello.com/alastriaidentitycoreteam/home|
