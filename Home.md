@@ -28,6 +28,8 @@ The Alastria Identity project has different repositories:
 | alastria-identity-lib    |https://github.com/alastria/alastria-identity-lib |Typescript Library to easily interact with the alastria-identity smart contracts| 
 
 ## User Experience
+To deepen in the customer journeys go to [User Experience](https://github.com/alastria/alastria-identity/wiki/User-Experience).
+
 [Dropbox](https://www.dropbox.com/sh/8rhip3ceqw0fzyx/AABy21TnYzB65P6mnlHx5Bhxa?dl=0) with MP4 and screenshots
 
 [Figma](https://www.figma.com/file/4PFn0dgO6vAd0JPzmEwnHN/AlastriaID?node-id=65%3A37) with editable mocks
