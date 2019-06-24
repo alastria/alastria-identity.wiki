@@ -36,7 +36,7 @@ To deepen in the customer journeys go to [User Experience](https://github.com/al
 
 ## Core Identity Team 
 We are a SCRUM team. This is our story mapping and our tools.
-![Story Mapping](https://github.com/alastria/alastria-identity/blob/develop/docs/img/1_StoryMapping19.06.2019.jpg)
+![Story Mapping](https://github.com/alastria/alastria-identity/blob/develop/docs/img/1_StoryMapping24.06.2019.jpg)
 
 |Tool | What | URL |
 |:----------------- |:------------- |:-------------|
