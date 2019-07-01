@@ -232,6 +232,8 @@ An example payload for an attestation of the name of a natural person is the fol
   },
 }
 ```
+Note: Consider weather the Level of assurance should be in the header or the payload of the message
+
 
 The following is a brief description of the fields in the example Attestation:
 
