@@ -1,6 +1,30 @@
 **Version: 17-07-2019**
 
-[TOC]
+<!-- TOC -->
+
+- [1. Introduction](#1-introduction)
+- [2. DID Method Specification for Alastria](#2-did-method-specification-for-alastria)
+    - [2.1. Alastria DID Scheme](#21-alastria-did-scheme)
+    - [2.2. Alastria DID Document specification](#22-alastria-did-document-specification)
+        - [2.2.1. A simple DID document](#221-a-simple-did-document)
+        - [2.2.2. DID Document Context](#222-did-document-context)
+        - [2.2.3. Public keys](#223-public-keys)
+        - [2.2.4. A complete example of an Alastria DID Document](#224-a-complete-example-of-an-alastria-did-document)
+        - [2.2.5. DID Document resolution: from DID to a DID Document](#225-did-document-resolution-from-did-to-a-did-document)
+- [3. Credentials](#3-credentials)
+    - [3.1. Credential Header](#31-credential-header)
+    - [3.2. Credential Payload](#32-credential-payload)
+    - [3.3. Credential Signature](#33-credential-signature)
+- [4. Presentation](#4-presentation)
+    - [4.1. Presentation header](#41-presentation-header)
+    - [4.2. Presentation payload](#42-presentation-payload)
+    - [4.3. Presentation signature](#43-presentation-signature)
+- [5. Presentation Request](#5-presentation-request)
+    - [5.1. Presentation Request Header](#51-presentation-request-header)
+    - [5.2. Presentation Request Payload](#52-presentation-request-payload)
+    - [5.3. Presentation Request Signature](#53-presentation-request-signature)
+
+<!-- /TOC -->
 
 # 1. Introduction
 
