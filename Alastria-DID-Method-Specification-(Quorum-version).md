@@ -1,40 +1,21 @@
-<!-- TOC -->
+**Version: 17-07-2019**
 
-- [1. Introduction](#1-introduction)
-- [2. DID Method Specification for Alastria](#2-did-method-specification-for-alastria)
-  - [2.1. Alastria DID Scheme](#21-alastria-did-scheme)
-  - [2.2. Alastria DID Document specification](#22-alastria-did-document-specification)
-    - [2.2.1. A simple DID document](#221-a-simple-did-document)
-    - [2.2.2. DID Document Context](#222-did-document-context)
-    - [2.2.3. Public keys](#223-public-keys)
-    - [2.2.4. A complete example of an Alastria DID Document](#224-a-complete-example-of-an-alastria-did-document)
-    - [2.2.5. DID Document resolution: from DID to a DID Document](#225-did-document-resolution-from-did-to-a-did-document)
-- [3. Attestations (aka Credentials in VCWG)](#3-attestations-aka-credentials-in-vcwg)
-  - [3.1. Attestation Header](#31-attestation-header)
-  - [3.2. Attestation Payload](#32-attestation-payload)
-  - [3.3. Attestation Signature](#33-attestation-signature)
-- [4. Claims Presentation (aka Presentation in the VCWG)](#4-claims-presentation-aka-presentation-in-the-vcwg)
-  - [4.1. Claims Presentation Header](#41-claims-presentation-header)
-  - [4.2. Claims Presentation Payload](#42-claims-presentation-payload)
-  - [4.3. Claims Presentation Signature](#43-claims-presentation-signature)
-- [5. Presentation Request](#5-presentation-request)
-  - [5.1. Presentation Request Header](#51-presentation-request-header)
-  - [5.2. Presentation Request Payload](#52-presentation-request-payload)
-  - [5.3. Presentation Request Signature](#53-presentation-request-signature)
-
-<!-- /TOC -->
+[TOC]
 
 # 1. Introduction
 
-This document is divided in two parts:
+This document has been updated to better align with the latest version of the [W3C Verifiable Credentials Data Model 1.0](https://w3c.github.io/vc-data-model/). 
+
+This document is divided into two parts:
 
 * The first one defines the Alastria DID Method Specification, describing the Alastria DID Scheme and the Alastria DID Document.
 
-* The second part describes the format for Alastria Attestations and Claim Presentations in the current Alastria Testnet, based on [Quorum](https://github.com/jpmorganchase/quorum).
+* The second part describes the format for Alastria Claims and Presentations in the current Alastria Red T, based on 
+[Quorum](https://github.com/jpmorganchase/quorum).
 
-The objective of this document is to be aligned with the work on Decentralized IDs (DIDs) and Verifiable Credentials being carried out by the [Verifiable Claims Working Group](https://www.w3.org/2017/vc/WG/). However those specs are still evolving, so this document deviates in some areas, most notably the terminology for Attestations and Claim Presentations (Credentials and Presentations respectively in the working group).
+The objective of this document is to be aligned with the work on Decentralized IDs (DIDs) and Verifiable Credentials being carried out by the [Verifiable Claims Working Group](https://www.w3.org/2017/vc/WG/). The specs are already on the CR (Candidate Recommendation) phase and they may still change. However, its maturity is enough to assume that the changes are going to be minor so it makes sense to align the Alastria DID Method Specification as much as possible to those specifications.
 
-In addition, the representation format used in this version of the specification is based on JWT. The base format used in the currently evolving W3C DID specifications is JSON-LD, however as mentioned before the specs are still too immature to be adopted. As they evolve, this specification will be adapted and include that representation format.
+The representation format used in this version of the Alastria DID Method Specification is the one referred as JSON-LD with the proof in JWT format in the W3C Verifiable Credentials Data Model 1.0.
 
 # 2. DID Method Specification for Alastria
 
@@ -72,21 +53,21 @@ The components specific to the Alastria DID are the following:
 
 * **"ala"**: specifies that this is a DID for Alastria.
 
-* **network**: specifies the underlying technology for the specific Alastria network. The mechanisms and algorithms used to resolve and manage DID documents can be very different across technologies, so this component tells application developers what algorithm to use for a given DID instance. The current value for this component is "**quor**" for the Quorum-based networks, but it is expected that a network using “**fabr**” will be added soon. Other values will be added as Alastria.ID is implemented on top of other technologies.
+* **network**: specifies the underlying technology for the specific Alastria network. The mechanisms and algorithms used to resolve and manage DID documents can be very different across technologies, so this component tells application developers what algorithm to use for a given DID instance. The current value for this component is "**quor**" for the Quorum-based networks, but it is expected that a network using “**fabr**” will be added soon. Other values will be added as Alastria ID is implemented on top of other technologies.
 
 * **net-id**: defines the specific Alastria blockchain network instance. Currently the only value accepted is "**testnet1**".
 
 Example DIDs can be:
 
-For the current testnet based on Quorum:
+For the current Red T, based on Quorum:
 
-**_"did:ala:quor:testnet1:QmeeasCZ9bjLbXhwFd7Fidz6CBziJQJpcUueBJ7d7csxhb"_**
+**_"did:ala:quor:redt:QmeeasCZ9bjLbXhwFd7Fidz6CBziJQJpcUueBJ7d7csxhb"_**
 
 For a possible Hyperledger Fabric testnet:
 
 **_"did:ala:fabr:testnet5:QmeeasCZ9bjLbXhwFd7Fidz6CBziJQJpcUueBJ7d7csxhb"_**
 
-For the current Quorum Testnet, "*specific-idstring*" is the **Ethereum address of the Proxy Contract representing the Alastria.ID of the entity**, as specified in the Alastria.ID specification documents. For the future Fabric network, it is still under definition.
+For the current Red T network, "*specific-idstring*" is the **Ethereum address of the Proxy Contract representing the Alastria.ID of the entity**, as specified in the Alastria.ID specification documents. For the future Fabric network, it is still under definition.
 
 The next sections describe the DID Method Specification for the current Quorum implementation.
 
@@ -103,7 +84,7 @@ A simple DID document has the following structure:
 ```javascript
 {
   "@context": "https://w3id.org/did/v1",
-  "id": "did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "id": "did:ala:quor:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "publicKey": [{ ... }],
   "authentication": [{ ... }],
   "service": [{ ... }]
@@ -176,15 +157,16 @@ In Alastria, the process is basically the following:
 
 3. Create the DID Document.
 
-# 3. Attestations (aka Credentials in VCWG)
+# 3. Credentials
 
-We are going to align as much as possible with the work being carried out by the [Verifiable Claims Working Group](https://www.w3.org/2017/vc/WG/). However, the definitions are not yet complete and are subject to change. In addition, Alastria may have some requirements not yet addressed by the current version of the Verifiable Credential data model (eg. the [eIDAS](https://en.wikipedia.org/wiki/EIDAS) assurance level).
+In this document, we are going to describe only the aspects which are specific to the Alastria implementation of the standard Credential and Presentation model, to clarify those aspects to the implementers willing to maintain a high level of interoperability with all the other implementations in the ecosystem.
+For the detailed description of the model, please refer to the [W3C Verifiable Credentials Data Model 1.0](https://w3c.github.io/vc-data-model/) document.
 
-Additionally, in order to make credentials easily manageable in Alastria, we are going to represent the credentials in [JSON Web Token](https://tools.ietf.org/html/rfc7519) format. This means that there are going to be some deviations from the format currently being used in the Verifiable Claims Working Group. It is expected that these deviations will be reduced and hopefully eliminated as the VCWG standard matures enough.
+For simplicity, we will use simply the term Credential to refer to a Verifiable Credential, as these are the only ones being useful in the context of Alastria ID. In order to make credentials easily manageable in Alastria, we are currently representing the credentials in the format named JSON-LD+JWTs in the [Verifiable Credentials Implementation Guidelines 1.0](https://w3c.github.io/vc-imp-guide/)) document.
 
-As mentioned above, we will use the JSON Web Token format to represent a verifiable claim (Attestation). A JWT token consists of three parts: Header, Payload and Signature.
+This means that we will use the JSON Web Token format to represent a Credential. A JWT token consists of three parts: Header, Payload and Signature.
 
-## 3.1. Attestation Header
+## 3.1. Credential Header
 
 The header part defines the type of the format (always "JWT"), the signature scheme employed and the id of the public key used to verify the signature.
 
@@ -192,7 +174,7 @@ The header part defines the type of the format (always "JWT"), the signature sch
 {
     "alg": "ES256K",
     "typ": "JWT",
-    "kid": "did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
+    "kid": "did:ala:quor:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
 }
 ```
 
@@ -204,194 +186,213 @@ There is however an [IETF draft proposal](https://tools.ietf.org/html/draft-jone
 
 The proposed signature name (already registered in IANA) is "**ES256K**" which is the name used in the example header above.
 
-The "**kid**" (key ID) parameter indicates which key was used to secure (digitally sign) the JWT. In Alastria, the value of the “kid” is the DID reference of the public key as it appears in the DID Document associated to the Alastria.ID of the issuer of the Attestation.
+The "**kid**" (key ID) parameter indicates which key was used to secure (digitally sign) the JWT. In Alastria, the value of the “kid” is the DID reference of the public key as it appears in the DID Document associated to the Alastria ID of the issuer of the Credential.
 
-## 3.2. Attestation Payload
+## 3.2. Credential Payload
 
-The attestation data and metadata is encoded as a JSON object that is used as the payload of the JWT.
+The credential data and meta-data is encoded as a JSON object that is used as the payload of the JWT.
 
-For some fields of the JWT payload, their names are different than the ones being defined in the [DID specification](https://w3c-ccg.github.io/did-spec/). Given that we are using the JWT format, we think it is better to align with the JWT specification to improve interoperability with current tools and systems, so we will use the registered claim names in the [JWT spec](https://tools.ietf.org/html/rfc7519).
-
-An example payload for an attestation of the name of a natural person is the following:
+An example payload for a credential of the name of a natural person is the following:
 
 ```javascript
 {
-  "@context": "https://w3id.org/credentials/v1",
   "jti": "https://www.metrovacesa.com/alastria/credentials/3732",
-  "iss": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
-  "sub": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "iss": "did:alastria:quorum:redt:HsdfjSjqd63hg...mked736hw7jj",
+  "sub": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "attestation": {
-    "@context": "JWT",
-    "levelOfAssurance": "Basic",
-    "name": "Perico Perez",
-    "given_name": "Perico",
-    "family_name": "Perez",
-  },
+  "vc": {
+    "@context": [
+      "https://www.w3.org/2018/credentials/v1",
+      "JWT"
+    ],
+    "type": ["VerifiableCredential", "AlastriaExampleCredential"],
+    "credentialSubject": {
+      "levelOfAssurance": "Basic",
+      "name": "Perico Perez",
+      "given_name": "Perico",
+      "family_name": "Perez",
+    }
+  }
 }
 ```
-Note: Consider weather the Level of assurance should be in the header or the payload of the message
 
+Note: the field **"nonce"** is not needed because in Alastria **"iat"** is compulsory, acting effectively as a nonce.
 
-The following is a brief description of the fields in the example Attestation:
+The following is a brief description of the fields in the example credential:
 
-* **"@context"**: Points to the Attestation context. All attestations have this first-level @context value. There is another “@context” attribute inside the “**attestation**” object, specifying the semantic of the attestation attributes.
-
-* **"jti"** (JWT ID, or “id” in the VC spec): This is the identification of this specific attestation (it is NOT the identifier of the holder or of any other actor). The requirement is that it is a unique identifier for all possible attestations.
+* **"jti"** (JWT ID, or “id” in the VC spec): [OPTIONAL] This is the identification of this specific credential (it is NOT the identifier of the holder or of any other actor). The requirement is that it is a unique identifier for all possible credentials.
 
     The identifier value MUST be assigned in a manner that ensures that there is a negligible probability that the same value will be accidentally assigned to a different credential. Collisions MUST be prevented among values produced by different issuers. It could be a simple hash (making sure to include some fields which are unique globally, like a nonce), or it could be formatted as an URI, but not necessarily storing the actual credential data at that URI (to take care of data privacy, as the credential may contain PII or other sensitive data).  
 
     The "jti" claim can be used to prevent the JWT from being replayed, as mentioned in section 4.1.7 of the [JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519#section-4.1.7) specification
 
-* **"iss"** (“issuer” in the VC spec): The value of this property is a DID representing the Alastria.ID of the entity that issued the attestation. Dereferencing the DID results in a document containing machine-readable information about the issuer that may be used to verify the information expressed in the attestation.
+* **"iss"** (“issuer” in the VC spec): [REQUIRED] The value of this property is a DID representing the AlastriaID of the entity that issued the credential. Dereferencing the DID results in a document containing machine-readable information about the issuer that may be used to verify the information expressed in the credential.
 
-* **"sub"**: The DID representing the Alastria.ID of the subject to which the attestation refers to.
+* **"sub"**: [OPTIONAL] The DID representing the AlastriaID of the subject to which the credential refers to.
 
-* **"iat"** (Issued at): Identifies the time at which the JWT (that is, the attestation) was issued. This field can be used to determine the age of the Attestation.  Its value MUST be a number containing a NumericDate value.
+* **"iat"** (Issued at): [REQUIRED] Identifies the time at which the JWT (that is, the credential) was issued. This field can be used to determine the age of the credential.  Its value MUST be a number containing a NumericDate value.
 
     A **NumericDate** value is a JSON numeric value representing the number of seconds from 1970-01-01T00:00:00Z UTC until the specified UTC date/time, ignoring leap seconds. This is equivalent to the IEEE Std 1003.1,  2013 Edition [POSIX.1] definition "Seconds Since the Epoch", in which each day is accounted for by exactly 86400 seconds, other than that non-integer values can be represented.  See RFC 3339 [RFC3339] for details regarding date/times in general and UTC in particular.
 
-* **"exp"** (Expiration time): The "exp" (expiration time) field identifies the expiration time on or after which the JWT (attestation) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field.
+* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (credential) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field.
 
     Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
-* "**nbf**" (Not Before): The "nbf" (not before) field identifies the time before which the JWT (attestation) MUST NOT be accepted for processing. The processing of the "nbf" field requires that the current date/time MUST be after or equal to the not-before date/time listed in the "nbf" field. Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
+* "**nbf**" (Not Before): [OPTIONAL] The "nbf" (not before) field identifies the time before which the JWT (credential) MUST NOT be accepted for processing. The processing of the "nbf" field requires that the current date/time MUST be after or equal to the not-before date/time listed in the "nbf" field. Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
-* **"attestation"**: It is the structure that contains the actual attestation data.
+* **"vc"**: [REQUIRED] It is the structure that contains the actual credential data.
 
-    * **"@context"**: In the example we are using the implicit “**JWT**” context, which means that the claim names are the ones registered in the [IANA JSON Web Token Claims registry](https://www.iana.org/assignments/jwt/jwt.xhtml). Some of the registered claims are: “name”, “given-name”, “family_name”, “email”, “email_verified”, “phone_number”, “address”.
+    * **"@context"**: [REQUIRED] In the example we are using, in adition to the compulsory standard Credential context, the “**JWT**” context, which means that the claim names are the ones registered in the [IANA JSON Web Token Claims registry](https://www.iana.org/assignments/jwt/jwt.xhtml). Some of the registered claims are: “name”, “given-name”, “family_name”, “email”, “email_verified”, “phone_number”, “address”.
 
-        Given that the Alastria Attestation specification adopts very closely the JWT representation, it makes sense to recommend to use the existing JWT claim names if possible.
+        Given that the Alastria Credential specification adopts very closely the JWT representation, it makes sense to recommend to use the existing JWT claim names if possible.
 
         In this way, we improve interoperability with applications or libraries that already understand the JWT registered claims.
 
-        For other contexts (eg. schema.org), its use is described in the [JSON-LD specification](https://www.w3.org/TR/json-ld/).
+        For other types of claims (eg. university degree) other contexts have to be used (eg. schema.org). Their use is described in the [JSON-LD specification](https://www.w3.org/TR/json-ld/).
 
-    * **"levelOfAssurance"**: Corresponds to the eIDAS assurance levels (“Low”, “Substantial”, “High”), plus an additional lower level “Self” for self-asserted data. The actual level depends on the entity making the attestation and the process used by the entity to verify the attribute.
+    * **"levelOfAssurance"**: [OPTIONAL] Corresponds to the eIDAS assurance levels ("Self", “Low”, “Substantial”, “High”), plus an additional lower level “Self” for self-asserted data. The actual level depends on the entity making the credential and the process used by the entity to verify the attribute. If the field does not exist in the credential, the verifier will have to use the knowledge that it has about the issuing entity in order to assess the risks associating with accepting that credential.
 
     * The rest of the fields correspond to the standard claim names in JWT.
 
-In order to improve the granularity available to subjects when presenting attestations to service providers, it is recommended that attestations be generated without aggregating several attributes in the same attestation. In this way, the subject will have more freedom to select which attestations will be presented to the service provider, and minimize the data exposed and which is not strictly required.
+In order to improve the granularity available to subjects when presenting credentials to service providers, it is recommended that credentials be generated without aggregating several attributes in the same credential. In this way, the subject will have more freedom to select which credentials will be presented to the service provider, and minimize the data exposed and which is not strictly required.
 
-Two more examples of attestations follow, one for the email address and the second for a phone number. They will be used later in the example of presentation of several attestations to a service provider.
+Two more examples of credentials follow, one for the email address and the second for a phone number. They will be used later in the example of presentation of several credentials to a service provider.
 
-Note that "**jti**" fields are different, identifying different attestations.
+Note that the "**jti**" fields are different, identifying different credentials.
 
 ```javascript
 {
-  "@context": "https://w3id.org/credentials/v1",
   "jti": "https://www.metrovacesa.com/alastria/credentials/3733",
-  "iss": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
-  "sub": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "iss": "did:alastria:quorum:redt:HsdfjSjqd63hg...mked736hw7jj",
+  "sub": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "attestation": {
-    "@context": "JWT",
-    "levelOfAssurance": "Basic",
-    "email": "perico.perez@example.com",
-    "email_verified": "false",
-  },
+  "vc": {
+    "@context": [
+      "https://www.w3.org/2018/credentials/v1",
+      "JWT"
+    ],
+    "type": ["VerifiableCredential", "AlastriaExampleCredential"],
+    "credentialSubject": {
+      "levelOfAssurance": "Basic",
+	  "email": "perico.perez@example.com",
+      "email_verified": "false",
+	}
+  }
 }
 ```
 
 ```javascript
 {
-  "@context": "https://w3id.org/credentials/v1",
   "jti": "https://www.metrovacesa.com/alastria/credentials/3734",
-  "iss": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
-  "sub": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "iss": "did:alastria:quorum:redt:HsdfjSjqd63hg...mked736hw7jj",
+  "sub": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "attestation": {
-    "@context": "JWT",
-    "levelOfAssurance": "Basic",
-    "phone_number": "+34999999999",
-    "phone_number_verified": "false",
-  },
+  "vc": {
+    "@context": [
+      "https://www.w3.org/2018/credentials/v1",
+      "JWT"
+    ],
+    "type": ["VerifiableCredential", "AlastriaExampleCredential"],
+    "credentialSubject": {
+      "levelOfAssurance": "Basic",
+      "phone_number": "+34999999999",
+      "phone_number_verified": "false",
+	}
+  }
 }
 ```
 
-
-## 3.3. Attestation Signature
+## 3.3. Credential Signature
 
 The signature part is computed according to the JWS specification, without any modification or extension.
 
-# 4. Claims Presentation (aka Presentation in the VCWG)
+# 4. Presentation
 
-In Alastria, a Claims Presentation object is a collection of one or more verifiable attestations about the same subject that have been issued by one or multiple issuers. The aggregation of this information typically expresses an aspect of a person, organization, or entity.
+A presentation object is a collection of one or more credentials that have been issued by one or multiple issuers. The aggregation of this information typically expresses an aspect of a person, organization, or entity.
 
-As described before, a verifiable attestation is a JWT signed by the issuer of the credential, which means that the data is *base64url* encoded.
+As described before, a verifiable credential is a JWT signed by the issuer of the credential, which means that the data is *base64url* encoded.
 
-The Claims Presentation is also a signed JWT (signed by the subject presenting the claims), containing in its payload the collection of one or more attestations, in addition to some additional data specific to the Claims Presentation.
+The Presentation is also a signed JWT (signed by the subject presenting the claims), containing in its payload the collection of one or more credentials, in addition to some additional data specific to the Presentation.
 
-## 4.1. Claims Presentation Header
+## 4.1. Presentation header
 
-The header of a Claims Presentation object has the same structure as the one for verifiable attestations, where the value of the "**kid**" (key ID) parameter is the DID reference of the public key as it appears in the DID Document associated to the Alastria.ID of the presenter (eg. the citizen in many cases).
+The header of a presentation object has the same structure as the one for credentials, where the value of the "**kid**" (key ID) parameter is the DID reference of the public key as it appears in the DID Document associated to the Alastria.ID of the presenter (eg. the citizen in many cases).
 
 ```javascript
 {
     "alg": "ES256K",
     "typ": "JWT",
-    "kid": "did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
+    "kid": "did:ala:quor:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
 }
 ```
 
 
-## 4.2. Claims Presentation Payload
+## 4.2. Presentation payload
 
-Many of the fields in the JWT payload of a Claims Presentation are the same as in a verifiable attestation. We will use an example Claims Presentation to describe the contents.
+Many of the fields in the JWT payload of a presentation are the same as in a verifiable credential. We will use an example presentation to describe the contents.
 
 ```javascript
 {
-  "@context": "https://w3id.org/credentials/v1",
   "jti": "https://www.metrovacesa.com/alastria/credentials/3732",
-  "iss": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
-  "aud": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "iss": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "aud": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "proc": "H398sjHd...kldjUYn475n",
-  "attestations": [{ ... }],
+  "vp": {
+    "@context": [
+      "https://www.w3.org/2018/credentials/v1",
+      "JWT"
+    ],
+    "type": ["VerifiablePresentation"],
+    "proc": "H398sjHd...kldjUYn475n",
+    // base64url-encoded JWT as string
+    "verifiableCredential": [{ ... }]
+  }
+
 }
 ```
 
+The following is a brief description of the fields in the example Presentation:
 
-The following is a brief description of the fields in the example Claims Presentation:
+* **"jti"** (JWT ID, or “id” in the VC spec): [OPTIONAL] This is the identification of this specific presentation instance (it is NOT the identifier of the holder or of any other actor). The same requirements for uniqueness apply as for the “**jti**” field of credentials.
 
-* **"@context"**: Points to the same context as for attestations.
+* **"iss"** (Issuer): [REQUIRED] The value of this property is a DID representing the Alastria.ID of the entity that issued the presentation (normally the citizen). Dereferencing the DID results in a document containing machine-readable information about the issuer that may be used to verify the information expressed in the presentation.
 
-* **"jti"** (JWT ID, or “id” in the VC spec): This is the identification of this specific Claims Presentation instance (it is NOT the identifier of the holder or of any other actor). The same requirements for uniqueness apply as for the “**jti**” field of attestations.
+* **"aud"** (Audience): [REQUIRED] The "aud" (audience) field identifies the recipient that the JWT is intended for. The principal intended to process the JWT MUST identify itself with a value in the audience field. In Alastria, the value of “aud” is the DID representing the Alastria.ID of the entity receiving the presentation.
 
-* **"iss"** (Issuer): The value of this property is a DID representing the Alastria.ID of the entity that issued the Claims Presentation (normally the citizen). Dereferencing the DID results in a document containing machine-readable information about the issuer that may be used to verify the information expressed in the Claims Presentation.
+* **"iat"** (Issued at): [REQUIRED] Identifies the time at which the JWT (that is, the presentation) was issued. This field can be used to determine the age of the presentation.  Its value MUST be a number containing a NumericDate value.
 
-* **"aud"** (Audience): The "aud" (audience) field identifies the recipients that the JWT is intended for. Each principal intended to process the JWT MUST identify itself with a value in the audience field. In Alastria, the value of “aud” is the DID representing the Alastria.ID of the entity receiving the Claims Presentation.
-
-* **"iat"** (Issued at): Identifies the time at which the JWT (that is, the Claims Presentation) was issued. This field can be used to determine the age of the Claims Presentation.  Its value MUST be a number containing a NumericDate value.
-
-* **"exp"** (Expiration time): The "exp" (expiration time) field identifies the expiration time on or after which the JWT (Claims Presentation) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field.
+* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (presentation) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field.
 
     Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
-* "**nbf**" (Not Before): The "nbf" (not before) field identifies the time before which the JWT (Claims Presentation) MUST NOT be accepted for processing. The processing of the "nbf" field requires that the current date/time MUST be after or equal to the not-before date/time listed in the "nbf" field. Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
+* "**nbf**" (Not Before): [OPTIONAL] The "nbf" (not before) field identifies the time before which the JWT (presentation) MUST NOT be accepted for processing. The processing of the "nbf" field requires that the current date/time MUST be after or equal to the not-before date/time listed in the "nbf" field. Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
-* "**proc**" (Process Hash): The hash of an external document describing the intended purpose of the data that the service provider is receiving. This hash links the Claims Presentation to a specific Business Process Name & Description.
+* "**procHash**" (Process Hash): [REQUIRED] The hash of an external document describing the intended purpose of the data that the service provider is receiving. This hash links the presentation to a specific Business Process Name & Description.
 
-* **"attestations"**: An array of verifiable attestations. Please note that each verifiable attestation is base64url encoded.
+* "**procUrl**" (Process URL): [REQUIRED] The URL of an external document describing the intended purpose of the data that the service provider is receiving.
 
-## 4.3. Claims Presentation Signature
+* **"verifiableCredential"**: [REQUIRED] An array of verifiable credentials in JWT format, that is, signed JWTs where each verifiable credential is base64url encoded.
+
+## 4.3. Presentation signature
 
 The signature part is computed according to the JWS specification, without any modification or extension.
 
 # 5. Presentation Request
 
-In Alastria, a Presentation Request object is a collection of one or more data items which are required from a service provider.
-The entity receiving the Presentation Request (normally the subject) use it to create an appropriate Claims Presentation object that satisfies the requirements from the service provider.
+This is a process which is not included in the [W3C Verifiable Credentials Data Model 1.0](https://w3c.github.io/vc-data-model/) document, which as its name indicates, describes just the data model.
 
-The Presentation Request is a signed JWT (signed by the entity sending the request), containing in its payload the collection of one or more data items and the required LoA.
+In Alastria, a Presentation Request object is a collection of one or more data items which the service provider is asking from a subject.
+The entity receiving the Presentation Request (normally the subject) uses it to create an appropriate Presentation object that satisfies the requirements from the service provider.
+
+The Presentation Request is a signed JWT (signed by the entity sending the request), containing in its payload the collection of one or more data items and the required LoA (Level of Assurance).
 
 ## 5.1. Presentation Request Header
 
@@ -401,7 +402,7 @@ The header of a Presentation Request object has the same structure as the other 
 {
     "alg": "ES256K",
     "typ": "JWT",
-    "kid": "did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
+    "kid": "did:ala:quor:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
 }
 ```
 
@@ -414,65 +415,71 @@ We are going to use an example payload for a Presentation Request to explain its
 
 ```javascript
 {
-  "@context": "https://w3id.org/credentials/v1",
   "jti": "https://www.metrovacesa.com/alastria/presentationrequest/7864",
   "iss": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "data": [
-    {
-      "@context": "JWT",
-      "levelOfAssurance": "High",
-      "required": true,
-      "field_name": "name",
-    },
-    {
-      "@context": "JWT",
-      "levelOfAssurance": "High",
-      "required": true,
-      "field_name": "email",
-    }
-  ],
-}
+
+  "pr": {
+    "@context": [
+      "https://www.w3.org/2018/credentials/v1",
+      "JWT"
+    ],
+    "type": ["VerifiablePresentationRequest"],
+    "procHash": "H398sjHd...kldjUYn475n",
+	"procUrl": "https://www.metrovacesa.com/alastria/businessprocess/4583",
+    "data": [
+      {
+        "@context": "JWT",
+        "levelOfAssurance": "High",
+        "required": true,
+        "field_name": "name",
+      },
+      {
+        "@context": "JWT",
+        "levelOfAssurance": "High",
+        "required": true,
+        "field_name": "email",
+      }
+    ],
+  }
 ```
 
 
 The following is a brief description of the fields in the example Presentation Request:
 
-* **"@context"**: Points to the Presentation Request context. All Presentation Requests have this first-level @context value. There is another “@context” attribute inside each element of the “**fields**” array, specifying the semantic of the required field.
-
-* **"jti"** (JWT ID, or “id” in the VC spec): This is the identification of this specific Presentation Request (it is NOT the identifier of the holder or of any other actor). The requirement is that it is a unique identifier for all possible Presentation Requests. In this example it is formatted as an URL, but it could be any unique identifier:
+* **"jti"** (JWT ID, or “id” in the VC spec): [OPTIONAL] This is the identification of this specific Presentation Request (it is NOT the identifier of the holder or of any other actor). The requirement is that it is a unique identifier for all possible Presentation Requests. In this example it is formatted as an URL, but it could be any unique identifier:
 
     The identifier value MUST be assigned in a manner that ensures that there is a negligible probability that the same value will be accidentally assigned to a different Presentation Request. Collisions MUST be prevented among values produced by different issuers. It could be a simple hash (making sure to include some fields which are unique globally, like a nonce), or it could be formatted as an URI).  
 
     The "jti" claim can be used to prevent the JWT from being replayed, as mentioned in section 4.1.7 of the [JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519#section-4.1.7) specification.
 
-* **"iss"** (“issuer” in the VC spec): The value of this property is a DID representing the Alastria.ID of the entity that sent the Presentation Request. Dereferencing the DID results in a document containing machine-readable information about the requester that may be used to verify the information expressed in the Presentation Request.
+* **"iss"** (“issuer” in the VC spec): [REQUIRED] The value of this property is a DID representing the Alastria.ID of the entity that sent the Presentation Request. Dereferencing the DID results in a document containing machine-readable information about the requester that may be used to verify the information expressed in the Presentation Request.
 
-* **"iat"** (Issued at): Identifies the time at which the JWT (that is, the Presentation Request) was issued. This field can be used to determine the age of the Presentation Request.  Its value MUST be a number containing a NumericDate value.
+* **"iat"** (Issued at): [REQUIRED] Identifies the time at which the JWT (that is, the Presentation Request) was issued. This field can be used to determine the age of the Presentation Request.  Its value MUST be a number containing a NumericDate value.
 
     A **NumericDate** value is a JSON numeric value representing the number of seconds from 1970-01-01T00:00:00Z UTC until the specified UTC date/time, ignoring leap seconds. This is equivalent to the IEEE Std 1003.1,  2013 Edition [POSIX.1] definition "Seconds Since the Epoch", in which each day is accounted for by exactly 86400 seconds, other than that non-integer values can be represented.  See RFC 3339 [RFC3339] for details regarding date/times in general and UTC in particular.
 
-* **"exp"** (Expiration time): The "exp" (expiration time) field identifies the expiration time on or after which the JWT (Presentation Request) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field.
+* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (Presentation Request) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field.
 
     Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
-* **"data"**: It is the structure (JSON Array) that contains the actual Presentation Request data items. Each item in the array specifies a different field:
+* "**procHash**" (Process Hash): [REQUIRED] The hash of an external document describing the intended purpose of the data that the service provider is requesting. This hash links the presentation to a specific Business Process Name & Description.
 
-    * **"@context"**: In the example we are using the implicit “**JWT**” context, which means that the claim names are the ones registered in the [IANA JSON Web Token Claims registry](https://www.iana.org/assignments/jwt/jwt.xhtml). Some of the registered claims are: “name”, “given-name”, “family_name”, “email”, “email_verified”, “phone_number”, “address”.
+* "**procUrl**" (Process URL): [REQUIRED] The URL of an external document describing the intended purpose of the data that the service provider is receiving.
 
-        Given that the Alastria Attestation specification adopts very closely the JWT representation, it makes sense to recommend to use the existing JWT claim names if possible.
+* **"data"**: [REQUIRED] It is the structure (JSON Array) that contains the actual Presentation Request data items. Each item in the array specifies a different field:
 
-        In this way, we improve interoperability with applications or libraries that already understand the JWT registered claims.
+    * **"@context"**: [REQUIRED] In the example we are using the implicit “**JWT**” context, which means that the claim names are the ones registered in the [IANA JSON Web Token Claims registry](https://www.iana.org/assignments/jwt/jwt.xhtml). Some of the registered claims are: “name”, “given-name”, “family_name”, “email”, “email_verified”, “phone_number”, “address”.
 
         For other contexts (eg. schema.org), its use is described in the [JSON-LD specification](https://www.w3.org/TR/json-ld/).
 
-    * **"levelOfAssurance"**: Corresponds to the eIDAS assurance levels (“Low”, “Substantial”, “High”), plus an additional lower level “Self” for self-asserted data. It specifies the minimum LoA for the data field which is required by the entity sending the Presentation Request.
+    * **"levelOfAssurance"**: [OPTIONAL] Corresponds to the eIDAS assurance levels ("Self", “Low”, “Substantial”, “High”), plus an additional lower level “Self” for self-asserted data. It specifies the minimum LoA for the data field which is required by the entity sending the Presentation Request. If the field is not specified, the default is "Self".
 
-    * **required**: Its value specifies if the field is compulsory (true) or optional (false).
+    * **required**: [REQUIRED] Its value specifies if the field is compulsory (true) or optional (false).
 
-    * **field_name**: The name of the required field, as defined in the ontology specified in **@context**.
+    * **field_name**: [REQUIRED] The name of the required field, as defined in the ontology specified in **@context**.
 
 
 ## 5.3. Presentation Request Signature
