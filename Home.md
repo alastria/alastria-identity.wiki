@@ -6,7 +6,7 @@ AlastriaID is the Digital Identity project of the Identity Commission of [Alastr
 - Compliance with eIDAS Regulation, according to [Regulation (EU) No 910/2014 of the European Parliament and of the Council of 23 July 2014 on electronic identification and trust services for electronic transactions in the internal market and repealing Directive 1999/93/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32014R0910)
 - Make the Digital Identity in Blockchain and the GRPD two complementary tools, following the recommendations described in [EUBlockchain Observatory and Forum](https://www.eublockchainforum.eu/sites/default/files/reports/20181016_report_gdpr.pdf) and the study from [European Parliamentary Research Service](https://www.europarl.europa.eu/RegData/etudes/STUD/2019/634445/EPRS_STU(2019)634445_EN.pdf)
 
-We work with the Alastria Standards Commission, which actively participates in all international standardization bodies ([CEN-CENELEC](https://www.cencenelec.eu/), [ETSI ISG PDL](https://www.etsi.org/), [ITU](https://www.itu.int) to complete processes of standardization of the association's processes and methodologies.
+We work with the Alastria Standards Commission, which actively participates in all international standardization bodies ([CEN-CENELEC](https://www.cencenelec.eu/), [ETSI ISG PDL](https://www.etsi.org/), [ITU](https://www.itu.int)) to complete processes of standardization of the association's processes and methodologies.
 
 ##  Alastria ID model
 
