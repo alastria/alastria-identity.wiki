@@ -2,11 +2,11 @@
 
 AlastriaID is the Digital Identity project of the Identity Commission of [Alastria] (https://alastria.io/en/). Our proposal for Digital Identity in Blockchain aims to provide an infrastructure and development framework, to carry out Sovereign Digital Identity projects, with full legal validity in the euro zone, following these premises:
 
-- Follow the guidelines of the e-Identity Workshop Report, of the [EUBlockchain Observatory and Forum] (https://www.eublockchainforum.eu/sites/default/files/report_identity_v0.9.4.pdf?width=1024&height=800&iframe=true)
-- Compliance with eIDAS Regulation, according to Regulation (EU) No 910/2014 of the European Parliament and of the Council of 23 July 2014 on electronic identification and trust services for electronic transactions in the internal market and repealing Directive 1999/93/EC (https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32014R0910)
-- Make the Digital Identity in Blockchain and the GRPD two complementary tools, following the recommendations, as described in [EUBlockchain Observatory and Forum] (https://www.eublockchainforum.eu/sites/default/files/reports/20181016_report_gdpr.pdf)
+- Follow the guidelines of the e-Identity Workshop Report, of the [EUBlockchain Observatory and Forum](https://www.eublockchainforum.eu/sites/default/files/report_identity_v0.9.4.pdf?width=1024&height=800&iframe=true)
+- Compliance with eIDAS Regulation, according to [Regulation (EU) No 910/2014 of the European Parliament and of the Council of 23 July 2014 on electronic identification and trust services for electronic transactions in the internal market and repealing Directive 1999/93/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32014R0910)
+- Make the Digital Identity in Blockchain and the GRPD two complementary tools, following the recommendations, as described in [EUBlockchain Observatory and Forum](https://www.eublockchainforum.eu/sites/default/files/reports/20181016_report_gdpr.pdf)
 
-We work with the Alastria Standards Commission, which actively participates in all international standardization bodies ([CEN-CENELEC] (https://www.cencenelec.eu/), [ETSI ISG PDL] (https://www.etsi.org/), [ITU] (https://www.itu.int) to complete processes of standardization of the association's processes and methodologies.
+We work with the Alastria Standards Commission, which actively participates in all international standardization bodies ([CEN-CENELEC](https://www.cencenelec.eu/), [ETSI ISG PDL](https://www.etsi.org/), [ITU](https://www.itu.int) to complete processes of standardization of the association's processes and methodologies.
 
 ##  Alastria ID model
 
