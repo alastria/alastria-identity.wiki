@@ -1,7 +1,12 @@
-# Alastria Identity
-The Alastria Identity project is an ongoing initiative to develop the Alastria Identity System, in order to provide the Alastria Network a legally binding Identity solution fully compliant with GDPR and based on the Self Sovereign Identity model.
+# Welcome to AlastriaID
 
-In the links below you can find more information about the Identity project and the team.
+AlastriaID is the Digital Identity project of the Identity Commission of [Alastria] (https://alastria.io/en/). Our proposal for Digital Identity in Blockchain aims to provide an infrastructure and development framework, to carry out Sovereign Digital Identity projects, with full legal validity in the euro zone, following these premises:
+
+- Follow the guidelines of the e-Identity Workshop Report, of the [EU BLOCKCHAIN ​​OBSERVATORY & FORUM] (https://www.eublockchainforum.eu/)
+- Compliance with eIDAS Regulation, according to Regulation (EU) No 910/2014 of the European Parliament and of the Council of 23 July 2014 on electronic identification and trust services for electronic transactions in the internal market and repealing Directive 1999/93/EC (https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32014R0910)
+- Make the Digital Identity in Blockchain and the GRPD two complementary tools, following the recommendations, as described in [EUBlockchain Observatory and Report] (https://www.eublockchainforum.eu/sites/default/files/reports/20181016_report_gdpr.pdf)
+
+We work with the Alastria Standards Commission, which actively participates in all international standardization bodies (CEN-CENELEC, ETSI ISG PDL, ITU) to complete processes of standardization of the association's processes and methodologies.
 
 ##  Alastria ID model
 
