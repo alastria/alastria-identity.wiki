@@ -1,4 +1,3 @@
-# Alastria ID Generation
 ## Subject Status and Transitions 
 |Status |Alastria ID &nbsp;|Legacy ID	|Next status <br>(Entity)	|Next status <br>(Other entities)&nbsp; &nbsp;
 | :---------:|:---------:|:--------------------:|:---------:|:------------------------:|
