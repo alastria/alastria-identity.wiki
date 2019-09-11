@@ -13,7 +13,7 @@
 | User Story |Transition |Required Steps| UML Sequence Diagram|
 |:---------|:---------:|:-------------|:--|
 | Legacy Onboarding| A&rightarrow;B|1. Legacy Onboarding|[Link](https://google.com)|
-|Alastria Identity Creation|B&rightarrow;E|1. Identity Creation <br> 2. Legacy Authentication<br> 3. Wallet Download<br> 4. Key Par Generation (Wallet) <br> 5. Alastria ID Generation <br> 6. Linking Alastria ID-Legacy ID|[Link](https://google.com)|
+|Alastria Identity Creation|B&rightarrow;E|1. Legacy Authentication<br> 2. Wallet Download<br> 3. Key Par Generation (Wallet) <br> 4. Alastria ID Generation <br> 5. Linking Alastria ID-Legacy ID|[Link](https://google.com)|
 |Legacy Onboarding with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication Presentation <br> 2. [Legacy onboarding] <br> 3. Linking Alastria ID-Legacy ID|[Link](https://google.com)|
 Alastria ID & Legacy ID Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. DID Authentication <br> 3. Linking Alastria ID-Legacy Id|[Link](https://google.com)|
 
