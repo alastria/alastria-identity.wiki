@@ -45,9 +45,9 @@ We are a SCRUM team. This is our story mapping and our tools.
 
 |Tool | What | URL |
 |:----------------- |:------------- |:-------------|
-|Trello| Scrum Tasks| https://trello.com/alastriaidentitycoreteam/home|
-|Miro|Scrum Board | https://miro.com/app/board/o9J_kxpB12g=/|
-|Miro|Screens flows| https://miro.com/app/board/o9J_kxxoLS0=/|
+|Trello|Scrum Tasks (Login in tello.com required)|https://trello.com/alastriaidentitycoreteam/home|
+|Miro|Scrum Board|https://miro.com/app/board/o9J_kwujtto=/|
+|Miro|Screens flows|https://miro.com/app/board/o9J_kxVFofw=/|
 
 ## Need Help?
 Our identity core team will be happy to listen to you at [slack #identidaddigital](https://github.com/alastria/alastria-node/wiki/HELP)
