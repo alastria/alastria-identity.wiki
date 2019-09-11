@@ -12,18 +12,18 @@
 ### Alastria ID Creation & Registration
 | User Story |Transition |Required Steps| UML Sequence Diagram|
 |:---------|:---------:|:-------------|:--|
-| Legacy Onboarding| A&rightarrow;B|1. Legacy Onboarding|[Link](https://google.com)|
-|Alastria Identity Creation|B&rightarrow;E|1. Legacy Authentication<br> 2. Wallet Download<br> 3. Key Par Generation (Wallet) <br> 4. Alastria ID Generation <br> 5. Linking Alastria ID-Legacy ID|[Link](https://google.com)|
-|Legacy Onboarding with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication Presentation <br> 2. [Legacy onboarding] <br> 3. Linking Alastria ID-Legacy ID|[Link](https://google.com)|
-Alastria ID & Legacy ID Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. DID Authentication <br> 3. Linking Alastria ID-Legacy Id|[Link](https://google.com)|
+| Legacy Onboarding| A&rightarrow;B|1. Legacy Onboarding| - |
+|Alastria Identity Creation|B&rightarrow;E|1. Identity Creation <br> 2. Legacy Authentication<br> 3. Wallet Download<br> 4. Key Par Generation (Wallet) <br> 5. Alastria ID Generation <br> 6. Linking Alastria ID-Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/AlastriaIdGeneration.PNG)|
+|Legacy Onboarding with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication Presentation <br> 2. [Legacy onboarding] <br> 3. Linking Alastria ID-Legacy ID|-|
+Alastria ID & Legacy ID Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. DID Authentication <br> 3. Linking Alastria ID-Legacy Id|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)|
 
 ### Alastria ID regular usage
 The subject must **always** be in status _E_.
 
 | User Story |Required Steps| UML Sequence Diagram|
 |:---------|:-------------| :--|
-|Alastria ID Authentication| | [Link](https://google.com)|
-|Alastria ID Credential Issuance|   |[Link](https://google.com)|
-|Alastria ID Credential Revocation | |[Link](https://google.com)|
-|Alastria ID Present Presentation | |[Link](https://google.com)|
-|Alastria ID Delete Presentation | |[Link](https://google.com)|
+|Alastria ID Authentication| | [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/DID%20Authentication.PNG)|
+|Alastria ID Credential Issuance|   |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Credentials.PNG)|
+|Alastria ID Credential Revocation | |-|
+|Alastria ID Present Presentation | |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Presentation.PNG)|
+|Alastria ID Delete Presentation | |-|
