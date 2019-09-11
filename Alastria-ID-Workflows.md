@@ -20,10 +20,10 @@
 ### 2. Alastria ID regular usage
 The subject must **always** be in status _E_.
 
-| User Story |Required Steps| UML Sequence Diagram|
-|:---------|:-------------| :--|
-|Alastria ID Authentication| | [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/DID%20Authentication.PNG)|
-|Alastria ID Credential Issuance|   |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Credentials.PNG)|
-|Alastria ID Credential Revocation | |-|
-|Alastria ID Present Presentation | |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Presentation.PNG)|
-|Alastria ID Delete Presentation | |-|
+|| User Story |Required Steps| UML Sequence Diagram|
+|:-|:---------|:-------------| :--|
+|US-2.1|Alastria ID Authentication| | [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/DID%20Authentication.PNG)|
+|US-2.2|Alastria ID Credential Issuance|   |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Credentials.PNG)|
+|US-2.3|Alastria ID Credential Revocation | |-|
+|US-2.4|Alastria ID Present Presentation | |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Presentation.PNG)|
+|US-2.5|Alastria ID Delete Presentation | |-|
