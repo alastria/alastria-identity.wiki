@@ -8,16 +8,16 @@
 |_D_		|Yes			| Yes <br>(not linked)|E				|No change			|
 |_E_			|Yes			|Yes<br>(already linked)|No change	|No change			| 
 
-## User Stories
-### Alastria ID Creation & Registration
-| User Story |Transition |Required Steps| UML Sequence Diagram|
-|:---------|:---------:|:-------------|:--|
-| Legacy Onboarding| A&rightarrow;B|1. Legacy Onboarding| - |
-|Alastria Identity Creation|B&rightarrow;E|1. Identity Creation <br> 2. Legacy Authentication<br> 3. Wallet Download<br> 4. Key Par Generation (Wallet) <br> 5. Alastria ID Generation <br> 6. Linking Alastria ID-Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/AlastriaIdGeneration.PNG)|
-|Legacy Onboarding with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication Presentation <br> 2. [Legacy onboarding] <br> 3. Linking Alastria ID-Legacy ID|-|
-Alastria ID & Legacy ID Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. DID Authentication <br> 3. Linking Alastria ID-Legacy Id|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)|
+## User Stories (US)
+### 1. Alastria ID Creation & Registration
+|| User Story |Transition |Required Steps| UML Sequence Diagram|
+|:-|:---------|:---------:|:-------------|:--|
+|US-1.1| Legacy Onboarding| A&rightarrow;B|1. Legacy Onboarding| - |
+|US-1.2|Alastria Identity Creation|B&rightarrow;E|1. Identity Creation <br> 2. Legacy Authentication<br> 3. Wallet Download<br> 4. Key Par Generation (Wallet) <br> 5. Alastria ID Generation <br> 6. Linking Alastria ID-Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/AlastriaIdGeneration.PNG)|
+|US-1.3|Legacy Onboarding with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication Presentation <br> 2. [Legacy onboarding] <br> 3. Linking Alastria ID-Legacy ID|-|
+|US-1.4|Alastria ID & Legacy ID Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. DID Authentication <br> 3. Linking Alastria ID-Legacy Id|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)|
 
-### Alastria ID regular usage
+### 2. Alastria ID regular usage
 The subject must **always** be in status _E_.
 
 | User Story |Required Steps| UML Sequence Diagram|
