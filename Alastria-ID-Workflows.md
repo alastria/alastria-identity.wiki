@@ -4,7 +4,7 @@
 | :---------:|:---------:|:--------------------:|:---------:|:------------------------:|
 |_A_		|No			|No			|B						|No change			|
 |_B_		|No			|Yes			|E 			| A&rightarrow;C<br> OR <br>B&rightarrow;D		| 
-|_C_		|Yes			|No			|E <br> (Based on credentials <br>OR <br>Traditional Onboarding)| No change| 
+|_C_		|Yes			|No			|E                      | No change| 
 |_D_		|Yes			| Yes <br>(not linked)|E				|No change			|
 |_E_			|Yes			|Yes<br>(already linked)|No change	|No change			| 
 
