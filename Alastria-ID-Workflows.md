@@ -1,4 +1,11 @@
+
+
 ## Subject Status and Transitions 
+
+This is an analysis of the different situations which are possible for a subject depending on if he has an Alastria ID or not. There are different cases depending of if the subject has a Legacy ID or not. A Legacy ID is a valid ID on a entity which is part of Alastria consortium.
+
+Here there are all the possible cases shown with a status table.
+
 |Status |Alastria ID &nbsp;|Legacy ID	|Next status <br>(Entity)	|Next status <br>(Other entities)&nbsp; &nbsp;
 | :---------:|:---------:|:--------------------:|:---------:|:------------------------:|
 |_A_		|No			|No			|B						|No change			|
@@ -8,7 +15,10 @@
 |_E_			|Yes			|Yes<br>(already linked)|No change	|No change			| 
 
 ## User Stories (US)
-### 1. Alastria ID Creation & Registration (US-1.x)
+
+### 1. Alastria ID Creation (US-1.x)
+Based on the previous status table, there are different User Stories related to the Alastria ID Creation depending on the situation of the subject.
+
 || User Story |Transition |Required Steps| UML Sequence Diagram|
 |:-|:---------|:---------:|:-------------|:--|
 |US-1.1| Legacy Onboarding| A&rightarrow;B|1. Legacy Onboarding| - |
