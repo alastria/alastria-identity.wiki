@@ -22,7 +22,7 @@ Based on the previous status table, there are different User Stories related to 
 || User Story |Transition |Required Steps| UML Sequence Diagram|
 |:-|:---------|:---------:|:-------------|:--|
 |US-1.1| Legacy Onboarding| A&rightarrow;B|1. Legacy Onboarding| - |
-|US-1.2|Alastria Identity Creation|B&rightarrow;E|1. Legacy Authentication<br> 2. Wallet Download<br> 3. Key Par Generation (Wallet) <br> 4. Alastria ID Generation <br> 5. Linking Alastria ID-Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/AlastriaIdGeneration.PNG)|
+|US-1.2|Alastria Identity Creation|B&rightarrow;E|1. Legacy Authentication<br> 2. Wallet Download<br> 3. Key Par Generation (Wallet) <br> 4. Alastria ID Generation <br> 5. Linking Alastria ID with Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/AlastriaIdGeneration.PNG)|
 |US-1.3|Legacy Onboarding with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication <br> 2. Presentation + [Legacy onboarding] <br> 3. Linking Alastria ID with Legacy ID|-|
 |US-1.4|Alastria ID & Legacy ID Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. Alastria ID Authentication <br> 3. Linking Alastria ID with Legacy Id|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)|
 
