@@ -2,11 +2,11 @@
 
 ## Subject Status and Transitions 
 
-This is an analysis of the different situations which are possible for a subject depending on if he has an Alastria ID or not. There are different cases depending of if the subject has a Legacy ID or not. A Legacy ID is a valid ID on a entity which is part of Alastria consortium.
+This is an analysis of the different situations which are possible for a subject depending on if he has an Alastria ID or not. There are different cases depending of if the subject has a Legacy ID or not. A Legacy ID is a valid ID on an entity which is part of Alastria consortium.
 
 Here there are all the possible cases shown with a status table.
 
-|Status |Alastria ID &nbsp;|Legacy ID	|Next status <br>(Entity)	|Next status <br>(Other entities)&nbsp; &nbsp;
+|Status |Subject has <br>Alastria ID &nbsp;|Subject has <br>Legacy ID	|Next status <br>(Entity)	|Next status <br>(Other entities)&nbsp; &nbsp;
 | :---------:|:---------:|:--------------------:|:---------:|:------------------------:|
 |_A_		|No			|No			|B						|No change			|
 |_B_		|No			|Yes			|E 			| A&rightarrow;C<br> OR <br>B&rightarrow;D		| 
