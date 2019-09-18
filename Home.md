@@ -10,9 +10,7 @@ We work with the Alastria Standards Commission, which actively participates in a
 
 ##  Alastria ID model
 
-All the presentations and material is available at [Alastria Dropbox](https://www.dropbox.com/sh/1v60yjr4bbvuok2/AADU_N6Sae0OuqZGf5isoOAQa?dl=0&lst=)
-
-To understand Alastria Id model and proposal we recommend to read at least the main presentation: Alastria_Id_2019_MM_DD_EN.pdf, the [most current Alastria Id proposal overview](https://www.dropbox.com/sh/ctlet9hx1f9n0tv/AAB83MTJtgZLLbVp-7rcBpgNa?dl=0).
+To understand Alastria Id model and proposal we recommend to read at least the main presentation: Alastria_Id_2019_MM_DD_EN.pdf, the [most current Alastria Id proposal overview](https://portal.r2docuo.com/alastria/document?LDDE906FE0).
 
 To get into the model details, we suggest to read [Acciones.md](https://github.com/alastria/alastria-identity/blob/develop/docs/ACCIONES.md) defining Alastria ID related actions, before going deep in all the information, code, test, etc. available on the GitHub.
 
