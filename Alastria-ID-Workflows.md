@@ -22,21 +22,21 @@ Based on the previous status table, there are different User Stories related to 
 || User Story |Transition |Required Steps| UML Sequence Diagram|
 |:-|:---------|:---------:|:-------------|:--|
 |US-1.1 &nbsp;| Legacy Onboarding| A&rightarrow;B|1. Legacy Onboarding| - |
-|US-1.2|Alastria ID Creation|B&rightarrow;E|1. Legacy Authentication<br> 2. Wallet Download<br> 3. Key Par Generation (Wallet) <br> 4. Alastria ID Generation <br> 5. Linking Alastria ID with Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/AlastriaIdGeneration.PNG)|
-|US-1.3|Legacy Onboarding with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication <br> 2. Presentation + [Legacy onboarding] <br> 3. Linking Alastria ID with Legacy ID|_Work in progress_|
-|US-1.4|Alastria ID & Legacy ID Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. Alastria ID Authentication <br> 3. Linking Alastria ID with Legacy Id|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)|
+|US-1.2|Alastria ID Creation|B&rightarrow;E|1. Legacy Authentication<br> 2. Wallet Download<br> 3. Key Par Generation (Wallet) <br> 4. Alastria ID Generation <br> 5. Linking Alastria ID with Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.2.png)|
+|US-1.3|Legacy Onboarding with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication <br> 2. Presentation + [Legacy onboarding] <br> 3. Linking Alastria ID with Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.3.png)|
+|US-1.4|Alastria ID & Legacy ID Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. Alastria ID Authentication <br> 3. Linking Alastria ID with Legacy Id|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)| [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.4.png)|
 
 ### 2. Alastria ID regular usage (US-2.x)
 The subject must **always** be in status _E_ having both, Alastria ID and Legacy ID.
 
 || User Story | UML Sequence Diagram|
 |:-|:---------| :--|
-|US-2.1|Alastria ID Authentication| [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/DID%20Authentication.PNG)|
-|US-2.2|Alastria ID Credential Issuance|  [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Credentials.PNG)|
-|US-2.3|Alastria ID Credential Revocation |_Work in progress_|
-|US-2.4|Alastria ID Present Presentation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Presentation.PNG)|
-|US-2.5|Alastria ID Withdraw Presentation |_Work in progress_|
-|US-2.6|Alastria ID Credential Query Status|-|
-|US-2.7|Alastria ID Presentation Query Status |-|
+|US-2.1|Alastria ID Authentication| [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.1.png)|
+|US-2.2|Alastria ID Credential Issuance|  [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2.png)|
+|US-2.3|Alastria ID Credential Revocation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.3.png)|
+|US-2.4|Alastria ID Present Presentation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.4.png)|
+|US-2.5|Alastria ID Withdraw Presentation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.5.png)|
+|US-2.6|Alastria ID Credential Query Status|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.6.png)|
+|US-2.7|Alastria ID Presentation Query Status |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.7.png)|
 |US-2.8|Alastria ID Expiring Credential | _Out of MVP scope_|
 |US-2.9|Alastria ID Expiring Presentation | _Out of MVP scope_|
