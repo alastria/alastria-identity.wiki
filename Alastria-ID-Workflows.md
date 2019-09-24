@@ -1,10 +1,12 @@
-
-
 ## Subject Status and Transitions 
 
-This is an analysis of the different situations which are possible for a subject depending on if he has an Alastria ID or not. There are different cases depending of if the subject has a Legacy ID or not. A Legacy ID is a valid ID on an entity which is part of Alastria consortium.
+A digital identity allows the user to authenticate and present (certified) personal information in order to get a service, those actions require the creation or set-up of a digital identity and the gathering of certified personal information (credentials) from trusted sources.
 
-Here there are all the possible cases shown with a status table.
+To use Alastria Id in before a given Entity (service Provider Credential Issuer) the user should have an Alastria Id and that Alastria Id must be linked to the user legacy identifier that the entity uses internally to identify the user (Legacy Id).
+
+This is an analysis of the different situations which are possible for a subject-entity relationship depending on whether the user has an Alastria Id, a Legacy Id for that entity and whether they are linked or not.
+
+All the possible situations are shown in a status table:
 
 |Status |Subject has <br>Alastria ID &nbsp;|Subject has <br>Legacy ID	|Next status <br>(Entity)	|Next status <br>(Other entities)&nbsp; &nbsp;
 | :---------:|:---------:|:--------------------:|:---------:|:------------------------:|
