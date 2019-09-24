@@ -2,7 +2,7 @@
 
 A digital identity allows the user/subject to authenticate and present (certified) personal information in order to get a service, those actions require the creation or set-up of a digital identity and the gathering of certified personal information (credentials) from trusted sources.
 
-To use Alastria Id in before a given Entity (service Provider Credential Issuer) the user should have an Alastria Id and that Alastria Id must be linked to the user legacy identifier that the entity uses internally to identify the user (Legacy Id).
+To use Alastria Id in front of a given Entity (service Provider or Credential Issuer) the user should have an Alastria Id and that Alastria Id must be linked to the user legacy identifier that the entity uses internally to identify the user (Legacy Id).
 
 This is an analysis of the different situations which are possible for a subject-entity relationship depending on whether the user has an Alastria Id, a Legacy Id for that entity and whether they are linked or not.
 
