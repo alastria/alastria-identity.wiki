@@ -21,7 +21,7 @@ An Alastria Id can be used in front of an entity when in status E: Alastria Id a
 ## User Stories (US)
 
 ### 1. Alastria ID Creation (US-1.x)
-Based on the previous status table, there are different User Stories related to the Alastria ID Creation, in order to reach status _E_, depending current subject/situation.
+Based on the previous status table, there are different User Stories related to the Alastria ID Creation, in order to reach **status E**, depending current subject/situation.
 
 || User Story |Transition |Required Steps| UML Sequence Diagram|
 |:-|:---------|:---------:|:-------------|:--|
@@ -31,7 +31,7 @@ Based on the previous status table, there are different User Stories related to 
 |US-1.4|Alastria ID & Legacy ID Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. Alastria ID Authentication <br> 3. Linking Alastria ID with Legacy Id|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)| [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.4%20Alastria%20ID%20%26%20Legacy%20ID%20Linking.png)|
 
 ### 2. Alastria ID regular usage (US-2.x)
-The subject must **always** be in status _E_ having both, Alastria ID and linked Legacy Id.
+The subject must **always** be in **status E** having both, Alastria ID and linked Legacy Id.
 
 || User Story | UML Sequence Diagram|
 |:-|:---------| :--|
