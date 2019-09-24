@@ -1,6 +1,6 @@
 ## Subject Status and Transitions 
 
-A digital identity allows the user to authenticate and present (certified) personal information in order to get a service, those actions require the creation or set-up of a digital identity and the gathering of certified personal information (credentials) from trusted sources.
+A digital identity allows the user/subject to authenticate and present (certified) personal information in order to get a service, those actions require the creation or set-up of a digital identity and the gathering of certified personal information (credentials) from trusted sources.
 
 To use Alastria Id in before a given Entity (service Provider Credential Issuer) the user should have an Alastria Id and that Alastria Id must be linked to the user legacy identifier that the entity uses internally to identify the user (Legacy Id).
 
@@ -16,10 +16,12 @@ All the possible situations are shown in a status table:
 |_D_		|Yes			| Yes <br>(not linked)|E				|No change			|
 |_E_			|Yes			|Yes<br>(already linked)|No change	|No change			| 
 
+An Alastria Id can be used in front of an entity when in status E: Alastria Id an Legacy Id available and linked. Most entities currently identify users internally with a Legacy Id, we expect that Alastria Id can play that rile in the future removing the need for a Legacy Id at least for new users. 
+
 ## User Stories (US)
 
 ### 1. Alastria ID Creation (US-1.x)
-Based on the previous status table, there are different User Stories related to the Alastria ID Creation depending on the situation of the subject.
+Based on the previous status table, there are different User Stories related to the Alastria ID Creation, in order to reach status _E_, depending current subject/situation.
 
 || User Story |Transition |Required Steps| UML Sequence Diagram|
 |:-|:---------|:---------:|:-------------|:--|
@@ -29,7 +31,7 @@ Based on the previous status table, there are different User Stories related to 
 |US-1.4|Alastria ID & Legacy ID Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. Alastria ID Authentication <br> 3. Linking Alastria ID with Legacy Id|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)| [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.4%20Alastria%20ID%20%26%20Legacy%20ID%20Linking.png)|
 
 ### 2. Alastria ID regular usage (US-2.x)
-The subject must **always** be in status _E_ having both, Alastria ID and Legacy ID.
+The subject must **always** be in status _E_ having both, Alastria ID and linked Legacy Id.
 
 || User Story | UML Sequence Diagram|
 |:-|:---------| :--|
