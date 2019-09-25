@@ -45,5 +45,8 @@ The subject must **always** be in **status E** having both, Alastria ID and link
 ||US-2.3.3|Presentation Query Status |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.7%20Alastria%20ID%20Presentation%20Query%20Status.png)|
 ||US-2.3.4|Expiring Presentation | _Out of MVP scope_|
 
-### 3. Alastria ID destruction (US-3.x)
+### 3. Alastria ID recovery (US-3.x)
+_Out of MVP scope_
+
+### 4. Alastria ID end of life(US-4.x)
 _Out of MVP scope_
