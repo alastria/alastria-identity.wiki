@@ -29,14 +29,75 @@ A continuación se describen paso a paso cada una de las acciones.
 	1. El SP  genera un objeto JSON con formato AT (Alastria Token) que permita enlazar esta identificación con el paso siguiente.
 	2. El SP solicita al usuario la llave pública de usuario (Generada en el punto 1).
 
-Modelo de datos objeto JSON:
-  ```
-  {
-    URLGateWay  : http:www.gateway_socio.com
-    URLCallBack : http:www.backend_service_provider.com/callback //Opcional
-    AlastriaIDServiceProvider : 0xServiceProvider
-  }.firma_service_provider
-  ```
+El modelo de datos del objeto JSON **Alastria Token**, debe seguir la estructura:
+- Cabecera
+- Contenido (Payload)
+- Firma
+
+El AT es representado por una secuencia de las tres partes (cabecera, contenido y firma) codificadas en Base64url y separadas por ‘.’ (xxxxx.yyyyy.zzzzz)
+
+CABECERA
+
+Debe incluir:
+- Tipo de token (“typ”: Type)
+- Algoritmo de hashing (“alg”: Algorithm):
+
+Ejemplo de cabecera:
+```
+{
+"alg": "HS256",
+"typ": "JWT"
+}
+```
+CONTENIDO
+
+El contenido debe incluir:
+- Alastria ID del proveedor que envía el token (“iss”: Issuer).
+- URL del Alatria Open Access del proveedor (“aoa”: AOA url).
+- URL del callback a la que se debe responder con la dirección pública del usuario (“cbu”: Callback url).
+- Identificador de la red Alastria ("ani": Alastria network id)
+- Fecha de emisión (“iat”: Issue at).
+- Fecha de caducidad (“exp”: Expiration time).
+
+Opcionalmente se puede incluir:
+- Fecha de activación del token (“nbf”: Not before)
+- Identificador único de token (“jti”: JWT ID)
+
+Ejemplo de contenido:
+```
+{
+"jti ": "slfkjs-0923-...",
+"iss": "0x...",
+"aoa": "http://www.aoa_socio.com",
+"cbu": "http://www.backend_service_provider.com/callback",
+"ani": "1",
+"iat ": 14344660338,
+"exp" 1434663938,
+"nbf ": 14344660338,
+}
+```
+
+FIRMA
+Firma estándar JWT
+
+Ejemplo de Alastria Token completo:
+
+```
+{
+"alg": "HS256",
+"typ": "JWT"
+}.{
+"jti ": "slfkjs-0923-...",
+"iss": "0x...",
+"aoa": "http://www.aoa_socio.com",
+"cbu": "http://www.backend_service_provider.com/callback",
+"ani": "1",
+"iat ": 14344660338,
+"exp" 1434663938,
+"nbf ": 14344660338,
+}.firma_entidad
+```
+
 El SP manda una notificación Push al móvil del usuario o presenta un QR que es escaneado por el móvil
 
 3. Creación de Alastria ID por el usuario, enviando al GateWay un Alastria Identity Creation (AIC) con los siguientes datos:
