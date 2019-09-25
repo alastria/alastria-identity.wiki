@@ -24,4 +24,6 @@ Still work in progress.
 ### US-1.2.3 Presentation Query Status
 ### US-1.2.4 Expiring Presentation
 
-# 3. Alastria ID destruction 
+# 3. Alastria ID recovery 
+
+# 4. Alastria ID end of life
