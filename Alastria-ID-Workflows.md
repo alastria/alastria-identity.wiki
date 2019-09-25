@@ -35,15 +35,15 @@ The subject must **always** be in **status E** having both, Alastria ID and link
 
 ||| User Story | UML Sequence Diagram|
 |:-|:-|:---------| :--|
-|US-2.1 Authentication|US-2.1|Alastria ID Authentication| [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.1%20Alastria%20ID%20Authentication.png)|
-|US-2.2 Credentials|US-2.2.1|Alastria ID Credential Issuance|  [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2%20Alastria%20ID%20Credential%20Issuance.png)|
-||US-2.2.2|Alastria ID Credential Revocation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.png)|
-||US-2.2.3|Alastria ID Credential Query Status|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.6%20Alastria%20ID%20Credential%20Query%20Status.png)|
-||US-2.2.4|Alastria ID Expiring Credential | _Out of MVP scope_|
-|US-2.3 Presentations|US-2.3.1|Alastria ID Present Presentation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.4%20Alastria%20ID%20Present%20Presentation.png)|
-||US-2.3.2|Alastria ID Withdraw Presentation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.5%20Alastria%20ID%20Withdraw%20Presentation.png)|
-||US-2.3.3|Alastria ID Presentation Query Status |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.7%20Alastria%20ID%20Presentation%20Query%20Status.png)|
-||US-2.3.4|Alastria ID Expiring Presentation | _Out of MVP scope_|
+|US-2.1 Alastria ID Authentication|US-2.1| Alastria ID Authentication| [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.1%20Alastria%20ID%20Authentication.png)|
+|US-2.2 Alastria ID Credentials|US-2.2.1|Credential Issuance|  [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2%20Alastria%20ID%20Credential%20Issuance.png)|
+||US-2.2.2|Credential Revocation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.png)|
+||US-2.2.3|Credential Query Status|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.6%20Alastria%20ID%20Credential%20Query%20Status.png)|
+||US-2.2.4|Expiring Credential | _Out of MVP scope_|
+|US-2.3 Alastria ID Presentations|US-2.3.1| Present Presentation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.4%20Alastria%20ID%20Present%20Presentation.png)|
+||US-2.3.2|Withdraw Presentation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.5%20Alastria%20ID%20Withdraw%20Presentation.png)|
+||US-2.3.3|Presentation Query Status |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.7%20Alastria%20ID%20Presentation%20Query%20Status.png)|
+||US-2.3.4|Expiring Presentation | _Out of MVP scope_|
 
 ### 3. Alastria ID destruction (US-3.x)
 _Out of MVP scope_
