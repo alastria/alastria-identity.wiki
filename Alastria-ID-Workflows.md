@@ -30,7 +30,7 @@ An Alastria Id is ready for recurrent _regular usage_ in front of an entity when
 Based on the previous status table, there are different User Stories related to the Alastria ID Creation, in order to reach **status E**, depending current subject/situation.
 
 || User Story |Transition |Required Steps| UML Sequence Diagram|Actions and Objects Definition|
-|:-:|:---------:|:---------:|:--------------------------|:--:|:--:|
+|:-:|:--:|:--:|:------------------------------|:--:|:--:|
 |US-1.1 &nbsp;| Legacy Onboarding| A&rightarrow;B|1. Legacy Onboarding| - |-|
 |US-1.2|Alastria ID Creation|B&rightarrow;E|1. Legacy Authentication<br> 2. Wallet Download<br> 3. Key Pair Generation (Wallet) <br> 4. Alastria ID Generation <br> 5. Linking Alastria ID with Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.2%20Alastria%20ID%20Creation.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Actions-and-Objects-Definition#us-12-alastria-id-creation)|
 |US-1.3|Legacy Onboarding with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication <br> 2. Presentation + [Legacy onboarding] <br> 3. Linking Alastria ID with Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.3%20Legacy%20Onboarding%20with%20Alastria%20ID.png)|-|
