@@ -6,7 +6,7 @@ For pseudonymous single usage, i.e. presenting some information in order to get 
 
 When authentication is required or, when recurrent service is going to be provided or when the service provider needs to record the presentation gathered, the Alastria Id could be recorded in order to make easier to provide the service or record interactions with the user.
 
-For Credential Issuance linked to an Alastria Id, the Alastria Id must also be recorded.
+For Credential Issuance linked to an Alastria Id, the Alastria Id must also be recorded by the entity.
 
 Then to use Alastria Id in front of a given Entity (service Provider or Credential Issuer) the user Alastria Id is likely to be recorded by the entity. When there is another identifier used by the entity to identify internally the same user (Legacy Id), the Alastria ID and the Legacy ID should be linked together.
 
