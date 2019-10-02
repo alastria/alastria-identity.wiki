@@ -1,10 +1,16 @@
 ## Subject Status and Transitions 
 
-A digital identity allows the user/subject to authenticate and present (certified) personal information in order to get a service, those actions require the creation or set-up of a digital identity and the gathering of certified personal information (credentials) from trusted sources.
+A digital identity allows the user/subject to authenticate and present (certified) personal information in order to get a service, those actions require the creation and set-up of a digital identity and the gathering of certified personal information (credentials) from trusted sources.
 
-To use Alastria Id in front of a given Entity (service Provider or Credential Issuer) the user should have an Alastria Id and that Alastria Id must be linked to the user legacy identifier that the entity uses internally to identify the user (Legacy Id).
+For pseudonymous single usage, i.e. presenting some information in order to get a service where the Service Provider does not need to record anything and is not going to provide services in a recurrent way an Alastria Id is enough. Consider for example a user presenting a credential entitling to obtain a digital asset (photo, song, etc.) or access to a given place (building, conference center).
 
-This is an analysis of the different situations which are possible for a subject-entity relationship depending on whether the user has an Alastria Id, a Legacy Id for that entity and whether they are linked or not.
+When authentication is required or, when recurrent service is going to be provided or when the service provider needs to record the presentation gathered, the Alastria Id could be recorded in order to make easier to provide the service or record interactions with the user.
+
+For Credential Issuance linked to an Alastria Id, the Alastria Id must also be recorded.
+
+Then to use Alastria Id in front of a given Entity (service Provider or Credential Issuer) the user Alastria Id is likely to be recorded by the entity. When there is another identifier used by the entity to identify internally the same user (Legacy Id), the Alastria ID and the Legacy ID should be linked together.
+
+The different situations which are possible for the relationship between a subject and a given entity (Service Provider or Credential Issuer), depending on whether the user has an Alastria Id, a Legacy Id for that entity and whether Alastria Id is recorded by the entity (and linked to the Legacy Id or not).
 
 All the possible situations are shown in a status table:
 
