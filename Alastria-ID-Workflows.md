@@ -33,8 +33,8 @@ Based on the previous status table, there are different User Stories related to 
 |:-:|:--:|:--:|:------------------------------|:--:|:--:|
 |US-1.1| Legacy Onboarding| A&rightarrow;B|1. Legacy Onboarding| - |-|
 |US-1.2|Alastria ID Creation|B&rightarrow;E|1. Legacy Authentication<br> 2. Wallet Download<br> 3. Key Pair Generation (Wallet) <br> 4. Alastria ID Generation <br> 5. Linking Alastria ID with Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.2%20Alastria%20ID%20Creation.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Actions-and-Objects-Definition#us-12-alastria-id-creation)|
-|US-1.3|Onboarding with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication <br> 2. Presentation + [Legacy onboarding] <br> 3. Linking Alastria ID with Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.3%20Legacy%20Onboarding%20with%20Alastria%20ID.png)|-|
-|US-1.4|Alastria Id Registration & Legacy Id Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. Alastria ID Authentication <br> 3. Linking Alastria ID with Legacy Id|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)| -|
+|US-1.3|Onboarding<br>with Alastria ID|C&rightarrow;E|1. Alastria ID Authentication <br> 2. Presentation + [Legacy onboarding] <br> 3. Linking Alastria ID with Legacy ID|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.3%20Legacy%20Onboarding%20with%20Alastria%20ID.png)|-|
+|US-1.4|Alastria Id Registration<br>& Legacy Id Linking|D&rightarrow;E|1. Legacy Authentication<br> 2. Alastria ID Authentication <br> 3. Linking Alastria ID with Legacy Id|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)| -|
 
 ### 2. Alastria ID regular usage (US-2.x)
 The subject must **always** be in **status E** having both, Alastria ID and linked Legacy Id.
