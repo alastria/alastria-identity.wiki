@@ -22,7 +22,7 @@ All the possible situations are shown in a status table:
 |_D_		|Yes<br>(unrecorded)	|Yes 			|E			|No change	|
 |_E_		|Yes<br>(recorded and linked)|Yes		|No change		|No change	| 
 
-An Alastria Id is _fully operational_ in front of an entity when in status E: Alastria Id an Legacy Id available and linked. Most entities currently identify users internally with a Legacy Id, we expect that Alastria Id can play that role in the future removing the need for a Legacy Id at least for new users. 
+An Alastria Id is ready for recurrent _regular usage_ in front of an entity when in status E: Alastria Id recorded and linked to Legacy Id when required. Most entities currently identify users internally with a Legacy Id, we expect that Alastria Id can play that role in the future removing the need for a different Legacy Id at least for new users. 
 
 ## User Stories (US)
 
