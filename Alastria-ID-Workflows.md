@@ -15,12 +15,12 @@ The different situations which are possible for the relationship between a subje
 All the possible situations are shown in a status table:
 
 |Status |Subject has <br>Alastria ID &nbsp;|Subject has <br>Legacy ID	|Next status <br>(Entity)	|Next status <br>(Other entities)&nbsp; &nbsp;
-| :---------:|:---------:|:--------------------:|:---------:|:------------------------:|
-|_A_		|No			|No			|B						|No change			|
-|_B_		|No			|Yes			|E 			| A&rightarrow;C<br> OR <br>B&rightarrow;D		| 
-|_C_		|Yes			|No			|E                      | No change| 
-|_D_		|Yes			| Yes <br>(not linked)|E				|No change			|
-|_E_			|Yes			|Yes<br>(already linked)|No change	|No change			| 
+| :------------:|:------------:|:----------------:|:------------------:|:------------------------:|
+|_A_		|No			|No			|B			|No change	|
+|_B_		|No			|Yes			|E 			| A&rightarrow;C<br> OR <br>B&rightarrow;D| 
+|_C_		|Yes			|No			|E                      |No change	| 
+|_D_		|Yes<br>(unrecorded)	|Yes 			|E			|No change	|
+|_E_		|Yes<br>(recorded and linked)|Yes		|No change		|No change	| 
 
 An Alastria Id is _fully operational_ in front of an entity when in status E: Alastria Id an Legacy Id available and linked. Most entities currently identify users internally with a Legacy Id, we expect that Alastria Id can play that role in the future removing the need for a Legacy Id at least for new users. 
 
