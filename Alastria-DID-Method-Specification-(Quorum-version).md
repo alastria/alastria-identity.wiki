@@ -375,7 +375,8 @@ Many of the fields in the JWT payload of a presentation are the same as in a ver
       "JWT"
     ],
     "type": ["VerifiablePresentation"],
-    "proc": "H398sjHd...kldjUYn475n",
+    "procHash": "H398sjHd...kldjUYn475n",
+    "procUrl": "https://www.metrovacesa.com/alastria/businessprocess/4583",
     // base64url-encoded JWT as string
     "verifiableCredential": [{ ... }]
   }
@@ -452,7 +453,7 @@ We are going to use an example payload for a Presentation Request to explain its
     ],
     "type": ["VerifiablePresentationRequest"],
     "procHash": "H398sjHd...kldjUYn475n",
-	"procUrl": "https://www.metrovacesa.com/alastria/businessprocess/4583",
+    "procUrl": "https://www.metrovacesa.com/alastria/businessprocess/4583",
     "data": [
       {
         "@context": "JWT",
