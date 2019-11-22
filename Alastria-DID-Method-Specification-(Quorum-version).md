@@ -301,7 +301,7 @@ Note that the "**jti**" fields are different, identifying different credentials.
     ],
     "type": ["VerifiableCredential", "AlastriaExampleCredential"],
     "credentialSubject": {
-      "levelOfAssurance": "Basic",
+      "levelOfAssurance": "Low",
 	  "email": "perico.perez@example.com",
       "email_verified": "false",
 	}
@@ -324,7 +324,7 @@ Note that the "**jti**" fields are different, identifying different credentials.
     ],
     "type": ["VerifiableCredential", "AlastriaExampleCredential"],
     "credentialSubject": {
-      "levelOfAssurance": "Basic",
+      "levelOfAssurance": "Low",
       "phone_number": "+34999999999",
       "phone_number_verified": "false",
 	}
