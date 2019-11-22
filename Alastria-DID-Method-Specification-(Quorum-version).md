@@ -220,7 +220,7 @@ An example payload for a credential of the name of a natural person is the follo
 
 ```javascript
 {
-  "jti": "https://www.metrovacesa.com/alastria/credentials/3732",
+  "jti": "https://www.oneweb.com/alastria/credentials/3732",
   "iss": "did:alastria:quorum:redt:HsdfjSjqd63hg...mked736hw7jj",
   "sub": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "iat": 1525465044,
@@ -288,7 +288,7 @@ Note that the "**jti**" fields are different, identifying different credentials.
 
 ```javascript
 {
-  "jti": "https://www.metrovacesa.com/alastria/credentials/3733",
+  "jti": "https://www.oneweb.com/alastria/credentials/3733",
   "iss": "did:alastria:quorum:redt:HsdfjSjqd63hg...mked736hw7jj",
   "sub": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "iat": 1525465044,
@@ -311,7 +311,7 @@ Note that the "**jti**" fields are different, identifying different credentials.
 
 ```javascript
 {
-  "jti": "https://www.metrovacesa.com/alastria/credentials/3734",
+  "jti": "https://www.oneweb.com/alastria/credentials/3734",
   "iss": "did:alastria:quorum:redt:HsdfjSjqd63hg...mked736hw7jj",
   "sub": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "iat": 1525465044,
@@ -335,6 +335,10 @@ Note that the "**jti**" fields are different, identifying different credentials.
 ## 3.3. Credential Signature
 
 The signature part is computed according to the JWS specification, without any modification or extension.
+
+## 3.4. Multiple credentials
+
+When an issuer needs to send multiple credentials to a user, that can be send as a JWT array of credentials named "verifiableCredential".
 
 # 4. Presentation
 
