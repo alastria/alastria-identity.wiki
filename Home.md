@@ -28,7 +28,10 @@ The Alastria Identity project has different repositories:
 |:----------------- |:-------------|:-------------| 
 | alastria-wallet     |https://github.com/alastria/alastria-wallet | IONIC application for final users to manage identity and credentials|  
 | alastria-identity     |https://github.com/alastria/alastria-identity     |Smart Contracts in Solidity| 
-| alastria-identity-lib    |https://github.com/alastria/alastria-identity-lib |Typescript Library to easily interact with the alastria-identity smart contracts| 
+| alastria-identity-lib    |https://github.com/alastria/alastria-identity-lib |Typescript Library to easily interact with the alastria-identity smart contracts|
+| alastria-identity-example |https://github.com/alastria/alastria-identity-example| Example of how to interact with the libraries from alastria-identity-lib|
+| alastria-identity-entity |https://github.com/alastria/alastria-identity-entity| Example of Entity in Alastria|
+
 
 ## User Experience
 To deepen in the customer journeys go to [User Experience](https://github.com/alastria/alastria-identity/wiki/User-Experience).
