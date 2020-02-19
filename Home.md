@@ -23,7 +23,7 @@ It also includes the format for Alastria Attestations and Claim Presentations in
 
 ## GitHub Repositories
 The Alastria Identity project has different a layer architecture. The code is divided in different repositories.
-
+![Alastria Identity Architecture](https://github.com/alastria/alastria-identity/blob/develop/docs/img/AlastriaIdentityArchitecture.png)
 
 |Repository| URL |What it is |  
 |:----------------- |:-------------|:-------------| 
