@@ -22,7 +22,8 @@ It also includes the format for Alastria Attestations and Claim Presentations in
 [Alastria DID Method Specification - Quorum](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification-(Quorum-version))
 
 ## GitHub Repositories
-The Alastria Identity project has different repositories:
+The Alastria Identity project has different a layer architecture. The code is divided in different repositories.
+
 
 |Repository| URL |What it is |  
 |:----------------- |:-------------|:-------------| 
