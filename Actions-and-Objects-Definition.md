@@ -81,7 +81,16 @@ base64UrlEncode(payload),
 RSA private key)
 
 # 1. Alastria ID Creation
-## US-1.2 Alastria ID Creation
+## US-1.2 Alastria ID Creation (AIC)
+Se trata de un objeto que construye el wallet cuando un subject quiere crearse un Alastria ID. 
+Contiene la siguiente información:
+- Transacción del create Alastria ID firmada por el sujeto
+- Alastria Token **sin firmar**
+- clave pública del sujeto
+
+Una vez que el wallet construye ese objeto con ayuda de la librería, el wallet lo firma y se lo envía a la entidad
+gracias a que conoce la dirección de callback que se encontraba dentro del Alastria Token.
+
 [TODO cpastor]
 
 ## US-1.3 Legacy Onboarding with Alastria ID
