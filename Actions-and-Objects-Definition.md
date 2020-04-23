@@ -58,9 +58,9 @@ Ejemplo de contenido:
 "gwu": "http://www.gateway_socio.com",
 "cbu": "http://www.backend_service_provider.com/callback",
 "ani": "1",
-"iat ": 14344660338,
-"exp" 1434663938,
-"nbf ": 14344660338,
+"iat": 14344660338,
+"exp": 1434663938,
+"nbf": 14344660338,
 }
 
 FIRMA
@@ -80,6 +80,10 @@ base64UrlEncode(header) + "." +
 base64UrlEncode(payload),
 RSA private key)
 
+## 0.2 Alastria Session (AS)
+
+## 0.3 Alastria ID Creation (AIC)
+
 # 1. Alastria ID Creation
 ## US-1.2 Alastria ID Creation (AIC)
 Se trata de un objeto que construye el wallet cuando un subject quiere crearse un Alastria ID. 
@@ -88,16 +92,22 @@ Contiene la siguiente información:
 - Alastria Token **sin firmar**
 - clave pública del sujeto
 
-Una vez que el wallet construye ese objeto con ayuda de la librería, el wallet lo firma y se lo envía a la entidad
-gracias a que conoce la dirección de callback que se encontraba dentro del Alastria Token.
 
 [TODO cpastor]
 
+# 1. Alastria ID Creation Flows
+
+## US-1.2 Alastria ID Creation
+
+Una vez que el wallet construye ese objeto con ayuda de la librería, el wallet lo firma y se lo envía a la entidad
+gracias a que conoce la dirección de callback que se encontraba dentro del Alastria Token.
+
 ## US-1.3 Legacy Onboarding with Alastria ID
+
 ## US-1.4 Alastria ID & Legacy ID Linking
 
 
-# 2. Alastria ID Regular Use
+# 2. Alastria ID Regular Use Flows
 ## US-2.1 Alastria ID Authentication
 ### US-2.1.1 Alastria ID Authentication
 ## US-2-2 Credentials
@@ -111,6 +121,6 @@ gracias a que conoce la dirección de callback que se encontraba dentro del Alas
 ### US-1.2.3 Presentation Query Status
 ### US-1.2.4 Expiring Presentation
 
-# 3. Alastria ID recovery 
+# 3. Alastria ID recovery Flows
 
-# 4. Alastria ID end of life
+# 4. Alastria ID end of life Flows
