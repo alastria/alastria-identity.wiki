@@ -25,26 +25,20 @@ Header example:
 
 Valid algorithm are as follow:
 
-“alg” Algoritmo usado
+“alg” Algoritmo usado:
+
+```
 HS256 HMAC using SHA-256 hash algorithm
-
 HS384 HMAC using SHA-384 hash algorithm
-
 HS512 HMAC using SHA-512 hash algorithm
-
 RS256 RSASSA using SHA-256 hash algorithm
-
 RS384 RSASSA using SHA-384 hash algorithm
-
 RS512 RSASSA using SHA-512 hash algorithm
-
 ES256 ECDSA using P-256 curve and SHA-256 hash algorithm
-
 ES384 ECDSA using P-384 curve and SHA-384 hash algorithm
-
 ES512 ECDSA using P-521 curve and SHA-512 hash algorithm
-
 none No digital signature or MAC value included
+```
 
 PAYLOAD
 
@@ -90,6 +84,7 @@ Optional fields are as follows:
 - “jti”: JWTID. JWT unique identifier
 
 Alastria Token payload example:
+```
 {
 "jti ": "slfkjs-0923-...",
 "iss": ""DID:ala:quor:redT:bc0..."",
@@ -98,9 +93,9 @@ Alastria Token payload example:
 "ani": "1",
 "iat": 14344660338,
 "exp": 15346639338,
-"nbf": 14344660338,
+"nbf": 14344660338
 }
-
+```
 
 ## 0.2 Alastria Session (AS)
 
@@ -118,6 +113,7 @@ Optional fields are as follows:
 - “jti”: JWTID. JWT unique identifier
 
 Alastria Session payload example:
+```
 {
 "jti ": "slfkjs-0923-...",
 "context": "https://w3id.org/did/v1"
@@ -128,6 +124,7 @@ Alastria Session payload example:
 "exp": 15346639338,
 "nbf": 14344660338,
 }
+```
 
 ## 0.3 Alastria ID Creation (AIC)
 Is the JWT object sent by the subject from her wallet to register an Alastria DID, thus completing the creation of an Alastria ID.
@@ -138,12 +135,13 @@ The following fields are mandatory:
 "publicKey":publicKey. Hex coded (without initial 0x) Subject's Public Key.
 
 Alastria Identity Creation payload example:
+```
 {
 "createAlastriaTX":"0xf9...",
 "alastriaToken":"ey...",
 "publicKey":"2e..."
 }
-
+```
 [TODO cpastor]
 
 # 1. Alastria ID Creation Flows
