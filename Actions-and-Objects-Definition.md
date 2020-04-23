@@ -4,14 +4,14 @@ Still work in progress.
 
 # 0. Objects Definition
 
-Following JWT specification the Alastria Token must follow the following structure:
+Alastria Objects are currently coded as JWT objects, so following JWT specifications they are structured in three parts:
 - Header
 - Payload
 - Signature
 
-Alastria objects are thus represented as three parts (Header, Payload and Signature)coded as Base64url and concatenated with ‘.’ (xxxxx.yyyyy.zzzzz)
+Alastria JWT objects are thus represented as three Base64url parts and concatenated with ‘.’ (xxxxx.yyyyy.zzzzz)
 
-HEADER
+**HEADER**
 
 The header must be composed of:
 - Token type (“typ”: Type)
@@ -40,12 +40,11 @@ ES512 ECDSA using P-521 curve and SHA-512 hash algorithm
 none No digital signature or MAC value included
 ```
 
-PAYLOAD
+**PAYLOAD**
 
 The payload content depends on the Alastria Object type: AT, AS and AIC.
 
-
-SIGNATURE:
+**SIGNATURE**
 
 Signature includes header and payload and must use the hashing algorithm specidied in the header
 
@@ -69,7 +68,7 @@ RSA private key)
 
 Header and signature parts follow JWT rules as explained in  section [0. Objects Definition](0.-Objects-Definition)
 
-PAYLOAD
+**PAYLOAD**
 
 The following fields are mandatory:
 - “iss”: Issuer. Alastria DID of the sender (issuer) of the AT, could be an Issuer or a Service Provider in Alastria ID model terms.
@@ -101,6 +100,8 @@ Alastria Token payload example:
 
 Header and signature parts follow JWT rules as explained in  section [0. Objects Definition](0.-Objects-Definition)
 
+**PAYLOAD**
+
 The following fields are mandatory:
 - “iss”: Issuer. Alastria DID of the sender (issuer) of the Alastria Session, usually the User in Alastria ID model.
 - "context": The context of the JWT
@@ -128,6 +129,8 @@ Alastria Session payload example:
 
 ## 0.3 Alastria ID Creation (AIC)
 Is the JWT object sent by the subject from her wallet to register an Alastria DID, thus completing the creation of an Alastria ID.
+
+**PAYLOAD**
 
 The following fields are mandatory:
 "createAlastriaTX":createAlastriaTX. Hex coded (with initial 0x) createAlastriaID Transaction signed by the subject.
