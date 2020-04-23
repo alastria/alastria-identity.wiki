@@ -1,4 +1,4 @@
-**Version: 17-07-2019**
+**Version: 23-04-2020**
 
 <!-- TOC -->
 
@@ -23,7 +23,8 @@
     - [5.1. Presentation Request Header](#51-presentation-request-header)
     - [5.2. Presentation Request Payload](#52-presentation-request-payload)
     - [5.3. Presentation Request Signature](#53-presentation-request-signature)
-
+- [6. Private Metadata Sharing - Private Sharing Multi Hashes](#6-Private-Metadata-Sharing-Private-Sharing-Multi-Hashes)
+ 
 <!-- /TOC -->
 
 # 1. Introduction
@@ -514,3 +515,7 @@ The following is a brief description of the fields in the example Presentation R
 ## 5.3. Presentation Request Signature
 
 The signature part is computed according to the JWS specification, without any modification or extension.
+
+# 6. Private Metadata Sharing - Private Sharing Multi Hashes
+
+[Credential & Presentations Life Cycle and PSM Hashes Technnical definition](https://github.com/alastria/alastria-identity/blob/feature/newdoc/docs/PSM_Hashes.asc)
