@@ -23,7 +23,7 @@
     - [5.1. Presentation Request Header](#51-presentation-request-header)
     - [5.2. Presentation Request Payload](#52-presentation-request-payload)
     - [5.3. Presentation Request Signature](#53-presentation-request-signature)
-- [6. Private Metadata Sharing - Private Sharing Multi Hashes](#6-Private-Metadata-Sharing-Private-Sharing-Multi-Hashes)
+- [6. Private Metadata Sharing and Private Sharing Multi Hashes](#6-Private-Metadata-Sharing-and-Private-Sharing-Multi-Hashes)
  
 <!-- /TOC -->
 
@@ -35,10 +35,12 @@ This document is divided into two parts:
 
 * The first one defines the Alastria DID Method Specification, describing the Alastria DID Scheme and the Alastria DID Document.
 
-* The second part describes the format for Alastria Claims and Presentations in the current Alastria Red T, based on 
+* The second part describes the format for Alastria Credentials and Presentations in the current Alastria Red T, based on 
 [Quorum](https://github.com/jpmorganchase/quorum).
 
-The objective of this document is to be aligned with the work on Decentralized IDs (DIDs) and Verifiable Credentials being carried out by the [Verifiable Claims Working Group](https://www.w3.org/2017/vc/WG/). The specs are already on the CR (Candidate Recommendation) phase and they may still change. However, its maturity is enough to assume that the changes are going to be minor so it makes sense to align the Alastria DID Method Specification as much as possible to those specifications.
+* The third part describes the Credentials and Presentation Life Cycle and the Private Credential Multi Hashes (PSM Hashes) used to anchor Credential and Presentation actions ensuring privacy. 
+
+The objective of this document is to be aligned with the work on Decentralized IDs (DIDs) and Verifiable Credentials being carried out by the [Verifiable Credentials Working Group](https://www.w3.org/2017/vc/WG/). The specs are already on the CR (Candidate Recommendation) phase and they may still change. However, its maturity is enough to assume that the changes are going to be minor so it makes sense to align the Alastria DID Method Specification as much as possible to those specifications.
 
 The representation format used in this version of the Alastria DID Method Specification is the one referred as JSON-LD with the proof in JWT format in the W3C Verifiable Credentials Data Model 1.0.
 
@@ -207,7 +209,7 @@ A list of defined "**alg**" values can be found in the IANA [JSON Web Signature 
 
 However, the currently defined schemes are not compatible with Ethereum keys and signature procedures. The most similar one would be the "**ES256**", which is a signature suite that uses the elliptic curve defined by NIST P-256, aka *secp256r1* or *prime256v1*. In contrast, Bitcoin and Ethereum use the *secp256k1* curve.
 
-There is however an [IETF draft proposal](https://tools.ietf.org/html/draft-jones-webauthn-secp256k1-00) to include a signature scheme using the *secp256k1* curve, and this is the recommended signature scheme to use in the Alastria claims represented as JWT tokens.
+There is however an [IETF draft proposal](https://tools.ietf.org/html/draft-jones-webauthn-secp256k1-00) to include a signature scheme using the *secp256k1* curve, and this is the recommended signature scheme to use in the Alastria Credentials represented as JWT tokens.
 
 The proposed signature name (already registered in IANA) is "**ES256K**" which is the name used in the example header above.
 
@@ -516,6 +518,6 @@ The following is a brief description of the fields in the example Presentation R
 
 The signature part is computed according to the JWS specification, without any modification or extension.
 
-# 6. Private Metadata Sharing - Private Sharing Multi Hashes
+# 6. Private Metadata Sharing and Private Sharing Multi Hashes
 
 [Credential & Presentations Life Cycle and PSM Hashes Technnical definition](https://github.com/alastria/alastria-identity/blob/feature/newdoc/docs/PSM_Hashes.asc)
