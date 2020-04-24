@@ -1,4 +1,4 @@
-On this page you can find the definition of the standard Alastria ID objects, namely Alastria Token(AT), Alastria Session (AS) and Alastria Identity Creation (AIC); and the technicals details of the [Alastria ID Workflows](https://github.com/alastria/alastria-identity/wiki/Alastria-ID-Workflows), including some detailled sequence diagrams. 
+On this page you can find the definition of the standard Alastria ID objects, namely Alastria Token(AT), Alastria Session (AS) and Alastria Identity Creation (AIC); and the technicals details of the [Alastria ID Workflows](https://github.com/alastria/alastria-identity/wiki/Alastria-ID-Workflows), including some detailled sequence diagrams.
 
 Still work in progress.
 
@@ -9,7 +9,7 @@ Alastria Objects are currently coded as JWT objects, so following JWT specificat
 - Payload
 - Signature
 
-Alastria JWT objects are thus represented as three Base64url parts and concatenated with ‘.’ (xxxxx.yyyyy.zzzzz)
+WHen required (i.e.: communication) Alastria JWT objects are represented as three Base64url parts concatenated with ‘.’ (xxxxx.yyyyy.zzzzz)
 
 **HEADER**
 
@@ -62,7 +62,7 @@ RSASHA256(
 base64UrlEncode(header) + "." +
 base64UrlEncode(payload),
 RSA private key)
- 
+
 
 ## 0.1 Alastria Token (AT)
 
@@ -82,17 +82,28 @@ Optional fields are as follows:
 - “nbf”: NotBefore. Token activation date
 - “jti”: JWTID. JWT unique identifier
 
-Alastria Token payload example:
+Alastria Token payload examples:
 ```
 {
 "jti ": "slfkjs-0923-...",
-"iss": ""DID:ala:quor:redT:bc0..."",
+"iss": ""did:ala:quor:redT:bc0..."",
 "gwu": "http://www.gateway_socio.com",
 "cbu": "http://www.backend_service_provider.com/callback",
 "ani": "1",
 "iat": 14344660338,
 "exp": 15346639338,
 "nbf": 14344660338
+}
+
+{
+  "nbf": 1587712704319,
+  "gwu": "http://63.33.206.111/rpc",
+  "cbu": "http://34.91.56.109:8097/loginAID",
+  "iss": "did:ala:quor:redT:3235c170482ff9ca250fb2a3b83468cb605f6a4c",
+  "exp": 1587799104319,
+  "ani": "redT",
+  "iat": 1587712704319,
+  "jti": "ze298y42sba"
 }
 ```
 
@@ -106,8 +117,8 @@ The following fields are mandatory:
 - “iss”: Issuer. Alastria DID of the sender (issuer) of the Alastria Session, usually the User in Alastria ID model.
 - "context": The context of the JWT
 - "pku": UsersPublicKey. The Hex coded (with initial 0x) Public Key of the user (issuer of the AS)
-- "data": VerifiedAT. Coded as a 64BaseURL JWT. An AS is sent by the user to perform authenticaton in response of a given Alastria Token
-- "exp" expiration time
+- "data": VerifiedAT. Coded as a 64BaseURL JWT. The original Alastria Token to which this Alastria Session is sent as answer
+ "exp" expiration time
 
 Optional fields are as follows:
 - “nbf”: NotBefore. Token activation date
@@ -116,14 +127,14 @@ Optional fields are as follows:
 Alastria Session payload example:
 ```
 {
-"jti ": "slfkjs-0923-...",
-"context": "https://w3id.org/did/v1"
-"iss": "DID:ala:quor:redT:bc0...",
-"pku":"bc0...",
-"data":"bc0...",
-"iat": 14344660338,
-"exp": 15346639338,
-"nbf": 14344660338,
+  "@context": "https://w3id.org/did/v1",
+  "iss": "did:ala:quor:redT:07dba616e17a45fca5cfc999a584180e45353aa9",
+  "pku": "2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767",
+  "iat": 1587712763,
+  "exp": 1563783392,
+  "nbf": 1563783392,
+  "data": "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NksifQ.eyJuYmYiOjE1ODc3MTI3MDQzMTksImd3dSI6Imh0dHA6Ly82My4zMy4yMDYuMTExL3JwYyIsImNidSI6Imh0dHA6Ly8zNC45MS41Ni4xMDk6ODA5Ny9sb2dpbkFJRCIsImlzcyI6ImRpZDphbGE6cXVvcjpyZWRUOjMyMzVjMTcwNDgyZmY5Y2EyNTBmYjJhM2I4MzQ2OGNiNjA1ZjZhNGMiLCJleHAiOjE1ODc3OTkxMDQzMTksImFuaSI6InJlZFQiLCJpYXQiOjE1ODc3MTI3MDQzMTksImp0aSI6InplMjk4eTQyc2JhIn0.islG0E7wKjDHGLibMyMM0Sp8Mypdp-WYfGj5DSB3je3A3vQwOkdwgrooX1Hb7Or0tqJsW8hk9QES3Gvh0eVREA",
+  "jti": "ze298y42sba"
 }
 ```
 
@@ -133,17 +144,24 @@ Is the JWT object sent by the subject from her wallet to register an Alastria DI
 **PAYLOAD**
 
 The following fields are mandatory:
-"createAlastriaTX":createAlastriaTX. Hex coded (with initial 0x) createAlastriaID Transaction signed by the subject.
-"alastriaToken":alastriaToken. Received Alastria Token JWT, the Alastria token is **not signed by the subject**, because it is included in a **subject signed** JWT, the AIC.
-"publicKey":publicKey. Hex coded (without initial 0x) Subject's Public Key.
+- "createAlastriaTX":createAlastriaTX. Hex coded (with initial 0x) createAlastriaID Transaction signed by the subject.
+- "alastriaToken":alastriaToken. Received Alastria Token JWT, the Alastria token is **not signed by the subject**, because it is included in a **subject signed** JWT, the AIC.
+- "publicKey":publicKey. Hex coded (without initial 0x) Subject's Public Key.
 
-Alastria Identity Creation payload example:
+Alastria Identity Creation payload examples:
 ```
 {
 "createAlastriaTX":"0xf9...",
 "alastriaToken":"ey...",
 "publicKey":"2e..."
 }
+
+{
+  "createAlastriaTX": "0xf901888203af80830927c094bd4a2c84edb97be5beff7cd341bd63567e73f8c980b901246d69d99a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000c450382c1a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000803265353037616630313136376339386136616363633063643436616232613235366464366236633639656331633063323866383066623632653166376437303233333736386230633538646262646163316663333538623831343163303735613532303438336366393737396534656139386431336466323833336633373637000000000000000000000000000000000000000000000000000000001ba0ba71cde488ee7ce6c0547f64c89fbc5a5c4e60eb99afad69d0ae73cd16d1ead1a06deb0a6ad9e4c4e5eaa15448fb22f9d817905124f5368216cdfc6364ed005ccb",
+  "alastriaToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NksifQ.eyJuYmYiOjE1ODc3MTI1MjI3NDQsImd3dSI6Imh0dHA6Ly82My4zMy4yMDYuMTExL3JwYyIsImNidSI6Imh0dHA6Ly8zNC45MS41Ni4xMDk6ODA5Ny9hbGFzdHJpYS9pZGVudGl0eSIsImlzcyI6ImRpZDphbGE6cXVvcjpyZWRUOjMyMzVjMTcwNDgyZmY5Y2EyNTBmYjJhM2I4MzQ2OGNiNjA1ZjZhNGMiLCJleHAiOjE1ODc3OTg5MjI3NDQsImFuaSI6InJlZFQiLCJpYXQiOjE1ODc3MTI1MjI3NTQsImp0aSI6InplMjk4eTQyc2JhIn0.J74own9UJ51Hlxkr8kcb8ofYaM8MxCkMAvlVFQsnXry7YDJIUoty-qRSBXsA7Hw-ieMKpVdDUeHeHCFdDPfRrA",
+  "publicKey": "2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767"
+}
+
 ```
 [TODO cpastor]
 
