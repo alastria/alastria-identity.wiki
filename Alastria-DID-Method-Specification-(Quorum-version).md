@@ -452,6 +452,7 @@ We are going to use an example payload for a Presentation Request to explain its
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
+  "cbu": "http://callback/Alastria"
 
   "pr": {
     "@context": [
@@ -486,6 +487,8 @@ The following is a brief description of the fields in the example Presentation R
     The identifier value MUST be assigned in a manner that ensures that there is a negligible probability that the same value will be accidentally assigned to a different Presentation Request. Collisions MUST be prevented among values produced by different issuers. It could be a simple hash (making sure to include some fields which are unique globally, like a nonce), or it could be formatted as an URI).  
 
     The "jti" claim can be used to prevent the JWT from being replayed, as mentioned in section 4.1.7 of the [JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519#section-4.1.7) specification.
+
+* **"cbu"**("Service Provider callback url"): [REQUIRED] this is the return url so that the wallet knows where to make the next call.
 
 * **"iss"** (“issuer” in the VC spec): [REQUIRED] The value of this property is a DID representing the Alastria.ID of the entity that sent the Presentation Request. Dereferencing the DID results in a document containing machine-readable information about the requester that may be used to verify the information expressed in the Presentation Request.
 
