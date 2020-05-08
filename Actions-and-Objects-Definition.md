@@ -42,11 +42,11 @@ none No digital signature or MAC value included
 
 **PAYLOAD**
 
-The payload content depends on the Alastria Object type: AT, AS and AIC.
+The payload content depends on the Alastria Object type: AT, AS and AIC. They are specified in the corresponding sections.
 
 **SIGNATURE**
 
-Signature includes header and payload and must use the hashing algorithm specidied in the header
+Signature includes header and payload and must use the hashing algorithm specified in the header.
 
 WHen HMAC a secret sharing signature is used:
 
@@ -73,7 +73,7 @@ Header and signature parts follow JWT rules as explained in  section [0. Objects
 The following fields are mandatory:
 - “iss”: Issuer. Alastria DID of the sender (issuer) of the AT, could be an Issuer or a Service Provider in Alastria ID model terms.
 - “gwu”: GatewayURL. Sender's url gateway.
-- “cbu”: CallbackURL. Callback URL to wich user answer (including user public key) should be addressed.
+- “cbu”: CallbackURL. Callback URL to which user answer (including user public key) should be addressed.
 - "ani": AlastriaNetworkId. Network Identifier of an Alastria ID compatible network
 - “iat”: IssueAt. Issuance date of the AT.
 - “exp”: ExpirationTime. The Expiration time of the AT.
@@ -117,7 +117,7 @@ The following fields are mandatory:
 - “iss”: Issuer. Alastria DID of the sender (issuer) of the Alastria Session, usually the User in Alastria ID model.
 - "context": The context of the JWT
 - "pku": UsersPublicKey. The Hex coded (with initial 0x) Public Key of the user (issuer of the AS)
-- "data": VerifiedAT. Coded as a 64BaseURL JWT. The original Alastria Token to which this Alastria Session is sent as answer
+- "data": VerifiedAT. Coded as a 64BaseURL JWT. The original Alastria Token to which this Alastria Session is sent as answer.
  "exp" expiration time
 
 Optional fields are as follows:
@@ -129,7 +129,7 @@ Alastria Session payload example:
 {
   "@context": "https://w3id.org/did/v1",
   "iss": "did:ala:quor:redT:07dba616e17a45fca5cfc999a584180e45353aa9",
-  "pku": "2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767",
+  "pku": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767",
   "iat": 1587712763,
   "exp": 1563783392,
   "nbf": 1563783392,
@@ -144,22 +144,22 @@ Is the JWT object sent by the subject from her wallet to register an Alastria DI
 **PAYLOAD**
 
 The following fields are mandatory:
-- "createAlastriaTX":createAlastriaTX. Hex coded (with initial 0x) createAlastriaID Transaction signed by the subject.
-- "alastriaToken":alastriaToken. Received Alastria Token JWT, the Alastria token is **not signed by the subject**, because it is included in a **subject signed** JWT, the AIC.
-- "publicKey":publicKey. Hex coded (without initial 0x) Subject's Public Key.
+- "createAlastriaTX":createAlastriaTX. Hex coded (with initial 0x) createAlastriaID Transaction, signed by the subject.
+- "alastriaToken":alastriaToken. Originally received (coded as a 64BaseURL) Alastria Token JWT, the Alastria token is **not signed by the subject**, because it is included in a **subject signed** JWT, the AIC.
+- "publicKey":publicKey. Hex coded (with initial 0x) Subject's Public Key.
 
 Alastria Identity Creation payload examples:
 ```
 {
 "createAlastriaTX":"0xf9...",
 "alastriaToken":"ey...",
-"publicKey":"2e..."
+"publicKey":"0x2e..."
 }
 
 {
   "createAlastriaTX": "0xf901888203af80830927c094bd4a2c84edb97be5beff7cd341bd63567e73f8c980b901246d69d99a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000c450382c1a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000803265353037616630313136376339386136616363633063643436616232613235366464366236633639656331633063323866383066623632653166376437303233333736386230633538646262646163316663333538623831343163303735613532303438336366393737396534656139386431336466323833336633373637000000000000000000000000000000000000000000000000000000001ba0ba71cde488ee7ce6c0547f64c89fbc5a5c4e60eb99afad69d0ae73cd16d1ead1a06deb0a6ad9e4c4e5eaa15448fb22f9d817905124f5368216cdfc6364ed005ccb",
   "alastriaToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI...",
-  "publicKey": "2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767"
+  "publicKey": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767"
 }
 
 ```
