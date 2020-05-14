@@ -1,3 +1,5 @@
+# THIS PAGE IS NOT LONGER VALID. PLEASE VISIT THE OTHER WIKI PAGES.
+
 # ACCIONES RELACIONADAS CON ALASTRIA ID
 
 ## En este documento se describen las acciones relacionadas con Alastria Id.
