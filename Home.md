@@ -1,4 +1,4 @@
-# Welcome to AlastriaID
+# Welcome to AlastriaID [WIP]
 
 AlastriaID is the Digital Identity project of the Identity Commission of [Alastria](https://alastria.io/en/). Our proposal for Digital Identity in Blockchain aims to provide an infrastructure and development framework, to carry out Sovereign Digital Identity projects, with full legal validity in the euro zone, following these premises:
 
@@ -64,6 +64,8 @@ Some utils and standars:
 * Adoption of Unit Testing (TO_BE_DEFINED)
 * Use of [Truffe SDK](https://www.trufflesuite.com/) with Ganache 
 * Use of Solidity ^0.5.17 (as well-know stable version, close to a TLS release)
+
+Notes of the mettings in [Confluence](https://alastria.atlassian.net/wiki/spaces/ALASTRIAID/pages/3571713/2020-05-18+Meeting+notes+Smart+contracts)
 
 ## Need Help?
 Our identity core team will be happy to listen to you at [slack #identidaddigital](https://github.com/alastria/alastria-node/wiki/HELP)
