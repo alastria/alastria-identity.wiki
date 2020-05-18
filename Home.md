@@ -61,6 +61,9 @@ AlastriaID MPV1 implementation ends in early 2020, MPV2 implementation has begun
 
 Some utils and standars:
 * Eternal Storage Pattern from [OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-labs/tree/master/upgradeability_using_eternal_storage)
+* Adoption of Unit Testing (TO_BE_DEFINED)
+* Use of [Truffe SDK](https://www.trufflesuite.com/) with Ganache 
+* Use of Solidity ^0.5.17 (as well-know stable version, close to a TLS release)
 
 ## Need Help?
 Our identity core team will be happy to listen to you at [slack #identidaddigital](https://github.com/alastria/alastria-node/wiki/HELP)
