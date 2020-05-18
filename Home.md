@@ -55,5 +55,12 @@ We are a SCRUM team. This is our story mapping and our tools.
 |Miro|Screens flows|https://miro.com/app/board/o9J_kxVFofw=/|
 |Miro|Story Mapping|https://miro.com/app/board/o9J_kxVtJwk=/|
 
+##  AlastriaID - MPV2
+
+AlastriaID MPV1 implementation ends in early 2020, MPV2 implementation has begun, which will feature upgradeable SmartContrats as a core part of the comprehensive solution. The deployment will be deployed out on the "T" network (Quorum implementation in Alastria, with more than 200 nodes), and in the near future on the "B" network (implementation of Hyperledger Besu in Alastria) and with an interoperability scheme on other networks DLT (as "H" network of Hyperledger Fabric)
+
+Some utils and standars:
+* Eternal Storage Pattern from [OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-labs/tree/master/upgradeability_using_eternal_storage)
+
 ## Need Help?
 Our identity core team will be happy to listen to you at [slack #identidaddigital](https://github.com/alastria/alastria-node/wiki/HELP)
