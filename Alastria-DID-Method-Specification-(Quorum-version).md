@@ -452,7 +452,7 @@ We are going to use an example payload for a Presentation Request to explain its
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "cbu": "http://callback/Alastria"
+  "cbu": "https://www.metrovacesa.com/alastria/presentation?jtipr=7864"
 
   "pr": {
     "@context": [
