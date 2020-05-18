@@ -447,7 +447,7 @@ We are going to use an example payload for a Presentation Request to explain its
 
 ```javascript
 {
-  "jti": "https://www.metrovacesa.com/alastria/presentationrequest/7864",
+  "jti": "metrovacesa/alastria/presentationrequest/7864",
   "iss": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "iat": 1525465044,
   "exp": 1530735444,
