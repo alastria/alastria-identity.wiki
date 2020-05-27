@@ -15,13 +15,17 @@ WHen required (i.e.: communication) Alastria JWT objects are represented as thre
 
 The header must be composed of:
 - Token type (“typ”: Type)
-- Hashing Algorithm (“alg”: Algorithm):
+- Hashing Algorithm (“alg”: Algorithm)
+- Key identifier ("kid") It is an optional field with a public key identifier  
 
 Header example:
+```
 {
 "alg": "HS256",
-"typ": "JWT"
+"typ": "JWT",
+"kid": "0xasdf#1"
 }
+```
 
 Valid algorithm are as follow:
 
@@ -78,7 +82,7 @@ The following fields are mandatory:
 - “iat”: IssueAt. Issuance date of the AT.
 - “exp”: ExpirationTime. The Expiration time of the AT.
 
-Optional fields are as follows:
+The following standard JWT fields are recommended but optional:
 - “nbf”: NotBefore. Token activation date
 - “jti”: JWTID. JWT unique identifier
 
@@ -94,7 +98,8 @@ Alastria Token payload examples:
 "exp": 15346639338,
 "nbf": 14344660338
 }
-
+```
+```
 {
   "nbf": 1587712704319,
   "gwu": "http://url/rpc",
@@ -116,25 +121,25 @@ Header and signature parts follow JWT rules as explained in  section [0. Objects
 The following fields are mandatory:
 - “iss”: Issuer. Alastria DID of the sender (issuer) of the Alastria Session, usually the User in Alastria ID model.
 - "context": The context of the JWT
-- "pku": UsersPublicKey. The Hex coded (with initial 0x) Public Key of the user (issuer of the AS)
-- "data": VerifiedAT. Coded as a 64BaseURL JWT. The original Alastria Token to which this Alastria Session is sent as answer.
- "exp" expiration time
+- "alastriaToken": VerifiedAT. Coded as a 64BaseURL JWT. The original Alastria Token to which this Alastria Session is sent as answer.
 
-Optional fields are as follows:
-- “nbf”: NotBefore. Token activation date
-- “jti”: JWTID. JWT unique identifier
+The following standard JWT fields are recommended but optional:
+- "jti"
+- "iat"
+- "exp"
+- "nbf"
 
 Alastria Session payload example:
 ```
 {
-  "@context": "https://github.com/alastria/alastria-identity-JSON-objects/validators/sessions/session-json-schema.json",
+  "jti": "ze298y42sba"  
+  "@context": ["https://alastria.github.io/identity/artifacts/v1"],
+  "type": ["AlastriaSession"]
   "iss": "did:ala:quor:redT:07dba616e17a45fca5cfc999a584180e45353aa9",
-  "pku": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767",
   "iat": 1587712763,
   "exp": 1563783392,
   "nbf": 1563783392,
-  "data": "eyJ0..4ea8",
-  "jti": "ze298y42sba"
+  "alastriaToken": "eyJ0..4ea8",
 }
 ```
 
@@ -148,21 +153,39 @@ The following fields are mandatory:
 - "alastriaToken":alastriaToken. Originally received (coded as a 64BaseURL) Alastria Token JWT, the Alastria token is **not signed by the subject**, because it is included in a **subject signed** JWT, the AIC.
 - "publicKey":publicKey. Hex coded (with initial 0x) Subject's Public Key.
 
+The following standard JWT fields are recommended but optional:
+- "jti"
+- "iat"
+- "exp"
+- "nbf"
+
 Alastria Identity Creation payload examples:
 ```
 {
-"createAlastriaTX":"0xf9...",
-"alastriaToken":"ey...",
-"publicKey":"0x2e..."
+  "@context": ["https://alastria.github.io/identity/artifacts/v1"],
+  "type": ["AlastriaIdentityCreation"],
+  "createTx":"0xf9...",
+  "alastriaToken":"ey...",
+  "publicKey":"0x2e..."
+  "jti": "ze298y42sba"
+  "iat": 1587712763,
+  "exp": 1563783392,
+  "nbf": 1563783392,
 }
+```
 
+```
 {
-  "createAlastriaTX": "0xf901888203af80830927c094bd4a2c84edb97be5beff7cd341bd63567e73f8c980b901246d69d99a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000c450382c1a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000803265353037616630313136376339386136616363633063643436616232613235366464366236633639656331633063323866383066623632653166376437303233333736386230633538646262646163316663333538623831343163303735613532303438336366393737396534656139386431336466323833336633373637000000000000000000000000000000000000000000000000000000001ba0ba71cde488ee7ce6c0547f64c89fbc5a5c4e60eb99afad69d0ae73cd16d1ead1a06deb0a6ad9e4c4e5eaa15448fb22f9d817905124f5368216cdfc6364ed005ccb",
+"@context": ["https://alastria.github.io/identity/artifacts/v1"],
+  "type": ["AlastriaIdentityCreation"],
+  "createTx": 
+ "0xf901888203af80830927c094bd4a2c84edb97be5beff7cd341bd63567e73f8c980b901246d69d99a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000c450382c1a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000803265353037616630313136376339386136616363633063643436616232613235366464366236633639656331633063323866383066623632653166376437303233333736386230633538646262646163316663333538623831343163303735613532303438336366393737396534656139386431336466323833336633373637000000000000000000000000000000000000000000000000000000001ba0ba71cde488ee7ce6c0547f64c89fbc5a5c4e60eb99afad69d0ae73cd16d1ead1a06deb0a6ad9e4c4e5eaa15448fb22f9d817905124f5368216cdfc6364ed005ccb",
   "alastriaToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI...",
   "publicKey": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767"
 }
 
 ```
+
 [TODO cpastor]
 
 # 1. Alastria ID Creation Flows
