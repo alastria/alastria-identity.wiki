@@ -232,14 +232,16 @@ An example payload for a credential of the name of a natural person is the follo
   "vc": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
-      "JWT"
+      "https://alastria.github.io/identity/credentials/v1",
+      "https://universities.io/examples/v1"
     ],
-    "type": ["VerifiableCredential", "AlastriaExampleCredential"],
+    "type": ["VerifiableCredential","AlastriaVerifiableCredential", "UniversityDegreeCredential"],
     "credentialSubject": {
-      "levelOfAssurance": "Basic",
-      "name": "Perico Perez",
-      "given_name": "Perico",
-      "family_name": "Perez",
+      "levelOfAssurance": 0,
+      "degree": {
+        "type": "BachelorDegree",
+        "name": "Bachelor of Science and Arts"
+      }
     }
   }
 }
@@ -300,14 +302,19 @@ Note that the "**jti**" fields are different, identifying different credentials.
   "vc": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
-      "JWT"
+      "https://alastria.github.io/identity/credentials/v1",
+      "https://alastria.github.io/identity/covid"
     ],
-    "type": ["VerifiableCredential", "AlastriaExampleCredential"],
+    "type": ["VerifiableCredential", "AlastriaVerifiableCredential", "CovidTestCredential"],
     "credentialSubject": {
-      "levelOfAssurance": "Low",
-	  "email": "perico.perez@example.com",
-      "email_verified": "false",
-	}
+      "levelOfAssurance": 3,
+      "covid_test": {
+           "name": "Perico Perez"
+           "mail": "perico.perez@example.com"
+           "test_result": "negative"
+           ...
+      }
+    }
   }
 }
 ```
@@ -323,14 +330,14 @@ Note that the "**jti**" fields are different, identifying different credentials.
   "vc": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
-      "JWT"
+      "https://alastria.github.io/identity/credentials/v1",
+      "https://alastria.github.io/identity/examples/v1"
     ],
-    "type": ["VerifiableCredential", "AlastriaExampleCredential"],
+    "type": ["VerifiableCredential", "AlastriaVerifiableCredential", "AlastriaExamplePhoneCredential"],
     "credentialSubject": {
-      "levelOfAssurance": "Low",
+      "levelOfAssurance": 0,
       "phone_number": "+34999999999",
-      "phone_number_verified": "false",
-	}
+    }
   }
 }
 ```
@@ -379,9 +386,9 @@ Many of the fields in the JWT payload of a presentation are the same as in a ver
   "vp": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
-      "JWT"
+      "https://alastria.github.io/identity/credentials/v1",
     ],
-    "type": ["VerifiablePresentation"],
+    "type": ["VerifiablePresentation", "AlastriaVerifiablePresentation"],
     "procHash": "H398sjHd...kldjUYn475n",
     "procUrl": "https://www.metrovacesa.com/alastria/businessprocess/4583",
     // base64url-encoded JWT as string
@@ -457,23 +464,23 @@ We are going to use an example payload for a Presentation Request to explain its
   "pr": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
-      "JWT"
+      "https://alastria.github.io/identity/credentials/v1"
     ],
-    "type": ["VerifiablePresentationRequest"],
+    "type": ["VerifiablePresentationRequest", "AlastriaVerifiablePresentationRequest"],
     "procHash": "H398sjHd...kldjUYn475n",
-    "procUrl": "https://www.metrovacesa.com/alastria/businessprocess/4583",
+    "procUrl": "https://www.example-company.com/alastria/businessprocess/4583",
     "data": [
       {
-        "@context": "JWT",
-        "levelOfAssurance": "High",
+        "@context": "https://alastria.github.io/identity/covid/v1",
+        "levelOfAssurance": 3,
         "required": true,
-        "field_name": "name",
+        "field_name": "covid_test",
       },
       {
-        "@context": "JWT",
-        "levelOfAssurance": "High",
+        "@context": "https://alastria.github.io/identity/examples/v1",
+        "levelOfAssurance": 2,
         "required": true,
-        "field_name": "email",
+        "field_name": "phone_number",
       }
     ],
   }
