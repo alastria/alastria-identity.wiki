@@ -2,9 +2,9 @@ On this page you can find the definition of the standard Alastria ID objects, na
 
 Still work in progress.
 
-# 0. Objects Definition
+# 0. Artifacts Definition
 
-Alastria Objects are currently coded as JWT objects, so following JWT specifications they are structured in three parts:
+Alastria Artifacts are currently coded as JWT objects, so following JWT specifications they are structured in three parts:
 - Header
 - Payload
 - Signature
@@ -119,15 +119,16 @@ Header and signature parts follow JWT rules as explained in  section [0. Objects
 **PAYLOAD**
 
 The following fields are mandatory:
+- "@context": It should be at least "https://alastria.github.io/identity/artifacts/v1", more urls with other specifications are allowed
+- "type": It should be "AlastriaSession", more objects names are allowed
 - “iss”: Issuer. Alastria DID of the sender (issuer) of the Alastria Session, usually the User in Alastria ID model.
-- "context": The context of the JWT
 - "alastriaToken": VerifiedAT. Coded as a 64BaseURL JWT. The original Alastria Token to which this Alastria Session is sent as answer.
 
 The following standard JWT fields are recommended but optional:
-- "jti"
-- "iat"
-- "exp"
-- "nbf"
+- ["jti"](https://tools.ietf.org/html/rfc7519#section-4.1.7)
+- ["iat"](https://tools.ietf.org/html/rfc7519#section-4.1.6)
+- ["exp"](https://tools.ietf.org/html/rfc7519#section-4.1.4)
+- ["nbf"](https://tools.ietf.org/html/rfc7519#section-4.1.5)
 
 Alastria Session payload example:
 ```
@@ -149,15 +150,17 @@ Is the JWT object sent by the subject from her wallet to register an Alastria DI
 **PAYLOAD**
 
 The following fields are mandatory:
-- "createAlastriaTX":createAlastriaTX. Hex coded (with initial 0x) createAlastriaID Transaction, signed by the subject.
+- "@context": It should be at least "https://alastria.github.io/identity/artifacts/v1", more urls with other specifications are allowed
+- "type": It should be "AlastriaSession", more objects names are allowed
+- "createTx":createAlastriaTX. Hex coded (with initial 0x) createAlastriaID Transaction, signed by the subject.
 - "alastriaToken":alastriaToken. Originally received (coded as a 64BaseURL) Alastria Token JWT, the Alastria token is **not signed by the subject**, because it is included in a **subject signed** JWT, the AIC.
 - "publicKey":publicKey. Hex coded (with initial 0x) Subject's Public Key.
 
 The following standard JWT fields are recommended but optional:
-- "jti"
-- "iat"
-- "exp"
-- "nbf"
+- ["jti"](https://tools.ietf.org/html/rfc7519#section-4.1.7)
+- ["iat"](https://tools.ietf.org/html/rfc7519#section-4.1.6)
+- ["exp"](https://tools.ietf.org/html/rfc7519#section-4.1.4)
+- ["nbf"](https://tools.ietf.org/html/rfc7519#section-4.1.5)
 
 Alastria Identity Creation payload examples:
 ```
