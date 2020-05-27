@@ -52,7 +52,41 @@ The subject must **always** be in **status E** having both, Alastria ID and link
 ||US-2.3.4|Expiring Presentation | _Out of MVP scope_|
 
 ### 3. Alastria ID recovery (US-3.x)
-_Out of MVP scope_
+
+# Identity and Private Keys recovery
+
+## Control keys replacement while having current keys
+
+This is a useful option for replacing PrivKeyUser on a timely basis or if the private key is suspicious of not being secure.
+Identity Manager is able to change the link between old and new key, registering the key in the registry.
+
+It is necessary to recover all the cyphered information in the user repository and re-cypher using the new public key. If the old Private Key is suspect of leak it is possible to request deletion mark on the associated public key.
+
+## Recovery of lost private and public keys.
+
+There is an initial safekeeping and recovery of the user private and public keys.
+
+Each key will be split in "n" parts (minimum of 3) so the key can be recovered with n-1 parts following Shamir Secret Sharing algorithm. The fragments will be cyphered with the user password and will be shared among n entities for safekeeping. These entities will be selected by the user from a whitelist of identity issuers, o that have issued a certain (to be determined) n credentials of level 2 or 3. In this case the user will be warned if there are less than 3 issuers that fulfil the condition.
+
+### Process
+
+1. Key recovery will be done by the user using a new device with Alastria app installed.
+2. Use off-chain legacy user identification, select Alastria key recovery option.
+	i. Generate an Alastia Token
+	ii. Send Alastria ID to the user and the fragment the SP holds
+3. Repeat until recovering n-1 fragments.
+4. Using those n-1 fragments Alastria mobile app will ask the user his password to recover and decipher the key pair, setting the in the secure enclave.
+
+At this stage it is recommended to check if the public key matches in the registry. It is also recommended following the previous procedure to replace the lost key with a new one.
+
+## Complete loss of the keys
+
+In case of loss of the private key, the identity manager is able to reset the link between the new key pair and the proxy contract (AlastriaID)
+
+It is possible that this replacement can be made by a set of 3 or more issuers previously selected by the user from the whitelist of issuers. FNMT participation in Alastria may expand to other processes.
+
+This way the identity is recovered but all the credentials are lost if there is no external backup
+
 
 ### 4. Alastria ID end of life(US-4.x)
 _Out of MVP scope_
