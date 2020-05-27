@@ -127,7 +127,7 @@ Optional fields are as follows:
 Alastria Session payload example:
 ```
 {
-  "@context": "https://w3id.org/did/v1",
+  "@context": "https://github.com/alastria/alastria-identity-JSON-objects/validators/sessions/session-json-schema.json",
   "iss": "did:ala:quor:redT:07dba616e17a45fca5cfc999a584180e45353aa9",
   "pku": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767",
   "iat": 1587712763,
