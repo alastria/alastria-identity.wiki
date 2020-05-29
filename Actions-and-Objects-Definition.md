@@ -16,14 +16,15 @@ WHen required (i.e.: communication) Alastria JWT objects are represented as thre
 The header must be composed of:
 - Token type (“typ”: Type)
 - Hashing Algorithm (“alg”: Algorithm)
-- Key identifier ("kid") It is an optional field with a public key identifier  
-
+- Key identifier (“kid”) It is an optional field with a public key identifier  
+- Public key (“jwk”) It is an optional field with the public key used to sign the JWT
 Header example:
-```
+```javascript
 {
-"alg": "HS256",
-"typ": "JWT",
-"kid": "0xasdf#1"
+    "alg": "ES256K",
+    "typ": "JWT",
+    "kid": "did:ala:quor:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
+    "jwk": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767"
 }
 ```
 
