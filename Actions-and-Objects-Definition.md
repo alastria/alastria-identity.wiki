@@ -145,7 +145,7 @@ Alastria Session payload example:
 }
 ```
 
-## 0.3 Alastria ID Creation (AIC)
+## 0.3 Alastria Identity Creation (AIC)
 Is the JWT object sent by the subject from her wallet to register an Alastria DID, thus completing the creation of an Alastria ID.
 
 **PAYLOAD**
@@ -153,7 +153,7 @@ Is the JWT object sent by the subject from her wallet to register an Alastria DI
 The following fields are mandatory:
 - "@context": It should be at least "https://alastria.github.io/identity/artifacts/v1", more urls with other specifications are allowed
 - "type": It should be "AlastriaSession", more objects names are allowed
-- "createTx":createAlastriaTX. Hex coded (with initial 0x) createAlastriaID Transaction, signed by the subject.
+- "createAlastriaTX": Hex coded (with initial 0x) createAlastriaID Transaction, signed by the subject.
 - "alastriaToken":alastriaToken. Originally received (coded as a 64BaseURL) Alastria Token JWT, the Alastria token is **not signed by the subject**, because it is included in a **subject signed** JWT, the AIC.
 - "publicKey":publicKey. Hex coded (with initial 0x) Subject's Public Key.
 
@@ -168,7 +168,7 @@ Alastria Identity Creation payload examples:
 {
   "@context": ["https://alastria.github.io/identity/artifacts/v1"],
   "type": ["AlastriaIdentityCreation"],
-  "createTx":"0xf9...",
+  "createAlastriaTX":"0xf9...",
   "alastriaToken":"ey...",
   "publicKey":"0x2e..."
   "jti": "ze298y42sba"
@@ -182,8 +182,8 @@ Alastria Identity Creation payload examples:
 {
 "@context": ["https://alastria.github.io/identity/artifacts/v1"],
   "type": ["AlastriaIdentityCreation"],
-  "createTx": 
- "0xf901888203af80830927c094bd4a2c84edb97be5beff7cd341bd63567e73f8c980b901246d69d99a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000c450382c1a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000803265353037616630313136376339386136616363633063643436616232613235366464366236633639656331633063323866383066623632653166376437303233333736386230633538646262646163316663333538623831343163303735613532303438336366393737396534656139386431336466323833336633373637000000000000000000000000000000000000000000000000000000001ba0ba71cde488ee7ce6c0547f64c89fbc5a5c4e60eb99afad69d0ae73cd16d1ead1a06deb0a6ad9e4c4e5eaa15448fb22f9d817905124f5368216cdfc6364ed005ccb",
+  "createAlastriaTX": 
+"0xf901888203af80830927c094bd4a2c84edb97be5beff7cd341bd63567e73f8c980b901246d69d99a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000c450382c1a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000803265353037616630313136376339386136616363633063643436616232613235366464366236633639656331633063323866383066623632653166376437303233333736386230633538646262646163316663333538623831343163303735613532303438336366393737396534656139386431336466323833336633373637000000000000000000000000000000000000000000000000000000001ba0ba71cde488ee7ce6c0547f64c89fbc5a5c4e60eb99afad69d0ae73cd16d1ead1a06deb0a6ad9e4c4e5eaa15448fb22f9d817905124f5368216cdfc6364ed005ccb",
   "alastriaToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI...",
   "publicKey": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767"
 }
