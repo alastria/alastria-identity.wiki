@@ -353,7 +353,7 @@ The signature part is computed according to the JWS specification, without any m
 
 When an issuer needs to send multiple credentials to a user, those can be send as a JSON array named "verifiableCredential" whose elements are serialized credentials (linebreaks added to enhance readability).
 
-~~~
+```
 {
   verifiableCredential: [
 'eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NksiLCJraWQiOiJkaWQ6YWxhOnF1b3I6cmVkVDo4ZjQ0MDA0OWNiYmU1YzZiYzllZmY0NjM2OWY5MDkxZ
@@ -374,7 +374,7 @@ ZW50aWFsU3ViamVjdCI6eyJsZXZlbE9mQXNzdXJhbmNlIjozLCJmdWxsbmFtZSI6IkRhbmllbCBkZSBs
 vh8aJ9ohkeeKkhuD5ctDkZdyjhsgpY_z1YLzBF0JqDz0O8jmBQvqBsIvSLAKp4O2VM8E7yQ9XDRGb2uzMjHCnQ'
   ]
 }
-~~~
+```
 
 
 # 4. Presentation
