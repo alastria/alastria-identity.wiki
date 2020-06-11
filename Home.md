@@ -35,6 +35,7 @@ The Alastria Identity project has different a layer architecture. The code is di
 | alastria-identity-lib    |https://github.com/alastria/alastria-identity-lib |Typescript Library to easily interact with the alastria-identity smart contracts|
 | alastria-identity-example |https://github.com/alastria/alastria-identity-example| Example of how to interact with the libraries from alastria-identity-lib|
 | alastria-identity-entity |https://github.com/alastria/alastria-identity-entity| Example of Entity in Alastria|
+| alastria-JSON-objects |https://github.com/alastria/alastria-identity-JSON-objects| Alastria Model Objects and Artifacts|
 
 
 ## User Experience
