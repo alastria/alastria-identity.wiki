@@ -412,7 +412,7 @@ Many of the fields in the JWT payload of a presentation are the same as in a ver
 
 ```javascript
 {
-  "jti": "https://www.metrovacesa.com/alastria/credentials/3732",
+  "jti": "https://www.empresa.com/alastria/credentials/3732",
   "iss": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "aud": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
   "iat": 1525465044,
@@ -425,7 +425,7 @@ Many of the fields in the JWT payload of a presentation are the same as in a ver
     ],
     "type": ["VerifiablePresentation", "AlastriaVerifiablePresentation"],
     "procHash": "H398sjHd...kldjUYn475n",
-    "procUrl": "https://www.metrovacesa.com/alastria/businessprocess/4583",
+    "procUrl": "https://www.empresa.com/alastria/businessprocess/4583",
     // base64url-encoded JWT as string
     "verifiableCredential": [{ ... }]
   }
