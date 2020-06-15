@@ -451,11 +451,11 @@ The following is a brief description of the fields in the example Presentation:
 
 * **"vp"**: [REQUIRED] It is the structure that contains the actual presentation data.
 
-- **"@context"**: [REQUIRED] The context will be an array with https://alastria.github.io/identity/credentials/v1 and also the own of W3C https://www.w3.org/2018/credentials/v1. You can add more additional urls but these two will be compulsory.
-- "**type**": [REQUIRED] The type will be an array with "VerifiablePresentation",  "AlastriaVerifiablePresentation". More additional types can be added but these two will be mandatory.
-- "**procHash**" (Process Hash): [REQUIRED] The hash of an external document describing the intended purpose of the data that the service provider is receiving. This hash links the presentation to a specific Business Process Name & Description.
-- "**procUrl**" (Process URL): [REQUIRED] The URL of an external document describing the intended purpose of the data that the service provider is receiving.
-- **"verifiableCredential"**: [REQUIRED] An array of verifiable credentials in JWT format, that is, signed JWTs where each verifiable credential is base64url encoded.
+    *  **"@context"**: [REQUIRED] The context will be an array with https://alastria.github.io/identity/credentials/v1 and also the own of W3C https://www.w3.org/2018/credentials/v1. You can add more additional urls but these two will be compulsory.
+    * "**type**": [REQUIRED] The type will be an array with "VerifiablePresentation",  "AlastriaVerifiablePresentation". More additional types can be added but these two will be mandatory.
+    * "**procHash**" (Process Hash): [REQUIRED] The hash of an external document describing the intended purpose of the data that the service provider is receiving. This hash links the presentation to a specific Business Process Name & Description.
+    *  "**procUrl**" (Process URL): [REQUIRED] The URL of an external document describing the intended purpose of the data that the service provider is receiving.
+    *  **"verifiableCredential"**: [REQUIRED] An array of verifiable credentials in JWT format, that is, signed JWTs where each verifiable credential is base64url encoded.
 
 ## 4.3. Presentation signature
 
