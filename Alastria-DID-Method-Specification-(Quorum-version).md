@@ -196,7 +196,7 @@ This means that we will use the JSON Web Token format to represent a Credential.
 
 ## 3.1. Credential Header
 
-The header part defines the type of the format (always "JWT"), the signature scheme employed and the id of the public key used to verify the signature.
+The header part defines the type of the format (always "JWT"), the signature scheme employed, the id of the public key used to verify the signature and optionally the public key itself ("jwk").
 
 ```javascript
 {
@@ -389,7 +389,7 @@ The Presentation is also a signed JWT (signed by the subject presenting the clai
 
 ## 4.1. Presentation header
 
-The header of a presentation object has the same structure as the one for credentials, where the value of the "**kid**" (key ID) parameter is the DID reference of the public key as it appears in the DID Document associated to the Alastria.ID of the presenter (eg. the citizen in many cases). 
+The header of a presentation object has the same structure as the one for credentials, where the value of the "**kid**" (key ID) parameter is the DID reference of the public key as it appears in the DID Document associated to the Alastria.ID of the presenter (eg. the citizen in many cases). There is optionally a field for the public key itself ("jwk").
 
 ```javascript
 {
@@ -467,7 +467,7 @@ The Presentation Request is a signed JWT (signed by the entity sending the reque
 
 ## 5.1. Presentation Request Header
 
-The header of a Presentation Request object has the same structure as the other objects described before in this document, where the value of the "**kid**" (key ID) parameter is the DID reference of the public key as it appears in the DID Document associated to the Alastria.ID of the entity sending the Presentation Request (normally the service provider).
+The header of a Presentation Request object has the same structure as the other objects described before in this document, where the value of the "**kid**" (key ID) parameter is the DID reference of the public key as it appears in the DID Document associated to the Alastria ID of the entity sending the Presentation Request (normally the service provider). There is optionally a field for the public key itself ("jwk")
 
 ```javascript
 {
