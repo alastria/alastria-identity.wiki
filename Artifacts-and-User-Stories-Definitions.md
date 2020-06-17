@@ -30,8 +30,6 @@ Header example:
 
 Valid algorithm are as follow:
 
-“alg” Algoritmo usado:
-
 ```
 HS256 HMAC using SHA-256 hash algorithm
 HS384 HMAC using SHA-384 hash algorithm
@@ -47,7 +45,7 @@ none No digital signature or MAC value included
 
 **PAYLOAD**
 
-The payload content depends on the Alastria Object type: AT, AS and AIC. They are specified in the corresponding sections.
+The payload content depends on the Alastria artifact type: Alastria Token (AT), Alastria Session (AS) and Alastria Identity Creation (AIC). They are specified in the corresponding sections.
 
 **SIGNATURE**
 
@@ -78,7 +76,7 @@ Header and signature parts follow JWT rules as explained in  section [0. Objects
 The following fields are mandatory:
 - “iss”: Issuer. Alastria DID of the sender (issuer) of the AT, could be an Issuer or a Service Provider in Alastria ID model terms.
 - “gwu”: GatewayURL. Sender's url gateway.
-- “cbu”: CallbackURL. Callback URL to which user answer (including user public key) should be addressed.
+- “cbu”: CallbackURL. Callback URL to which subject answer (including user public key) should be addressed.
 - "ani": AlastriaNetworkId. Network Identifier of an Alastria ID compatible network
 - “iat”: IssueAt. Issuance date of the AT.
 - “exp”: ExpirationTime. The Expiration time of the AT.
@@ -121,9 +119,9 @@ Header and signature parts follow JWT rules as explained in  section [0. Objects
 
 The following fields are mandatory:
 - "@context": It should be at least "https://alastria.github.io/identity/artifacts/v1", more urls with other specifications are allowed
-- "type": It should be "AlastriaSession", more objects names are allowed
-- “iss”: Issuer. Alastria DID of the sender (issuer) of the Alastria Session, usually the User in Alastria ID model.
-- "alastriaToken": VerifiedAT. Coded as a 64BaseURL JWT. The original Alastria Token to which this Alastria Session is sent as answer.
+- "type": It should be at least "AlastriaSession", more objects names are allowed
+- “iss”: Issuer. DID of the issuer of the Alastria Session. It is usually the subject/user in Alastria ID model.
+- "alastriaToken": VerifiedAT. Coded as a 64BaseURL JWT. The original  [Alastria Token (AT)](0.1 Alastria Token (AT)) to which this Alastria Session is sent as answer.
 
 The following standard JWT fields are recommended but optional:
 - ["jti"](https://tools.ietf.org/html/rfc7519#section-4.1.7)
@@ -147,12 +145,12 @@ Alastria Session payload example:
 
 ## 0.3 Alastria Identity Creation (AIC)
 Is the JWT object sent by the subject from her wallet to register an Alastria DID, thus completing the creation of an Alastria ID.
-
+Header and signature parts follow JWT rules as explained in  section [0. Objects Definition](0.-Objects-Definition)
 **PAYLOAD**
 
 The following fields are mandatory:
 - "@context": It should be at least "https://alastria.github.io/identity/artifacts/v1", more urls with other specifications are allowed
-- "type": It should be "AlastriaSession", more objects names are allowed
+- "type": It should be "AlastriaIdentityCreation", more objects names are allowed
 - "createAlastriaTX": Hex coded (with initial 0x) createAlastriaID Transaction, signed by the subject.
 - "alastriaToken":alastriaToken. Originally received (coded as a 64BaseURL) Alastria Token JWT, the Alastria token is **not signed by the subject**, because it is included in a **subject signed** JWT, the AIC.
 - "publicKey":publicKey. Hex coded (with initial 0x) Subject's Public Key.
@@ -189,35 +187,48 @@ Alastria Identity Creation payload examples:
 }
 
 ```
-
-[TODO cpastor]
-
 # 1. Alastria ID Creation Flows
 
 ## US-1.2 Alastria ID Creation
-
-Una vez que el wallet construye ese objeto con ayuda de la librería, el wallet lo firma y se lo envía a la entidad
-gracias a que conoce la dirección de callback que se encontraba dentro del Alastria Token.
-
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.2%20Alastria%20ID%20Creation.png)
+Used artifacts are Alastria Token and Alastria Identity Creation
 ## US-1.3 Legacy Onboarding with Alastria ID
-
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.3%20Legacy%20Onboarding%20with%20Alastria%20ID.png)
+It uses no artifacts
 ## US-1.4 Alastria ID & Legacy ID Linking
-
-
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/Linkage.PNG)
+Used artifact is Alastria Token
 # 2. Alastria ID Regular Use Flows
 ## US-2.1 Alastria ID Authentication
+
 ### US-2.1.1 Alastria ID Authentication
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.1%20Alastria%20ID%20Authentication.png)
+Used artifact are Alastria Token and Alastria Session
 ## US-2-2 Credentials
 ### US-2.2.1 Credential Issuance
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2%20Alastria%20ID%20Credential%20Issuance.png)
+It uses no artifacts
 ### US-1.2.2 Credential Revocation
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.pngg)
+It uses no artifacts
 ### US-1.2.3 Credential Query Status
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.6%20Alastria%20ID%20Credential%20Query%20Status.png)
+It uses no artifacts
 ### US-1.2.4 Expiring Credential
+_Out of MVP Scope_
 ## US-2-2 Presentations
 ### US-2.2.1 Present Presentation
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.4%20Alastria%20ID%20Present%20Presentation.png)
+It uses no artifacts
 ### US-1.2.2 Withdraw Presentation
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.5%20Alastria%20ID%20Withdraw%20Presentation.png)
+It uses no artifacts
 ### US-1.2.3 Presentation Query Status
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.7%20Alastria%20ID%20Presentation%20Query%20Status.png)
+It uses no artifacts
 ### US-1.2.4 Expiring Presentation
-
+_Out of MVP Scope_
 # 3. Alastria ID recovery Flows
-
+_Out of MVP Scope_
 # 4. Alastria ID end of life Flows
+_Out of MVP Scope_
