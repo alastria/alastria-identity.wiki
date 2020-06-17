@@ -277,13 +277,8 @@ The following is a brief description of the fields in the example credential:
 
 * **"vc"**: [REQUIRED] It is the structure that contains the actual credential data.
 
-    * **"@context"**: [REQUIRED] In the example we are using, in adition to the compulsory standard Credential context, the “**JWT**” context, which means that the claim names are the ones registered in the [IANA JSON Web Token Claims registry](https://www.iana.org/assignments/jwt/jwt.xhtml). Some of the registered claims are: “name”, “given-name”, “family_name”, “email”, “email_verified”, “phone_number”, “address”.
-
-        Given that the Alastria Credential specification adopts very closely the JWT representation, it makes sense to recommend to use the existing JWT claim names if possible.
-
-        In this way, we improve interoperability with applications or libraries that already understand the JWT registered claims.
-
-        For other types of claims (eg. university degree) other contexts have to be used (eg. schema.org). Their use is described in the [JSON-LD specification](https://www.w3.org/TR/json-ld/).
+    *  **"@context"**: [REQUIRED] The context will be an array with https://alastria.github.io/identity/credentials/v1 and also the own of W3C https://www.w3.org/2018/credentials/v1. You can add more additional urls but these two will be compulsory.
+    * "**type**": [REQUIRED] The type will be an array with "VerifiableCredential",  "AlastriaVerifiableCredential". More additional types can be added but these two will be mandatory.
 
     * **"levelOfAssurance"**: [OPTIONAL] Corresponds to the eIDAS assurance levels ("Self", “Low”, “Substantial”, “High”), plus an additional lower level “Self” for self-asserted data. The actual level depends on the entity making the credential and the process used by the entity to verify the attribute. If the field does not exist in the credential, the verifier will have to use the knowledge that it has about the issuing entity in order to assess the risks associating with accepting that credential.
 
@@ -550,11 +545,8 @@ The following is a brief description of the fields in the example Presentation R
 * "**procUrl**" (Process URL): [REQUIRED] The URL of an external document describing the intended purpose of the data that the service provider is receiving.
 
 * **"data"**: [REQUIRED] It is the structure (JSON Array) that contains the actual Presentation Request data items. Each item in the array specifies a different field:
-
-    * **"@context"**: [REQUIRED] In the example we are using the implicit “**JWT**” context, which means that the claim names are the ones registered in the [IANA JSON Web Token Claims registry](https://www.iana.org/assignments/jwt/jwt.xhtml). Some of the registered claims are: “name”, “given-name”, “family_name”, “email”, “email_verified”, “phone_number”, “address”.
-
-        For other contexts (eg. schema.org), its use is described in the [JSON-LD specification](https://www.w3.org/TR/json-ld/).
-
+    *  **"@context"**: [REQUIRED] The context will be an array with https://alastria.github.io/identity/credentials/v1 and also the own of W3C https://www.w3.org/2018/credentials/v1. You can add more additional urls but these two will be compulsory.
+    * "**type**": [REQUIRED] The type will be an array with "VerifiablePresentationRequest",  "AlastriaVerifiablePresentationRequest". More additional types can be added but these two will be mandatory.
     * **"levelOfAssurance"**: [OPTIONAL] Corresponds to the eIDAS assurance levels ("Self", “Low”, “Substantial”, “High”), plus an additional lower level “Self” for self-asserted data. It specifies the minimum LoA for the data field which is required by the entity sending the Presentation Request. If the field is not specified, the default is "Self".
 
     * **required**: [REQUIRED] Its value specifies if the field is compulsory (true) or optional (false).
