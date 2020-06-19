@@ -196,7 +196,20 @@ This means that we will use the JSON Web Token format to represent a Credential.
 
 ## 3.1. Credential Header
 
-The header part defines the type of the format (always "JWT"), the signature scheme employed, the id of the public key used to verify the signature and optionally the public key itself ("jwk").
+The header part has two mandatory fields:
+
+* **"typ"** which is the type of the format (always "JWT")
+
+* **"alg"** which is the signature scheme employed (always "ES256K"). A list of defined "**alg**" values can be found in the IANA [JSON Web Signature and Encryption Algorithms (JWA)](https://tools.ietf.org/html/rfc7518) registry.
+However, the currently defined schemes are not compatible with Ethereum keys and signature procedures. The most similar one would be the "**ES256**", which is a signature suite that uses the elliptic curve defined by NIST P-256, aka *secp256r1* or *prime256v1*. In contrast, Bitcoin and Ethereum use the *secp256k1* curve.
+There is however an [IETF draft proposal](https://tools.ietf.org/html/draft-jones-webauthn-secp256k1-00) to include a signature scheme using the *secp256k1* curve, and this is the recommended signature scheme to use in the Alastria Credentials represented as JWT tokens.
+The proposed signature name (already registered in IANA) is "**ES256K**" which is the name used in the example header above.
+
+And two optional fields:
+
+* **"kid"** which is the id of the public key. This parameter indicates which key was used to secure (digitally sign) the JWT. In Alastria, the value of the “kid” is the DID reference of the public key as it appears in the DID Document associated to the Alastria ID of the issuer of the Credential. So it always should follow the pattern: ```did + "#" + key alias```
+
+* **"jwk"** is the public key which was used to sign the JWT. It has hex format so it should start with ```0x``` It is optional because in the current implementation, public keys are registered in a Smart Contract.
 
 ```javascript
 {
@@ -206,18 +219,6 @@ The header part defines the type of the format (always "JWT"), the signature sch
     "jwk": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767"
 }
 ```
-
-A list of defined "**alg**" values can be found in the IANA [JSON Web Signature and Encryption Algorithms (JWA)](https://tools.ietf.org/html/rfc7518) registry.
-
-However, the currently defined schemes are not compatible with Ethereum keys and signature procedures. The most similar one would be the "**ES256**", which is a signature suite that uses the elliptic curve defined by NIST P-256, aka *secp256r1* or *prime256v1*. In contrast, Bitcoin and Ethereum use the *secp256k1* curve.
-
-There is however an [IETF draft proposal](https://tools.ietf.org/html/draft-jones-webauthn-secp256k1-00) to include a signature scheme using the *secp256k1* curve, and this is the recommended signature scheme to use in the Alastria Credentials represented as JWT tokens.
-
-The proposed signature name (already registered in IANA) is "**ES256K**" which is the name used in the example header above.
-
-The "**kid**" (key ID) parameter indicates which key was used to secure (digitally sign) the JWT. In Alastria, the value of the “kid” is the DID reference of the public key as it appears in the DID Document associated to the Alastria ID of the issuer of the Credential.
-
-The "**jwk**" parameter is the public key which was used to sign the JWT. It is optional because in the current implementation, public keys are registered in a Smart Contract.
 
 ## 3.2. Credential Payload
 
@@ -389,7 +390,20 @@ The Presentation is also a signed JWT (signed by the subject presenting the clai
 
 ## 4.1. Presentation header
 
-The header of a presentation object has the same structure as the one for credentials, where the value of the "**kid**" (key ID) parameter is the DID reference of the public key as it appears in the DID Document associated to the Alastria.ID of the presenter (eg. the citizen in many cases). There is optionally a field for the public key itself ("jwk").
+The header part has two mandatory fields:
+
+* **"typ"** which is the type of the format (always "JWT")
+
+* **"alg"** which is the signature scheme employed (always "ES256K"). A list of defined "**alg**" values can be found in the IANA [JSON Web Signature and Encryption Algorithms (JWA)](https://tools.ietf.org/html/rfc7518) registry.
+However, the currently defined schemes are not compatible with Ethereum keys and signature procedures. The most similar one would be the "**ES256**", which is a signature suite that uses the elliptic curve defined by NIST P-256, aka *secp256r1* or *prime256v1*. In contrast, Bitcoin and Ethereum use the *secp256k1* curve.
+There is however an [IETF draft proposal](https://tools.ietf.org/html/draft-jones-webauthn-secp256k1-00) to include a signature scheme using the *secp256k1* curve, and this is the recommended signature scheme to use in the Alastria Credentials represented as JWT tokens.
+The proposed signature name (already registered in IANA) is "**ES256K**" which is the name used in the example header above.
+
+And two optional fields:
+
+* **"kid"** which is the id of the public key. This parameter indicates which key was used to secure (digitally sign) the JWT. In Alastria, the value of the “kid” is the DID reference of the public key as it appears in the DID Document associated to the Alastria ID of the issuer of the Credential. So it always should follow the pattern: ```did + "#" + key alias```
+
+* **"jwk"** is the public key which was used to sign the JWT. It has hex format so it should start with ```0x``` It is optional because in the current implementation, public keys are registered in a Smart Contract.
 
 ```javascript
 {
@@ -467,7 +481,20 @@ The Presentation Request is a signed JWT (signed by the entity sending the reque
 
 ## 5.1. Presentation Request Header
 
-The header of a Presentation Request object has the same structure as the other objects described before in this document, where the value of the "**kid**" (key ID) parameter is the DID reference of the public key as it appears in the DID Document associated to the Alastria ID of the entity sending the Presentation Request (normally the service provider). There is optionally a field for the public key itself ("jwk")
+The header part has two mandatory fields:
+
+* **"typ"** which is the type of the format (always "JWT")
+
+* **"alg"** which is the signature scheme employed (always "ES256K"). A list of defined "**alg**" values can be found in the IANA [JSON Web Signature and Encryption Algorithms (JWA)](https://tools.ietf.org/html/rfc7518) registry.
+However, the currently defined schemes are not compatible with Ethereum keys and signature procedures. The most similar one would be the "**ES256**", which is a signature suite that uses the elliptic curve defined by NIST P-256, aka *secp256r1* or *prime256v1*. In contrast, Bitcoin and Ethereum use the *secp256k1* curve.
+There is however an [IETF draft proposal](https://tools.ietf.org/html/draft-jones-webauthn-secp256k1-00) to include a signature scheme using the *secp256k1* curve, and this is the recommended signature scheme to use in the Alastria Credentials represented as JWT tokens.
+The proposed signature name (already registered in IANA) is "**ES256K**" which is the name used in the example header above.
+
+And two optional fields:
+
+* **"kid"** which is the id of the public key. This parameter indicates which key was used to secure (digitally sign) the JWT. In Alastria, the value of the “kid” is the DID reference of the public key as it appears in the DID Document associated to the Alastria ID of the issuer of the Credential. So it always should follow the pattern: ```did + "#" + key alias```
+
+* **"jwk"** is the public key which was used to sign the JWT. It has hex format so it should start with ```0x``` It is optional because in the current implementation, public keys are registered in a Smart Contract.
 
 ```javascript
 {
