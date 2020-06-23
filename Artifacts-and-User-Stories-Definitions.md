@@ -209,7 +209,7 @@ Used artifact are Alastria Token and Alastria Session
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2%20Alastria%20ID%20Credential%20Issuance.png)
 It uses no artifacts
 ### US-1.2.2 Credential Revocation
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.pngg)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.png)
 It uses no artifacts
 ### US-1.2.3 Credential Query Status
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.6%20Alastria%20ID%20Credential%20Query%20Status.png)
