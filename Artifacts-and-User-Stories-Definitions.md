@@ -113,7 +113,7 @@ Alastria Token payload examples:
 
 ## 0.2 Alastria Session (AS)
 
-Header and signature parts follow JWT rules as explained in  section [0. Objects Definition](0.-Objects-Definition)
+Header and signature parts follow JWT rules as explained in  section [0. Objects Definition](#0.-Objects-Definition)
 
 **PAYLOAD**
 
