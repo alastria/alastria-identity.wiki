@@ -587,4 +587,4 @@ The signature part is computed according to the JWS specification, without any m
 
 # 6. Private Metadata Sharing and Private Sharing Multi Hashes
 
-[Credential & Presentations Life Cycle and PSM Hashes Technnical definition](https://github.com/alastria/alastria-identity/blob/feature/newdoc/docs/PSM_Hashes.asc)
+[Credential & Presentations Life Cycle and PSM Hashes Technnical definition](https://github.com/alastria/alastria-identity/wiki/PSM-Hashes)
