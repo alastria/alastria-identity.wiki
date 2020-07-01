@@ -3,7 +3,7 @@
 :revnumber: 0.1
 :revdate: 03-10-2019
 :numbered:
-:imagesdir: https://github.com/alastria/alastria-identity/blob/master/docs/img
+:imagesdir: img
 :icons: font
 :tip-caption: :bulb:
 :note-caption: :information_source:
@@ -69,7 +69,7 @@ IssuerCredentialHash == hash (Credential & IssuerAlastriaDID)
 
 Graphically, the IssuerCredentialHash calculation is depicted in the image:
 
-image::IssuerCredentialHash.PNG[issuer, caption="IssuerCredentialHash calculation"]
+image::https://github.com/alastria/alastria-identity/blob/master/docs/img/SubjectCredentialHash.png[SubjectCredentialHash]
 
 === SubjectCredentialHash
 Is calculated from the concatenation of the Credential and the Subject Alastria DID.
@@ -79,7 +79,7 @@ SubjectCredentialHash == hash (Credential & subjectAlastriaDID)
 
 Graphically, the SubjectCredentialHash calculation is depicted in the image:
 
-image::SubjectCredentialHash.PNG[issuer, caption="SubjectCredentialHash calculation"]
+image::https://github.com/alastria/alastria-identity/blob/master/docs/img/IssuerCredentialHash.png[IssuerCredentialHash]
 
 === SubjectPresentationHash
 Is calculated from the concatenation of the Presentation and the Subject Alastria DID.
