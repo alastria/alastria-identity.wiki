@@ -23,7 +23,6 @@ Recording the state changes does not expose the content of the VC/VP but can pot
 Since an unverifiable credential is useless, all credentials in Alastria ID are verifiable. This is why the terms "Verifiable Credential" and "Credential" can be used interchangeably and are equivalent. Same thing happens with presentations, whose terms are "Verifiable Presentation" and "Presentation". From now on, a Service Provider can also be referred as a SP.
 
 == Summary of Private **Credential** Management Requirements
-- Subject should be able at any time to revoke (withdraw) Presentations, registering the revocation on the blockchain. This is effectively registering the fact that the Subject has revoked consent to the information contained in the individual credentials which comprise the Presentation, for the business purpose that was specified explicitly in the Presentation.
 - The Issuer should request the reception of the registration. If the Subject does not perform it, the Issuer could revoke the VC.
 - Should the issuer request the reception registration and the subject not perform it, the Issuer can revoke the VC.
 - Subject should be able to mark a Credential as deleted in the Registry. Anybody having a copy of the Credential must stop using it and delete its copy.
@@ -34,6 +33,7 @@ Since an unverifiable credential is useless, all credentials in Alastria ID are 
 ** Service Provider (sent by the Subject).
 
 == Summary of Private **Presentation** Management Requirements
+- Subject should be able at any time to revoke (withdraw) Presentations, registering the revocation on the blockchain. This is effectively registering the fact that the Subject has revoked consent to the information contained in the individual credentials which comprise the Presentation, for the business purpose that was specified explicitly in the Presentation.
 - SP should be able to register a Presentation reception, this will ensure the Subject that the Presentation has been properly received by the SP and for aspecific Purpose.
 - Subject should be able at any time to revoke (withdraw) Presentations, registering the revocation on the blockchain.
 - Should the subject request the reception registration and the SP not perform it, the Subject can revoke the VC.
