@@ -1,4 +1,4 @@
-# Welcome to AlastriaID [WIP]
+# Welcome to AlastriaID
 
 AlastriaID is the Digital Identity project of the Identity Commission of [Alastria](https://alastria.io/en/). Our proposal for Digital Identity in Blockchain aims to provide an infrastructure and development framework, to carry out Sovereign Digital Identity projects, with full legal validity in the euro zone, following these premises:
 
