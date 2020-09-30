@@ -2,7 +2,7 @@
 
 AlastriaID is the Digital Identity project of the Identity Commission of [Alastria](https://alastria.io/en/). Our proposal for Digital Identity in Blockchain aims to provide an infrastructure and development framework, to carry out Sovereign Digital Identity projects, with full legal validity in the euro zone, following these premises:
 
-- Enable a framework for make use of SSI usign Blockchain, with [SSI eIDAS Legal Report] (https://joinup.ec.europa.eu/sites/default/files/document/2020-04/SSI_eIDAS_legal_report_final_0.pdf)
+- Enable a framework for make use of SSI usign Blockchain, with [SSI eIDAS Legal Report](https://joinup.ec.europa.eu/sites/default/files/document/2020-04/SSI_eIDAS_legal_report_final_0.pdf), also called "eIDAS Bridge"
 - Follow the guidelines of the e-Identity Workshop Report, of the [EUBlockchain Observatory and Forum](https://www.eublockchainforum.eu/sites/default/files/report_identity_v0.9.4.pdf?width=1024&height=800&iframe=true)
 - Compliance with eIDAS Regulation, according to [Regulation (EU) No 910/2014 of the European Parliament and of the Council of 23 July 2014 on electronic identification and trust services for electronic transactions in the internal market and repealing Directive 1999/93/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32014R0910)
 - Make the Digital Identity in Blockchain and the GRPD two complementary tools, following the recommendations described in [EUBlockchain Observatory and Forum](https://www.eublockchainforum.eu/sites/default/files/reports/20181016_report_gdpr.pdf) and the study from [European Parliamentary Research Service](https://www.europarl.europa.eu/RegData/etudes/STUD/2019/634445/EPRS_STU(2019)634445_EN.pdf)
