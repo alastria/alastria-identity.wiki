@@ -531,13 +531,13 @@ We are going to use an example payload for a Presentation Request to explain its
     "procUrl": "https://www.example-company.com/alastria/businessprocess/4583",
     "data": [
       {
-        "@context": "https://alastria.github.io/identity/covid/v1",
+        "@context": ["https://alastria.github.io/identity/covid/v1"],
         "levelOfAssurance": 3,
         "required": true,
         "field_name": "covid_test",
       },
       {
-        "@context": "https://alastria.github.io/identity/examples/v1",
+        "@context": ["https://alastria.github.io/identity/examples/v1"],
         "levelOfAssurance": 2,
         "required": true,
         "field_name": "phone_number",
