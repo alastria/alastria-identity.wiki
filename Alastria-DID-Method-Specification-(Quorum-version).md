@@ -95,7 +95,7 @@ For a possible Hyperledger Fabric testnet:
 
 **_"did:ala:fabr:testnet5:QmeeasCZ9bjLbXhwFd7Fidz6CBziJQJpcUueBJ7d7csxhb"_**
 
-For the current Red T network, "*specific-idstring*" is the **Ethereum address of the Proxy Contract representing the Alastria.ID of the entity**, as specified in the Alastria.ID specification documents. For the future Fabric network, it is still under definition.
+For the current Red T network, "*specific-idstring*" is the **Ethereum address of the Proxy Contract representing the Alastria.ID of the entity, coded in Hex without 0x prefix**. The creation of a Proxy Contract is specified in the Alastria.ID specification documents. For the future Fabric network, it is still under definition.
 
 The next sections describe the DID Method Specification for the current Quorum implementation.
 
