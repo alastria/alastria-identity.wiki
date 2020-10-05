@@ -89,11 +89,11 @@ Example DIDs can be:
 
 For the current Red T, based on Quorum:
 
-**_"did:ala:quor:redt:QmeeasCZ9bjLbXhwFd7Fidz6CBziJQJpcUueBJ7d7csxhb"_**
+**_"did:ala:quor:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1"_**
 
 For a possible Hyperledger Fabric testnet:
 
-**_"did:ala:fabr:testnet5:QmeeasCZ9bjLbXhwFd7Fidz6CBziJQJpcUueBJ7d7csxhb"_**
+**_"did:ala:fabr:testnet5:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1"_**
 
 For the current Red T network, "*specific-idstring*" is the **Ethereum address of the Proxy Contract representing the Alastria.ID of the entity, coded in Hex without 0x prefix**. The creation of a Proxy Contract is specified in the Alastria.ID specification documents. For the future Fabric network, it is still under definition.
 
@@ -112,7 +112,7 @@ A simple DID document has the following structure:
 ```javascript
 {
   "@context": "https://w3id.org/did/v1",
-  "id": "did:ala:quor:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "id": "did:ala:quor:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
   "publicKey": [{ ... }],
   "authentication": [{ ... }],
   "service": [{ ... }]
@@ -141,18 +141,18 @@ An example publicKey entry in the DID Document, with a single key, could be:
 ```javascript
 ...
 "publicKey": [{
-    "id": "did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
+    "id": "did:ala:quor:testnet1:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1#keys-1",
     "type": ["CryptographicKey", "EcdsaKoblitzPublicKey"],
     "curve": "secp256k1",
     "expires": "2019-06-11T22:07:10Z",
-    "publicKeyHex": "04f42987b7faee8b95e2c3a3345224f00e00dfc67ba88266b35efd6fc481e162b7f3471617b2433cdc74d04c81ef6db911ca416efa296cd2c4962e35d804560104"
+    "publicKeyHex": "0xf42987b7faee8b95e2c3a3345224f00e00dfc67ba88266b35efd6fc481e162b7f3471617b2433cdc74d04c81ef6db911ca416efa296cd2c4962e35d804560104"
 }],
 ...
 ```
 
 The "id" of the “publicKey” has two components:
 
-1. "**did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb**" is the DID for the owner of the key, which is the DID subject.
+1. "**did:ala:quor:testnet1:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1**" is the DID for the owner of the key, which is the DID subject.
 
 2. "**#keys-1**" is a URI fragment which specifies the specific key from the DID subject. For the moment, an Alastria.ID has only one key, but this is the generic mechanism in the DID specification to identify several keys for several purposes. In order to achieve forward compatibility, it is recommended to use a URI fragment to identify the key, even though currently is not strictly necessary.
 
@@ -161,13 +161,13 @@ The "id" of the “publicKey” has two components:
 ```javascript
 {
   "@context": "https://w3id.org/did/v1",
-  "id": "did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "id": "did:ala:quor:testnet1:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
   "publicKey": [{
-    "id": "did:ala:quor:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
+    "id": "did:ala:quor:testnet1:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1#keys-1",
     "type": ["CryptographicKey", "EcdsaKoblitzPublicKey"],
     "curve": "secp256k1",
     "expires": "2019-06-11T22:07:10Z",
-    "publicKeyHex": "04f42987b7faee8b95e2c3a3345224f00e00dfc67ba88266b35efd6fc481e162b7f3471617b2433cdc74d04c81ef6db911ca416efa296cd2c4962e35d804560104"
+    "publicKeyHex": "0xf42987b7faee8b95e2c3a3345224f00e00dfc67ba88266b35efd6fc481e162b7f3471617b2433cdc74d04c81ef6db911ca416efa296cd2c4962e35d804560104"
   }],
 }
 ```
@@ -215,7 +215,7 @@ And two optional fields:
 {
     "alg": "ES256K",
     "typ": "JWT",
-    "kid": "did:ala:quor:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
+    "kid": "did:ala:quor:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1#keys-1",
     "jwk": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767"
 }
 ```
@@ -229,8 +229,8 @@ An example payload for a credential of the name of a natural person is the follo
 ```javascript
 {
   "jti": "https://www.oneweb.com/alastria/credentials/3732",
-  "iss": "did:alastria:quorum:redt:HsdfjSjqd63hg...mked736hw7jj",
-  "sub": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "iss": "did:alastria:quorum:redt:c5039eae214608fc5039eae2146083cdc42a87aeeacf848efb9924a381ccb5d1",
+  "sub": "did:alastria:quorum:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
@@ -294,8 +294,8 @@ Note that the "**jti**" fields are different, identifying different credentials.
 ```javascript
 {
   "jti": "https://www.oneweb.com/alastria/credentials/3733",
-  "iss": "did:alastria:quorum:redt:HsdfjSjqd63hg...mked736hw7jj",
-  "sub": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "iss": "did:alastria:quorum:redt:5039eae2146083cd9eae21851fc5039eae2112355848efb9924a381cc4b2b5d1",
+  "sub": "did:alastria:quorum:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
@@ -322,8 +322,8 @@ Note that the "**jti**" fields are different, identifying different credentials.
 ```javascript
 {
   "jti": "https://www.oneweb.com/alastria/credentials/3734",
-  "iss": "did:alastria:quorum:redt:HsdfjSjqd63hg...mked736hw7jj",
-  "sub": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "iss": "did:alastria:quorum:redt:c53a53a851fc5039eae21460cdc42a87aeeacf848efb9eae21a381cc4b2b",
+  "sub": "did:alastria:quorum:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
@@ -409,7 +409,7 @@ And two optional fields:
 {
     "alg": "ES256K",
     "typ": "JWT",
-    "kid": "did:ala:quor:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
+    "kid": "did:ala:quor:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1#keys-1",
 "jwk": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767"
 }
 ```
@@ -422,8 +422,8 @@ Many of the fields in the JWT payload of a presentation are the same as in a ver
 ```javascript
 {
   "jti": "https://www.empresa.com/alastria/credentials/3732",
-  "iss": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
-  "aud": "did:alastria:quorum:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "iss": "did:alastria:quorum:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
+  "aud": "did:alastria:quorum:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
@@ -500,7 +500,7 @@ And two optional fields:
 {
     "alg": "ES256K",
     "typ": "JWT",
-    "kid": "did:ala:quor:redt:QmeeasCZ9jLbX...ueBJ7d7csxhb#keys-1",
+    "kid": "did:ala:quor:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1#keys-1",
 "jwk": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767"
 }
 ```
@@ -515,7 +515,7 @@ We are going to use an example payload for a Presentation Request to explain its
 ```javascript
 {
   "jti": "metrovacesa/alastria/presentationrequest/7864",
-  "iss": "did:alastria:quorum:testnet1:QmeeasCZ9jLbX...ueBJ7d7csxhb",
+  "iss": "did:alastria:quorum:testnet1:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
