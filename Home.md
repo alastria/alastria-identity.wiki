@@ -11,7 +11,7 @@ We work with the Alastria Standards Commission, which actively participates in a
 
 ##  Alastria ID model
 
-To understand Alastria Id model and proposal we recommend to read at least the main presentation: Alastria_Id_2019_MM_DD_EN.pdf, the [most current Alastria Id proposal overview](https://portal.r2docuo.com/alastria/document?LDDE906FE0).
+To understand Alastria Id model and proposal we recommend to read at least the main presentation: Alastria_Id_2019_06_11_EN.pdf, the [most current Alastria Id proposal overview](https://portal.r2docuo.com/alastria/document?L3110FC15F).
 
 To get into the model details, we suggest to read [Alastria ID flows](https://github.com/alastria/alastria-identity/wiki/Alastria-ID-flows) defining Alastria ID related actions, before going deep in all the information, code, test, etc. available on the GitHub. You can also find the specification of the [objects](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification-(Quorum-version)) and [artifacts](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions) Both technical schemas are published in https://alastria.github.io/identity/credentials/v1 and https://alastria.github.io/identity/artifacts/v1
 
