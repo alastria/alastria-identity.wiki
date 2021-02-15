@@ -232,6 +232,7 @@ It uses no artifacts
 ### US-2.3.4 Expiring Presentation
 _Out of MVP Scope_
 # 3. Alastria ID recovery Flows
-_Out of MVP Scope_
+### US-3.1 Identity Recovery
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-3.1%20Alastria%20ID%20Identity%20Recovery.png) Users AIR (Alastria Identity Recovery) artifact
 # 4. Alastria ID end of life Flows
 _Out of MVP Scope_
