@@ -216,6 +216,9 @@ It uses no artifacts
 It uses no artifacts
 ### US-1.2.4 Expiring Credential
 _Out of MVP Scope_
+### US-2.2.5 Credential Request
+[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2.5%20%20Alastria%20ID%20Credential%20Request.png)
+_Out of MVP Scope_
 ## US-2-2 Presentations
 ### US-2.2.1 Present Presentation
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.4%20Alastria%20ID%20Present%20Presentation.png)
