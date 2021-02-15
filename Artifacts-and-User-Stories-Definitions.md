@@ -219,17 +219,17 @@ _Out of MVP Scope_
 ### US-2.2.5 Credential Request
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2.5%20%20Alastria%20ID%20Credential%20Request.png)
 _Out of MVP Scope_
-## US-2-2 Presentations
-### US-2.2.1 Present Presentation
+## US-2-3 Presentations
+### US-2.3.1 Present Presentation
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.4%20Alastria%20ID%20Present%20Presentation.png)
 It uses no artifacts
-### US-2.2.2 Withdraw Presentation
+### US-2.3.2 Withdraw Presentation
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.5%20Alastria%20ID%20Withdraw%20Presentation.png)
 It uses no artifacts
-### US-2.2.3 Presentation Query Status
+### US-2.3.3 Presentation Query Status
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.7%20Alastria%20ID%20Presentation%20Query%20Status.png)
 It uses no artifacts
-### US-2.2.4 Expiring Presentation
+### US-2.3.4 Expiring Presentation
 _Out of MVP Scope_
 # 3. Alastria ID recovery Flows
 _Out of MVP Scope_
