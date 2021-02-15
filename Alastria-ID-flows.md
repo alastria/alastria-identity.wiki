@@ -46,10 +46,12 @@ The subject must **always** be in **status E** having both, Alastria ID and link
 ||US-2.2.2|Credential Revocation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-122-credential-revocation)|
 ||US-2.2.3|Credential Query Status|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.6%20Alastria%20ID%20Credential%20Query%20Status.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-123-credential-query-status)|
 ||US-2.2.4|Expiring Credential | _Out of MVP scope_|
+||US-2.2.5|Credential Request |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2.5%20%20Alastria%20ID%20Credential%20Request.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-225-credential-request)|
 |US-2.3 Alastria ID Presentations|US-2.3.1| Present Presentation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.4%20Alastria%20ID%20Present%20Presentation.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-221-present-presentation)|
 ||US-2.3.2|Withdraw Presentation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.5%20Alastria%20ID%20Withdraw%20Presentation.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-122-withdraw-presentation)|
 ||US-2.3.3|Presentation Query Status |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.7%20Alastria%20ID%20Presentation%20Query%20Status.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-123-presentation-query-status)|
 ||US-2.3.4|Expiring Presentation | _Out of MVP scope_|
+
 
 ### 3. Alastria ID recovery (US-3.x)
 
