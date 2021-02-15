@@ -55,6 +55,10 @@ The subject must **always** be in **status E** having both, Alastria ID and link
 
 ### 3. Alastria ID recovery (US-3.x)
 
+||| User Story | UML Sequence Diagram|Detail|
+|:-|:-|:---------| :--|:--:|
+|US-3.1 Alastria ID Identity Recovery |US-3.1| Alastria ID - Identity Recovery | [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-3.1%20Alastria%20ID%20Identity%20Recovery.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-31-identity-recovery)|
+
 # Identity and Private Keys recovery
 
 ## Control keys replacement while having current keys
