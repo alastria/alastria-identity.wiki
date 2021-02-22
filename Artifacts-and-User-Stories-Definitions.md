@@ -205,6 +205,11 @@ Used artifact is Alastria Token
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.1%20Alastria%20ID%20Authentication.png)
 Used artifact are Alastria Token and Alastria Session
 ## US-2-2 Credentials
+
+Credentials status transitions ![](https://github.com/alastria/alastria-identity/blob/master/docs/img/Credentials_Presentations.drawio-Credentials.png)
+
+[Credentials transitions source](https://github.com/alastria/alastria-identity/blob/master/docs/diagrams/Credentials_Presentations.drawio.xml)
+
 ### US-2.2.1 Credential Issuance
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2%20Alastria%20ID%20Credential%20Issuance.png)
 It uses no artifacts
@@ -220,6 +225,11 @@ _Out of MVP Scope_
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2.5%20%20Alastria%20ID%20Credential%20Request.png)
 _Out of MVP Scope_
 ## US-2-3 Presentations
+
+Presentations status transitions ![](https://github.com/alastria/alastria-identity/blob/master/docs/img/Credentials_Presentations.drawio-Presentations.png)
+
+[Presentations transitions source](https://github.com/alastria/alastria-identity/blob/master/docs/diagrams/Credentials_Presentations.drawio.xml)
+
 ### US-2.3.1 Present Presentation
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.4%20Alastria%20ID%20Present%20Presentation.png)
 It uses no artifacts
