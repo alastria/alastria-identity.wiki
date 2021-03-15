@@ -171,11 +171,11 @@ Alastria Identity Creation payload examples:
   "type": ["AlastriaIdentityCreation"],
   "createAlastriaTX":"0xf9...",
   "alastriaToken":"ey...",
-  "publicKey":"0x2e..."
-  "jti": "ze298y42sba"
+  "publicKey":"0x2e...",
+  "jti": "ze298y42sba",
   "iat": 1587712763,
   "exp": 1563783392,
-  "nbf": 1563783392,
+  "nbf": 1563783392
 }
 ```
 
