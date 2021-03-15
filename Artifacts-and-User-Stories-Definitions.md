@@ -196,16 +196,16 @@ Alastria Identity Creation payload examples:
 [UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-1.2%20Alastria%20ID%20Creation.png)
 Used artifacts are Alastria Token and Alastria Identity Creation
 ## US-1.3 Legacy Onboarding with Alastria ID
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.3%20Legacy%20Onboarding%20with%20Alastria%20ID.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-1.3%20Legacy%20Onboarding%20with%20Alastria%20ID.png)
 It uses no artifacts
 ## US-1.4 Alastria ID & Legacy ID Linking
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.4%20Alastria%20ID%20%26%20Legacy%20ID%20Linking.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-1.4%20Alastria%20ID%20%26%20Legacy%20ID%20Linking.png)
 Used artifact is Alastria Token
 # 2. Alastria ID Regular Use Flows
 ## US-2.1 Alastria ID Authentication
 
 ### US-2.1.1 Alastria ID Authentication
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.1%20Alastria%20ID%20Authentication.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.1%20Alastria%20ID%20Authentication.png)
 Used artifact are Alastria Token and Alastria Session
 ## US-2-2 Credentials
 
@@ -214,13 +214,13 @@ Credentials status transitions ![](https://github.com/alastria/alastria-identity
 [Credentials transitions source](https://github.com/alastria/alastria-identity/blob/master/docs/diagrams/Credentials_Presentations.drawio.xml)
 
 ### US-2.2.1 Credential Issuance
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2%20Alastria%20ID%20Credential%20Issuance.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.2%20Alastria%20ID%20Credential%20Issuance.png)
 It uses no artifacts
 ### US-2.2.2 Credential Revocation
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.png)
 It uses no artifacts
 ### US-2.2.3 Credential Query Status
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.6%20Alastria%20ID%20Credential%20Query%20Status.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.6%20Alastria%20ID%20Credential%20Query%20Status.png)
 It uses no artifacts
 ### US-2.2.4 Expiring Credential
 _Out of MVP Scope_
@@ -234,13 +234,13 @@ Presentations status transitions ![](https://github.com/alastria/alastria-identi
 [Presentations transitions source](https://github.com/alastria/alastria-identity/blob/master/docs/diagrams/Credentials_Presentations.drawio.xml)
 
 ### US-2.3.1 Present Presentation
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.4%20Alastria%20ID%20Present%20Presentation.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.4%20Alastria%20ID%20Present%20Presentation.png)
 It uses no artifacts
 ### US-2.3.2 Withdraw Presentation
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.5%20Alastria%20ID%20Withdraw%20Presentation.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.5%20Alastria%20ID%20Withdraw%20Presentation.png)
 It uses no artifacts
 ### US-2.3.3 Presentation Query Status
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.7%20Alastria%20ID%20Presentation%20Query%20Status.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.7%20Alastria%20ID%20Presentation%20Query%20Status.png)
 It uses no artifacts
 ### US-2.3.4 Expiring Presentation
 _Out of MVP Scope_
