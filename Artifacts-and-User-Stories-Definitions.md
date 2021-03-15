@@ -190,7 +190,7 @@ Alastria Identity Creation payload examples:
 # 1. Alastria ID Creation Flows
 
 ## US-1.2 Alastria ID Creation
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.2%20Alastria%20ID%20Creation.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-1.2%20Alastria%20ID%20Creation.png)
 Used artifacts are Alastria Token and Alastria Identity Creation
 ## US-1.3 Legacy Onboarding with Alastria ID
 [UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-1.3%20Legacy%20Onboarding%20with%20Alastria%20ID.png)
