@@ -222,7 +222,7 @@ It uses no artifacts
 ### US-2.2.4 Expiring Credential
 _Out of MVP Scope_
 ### US-2.2.5 Credential Request
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2.5%20%20Alastria%20ID%20Credential%20Request.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.2.5%20%20Alastria%20ID%20Credential%20Request.png)
 _Out of MVP Scope_
 ## US-2-3 Presentations
 
@@ -243,6 +243,6 @@ It uses no artifacts
 _Out of MVP Scope_
 # 3. Alastria ID recovery Flows
 ### US-3.1 Identity Recovery
-[UML diagram](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-3.1%20Alastria%20ID%20Identity%20Recovery.png) Users AIR (Alastria Identity Recovery) artifact
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-3.1%20Alastria%20ID%20Identity%20Recovery.png) Uses AIR (Alastria Identity Recovery) artifact
 # 4. Alastria ID end of life Flows
 _Out of MVP Scope_
