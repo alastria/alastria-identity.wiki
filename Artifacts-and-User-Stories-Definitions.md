@@ -84,6 +84,7 @@ The following fields are mandatory:
 The following standard JWT fields are recommended but optional:
 - “nbf”: NotBefore. Token activation date
 - “jti”: JWTID. JWT unique identifier
+- "mfau": MFA (Multi Factor Authentication) URL. An optional URL for MFA callbacks, improves security in stories like US 1.2 Identity Creation
 
 Alastria Token payload examples:
 ```
@@ -107,7 +108,9 @@ Alastria Token payload examples:
   "exp": 1587799104319,
   "ani": "redT",
   "iat": 1587712704319,
-  "jti": "ze298y42sba"
+  "jti": "ze298y42sba",
+  "mfau": "http://url/mfa_server"
+
 }
 ```
 
