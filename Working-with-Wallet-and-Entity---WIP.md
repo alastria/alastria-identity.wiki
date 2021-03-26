@@ -5,14 +5,18 @@ In order to run the projects without any problem, the following components must 
 # Wallet
 
 First, Nodejs will be installed, whose version to install is 10.X. To do this from the terminal, it can be installed as follows:
-sudo apt install curl
-sudo apt install git
-cd ~
-curl -sL https://deb.nodesource.com/setup_10.x -o nodesource_setup.sh
-sudo bash nodesource_setup.sh
-sudo apt install nodejs
+
+`sudo apt install curl \  
+sudo apt install git \  
+cd ~ \
+curl -sL https://deb.nodesource.com/setup_10.x -o nodesource_setup.sh \ 
+sudo bash nodesource_setup.sh \  
+sudo apt install nodejs` 
+
 It is also necessary to install the make command, and for this, from the terminal where we have installed nodejs, we execute the following command:
- sudo apt install build-essential
+
+ `sudo apt install build-essential`
+
 Once installed, we will download the project from the repository wallet. For this with a git clone https://github.com/alastria/alastria-wallet.git
 Once this is done, we execute the following command to install all the necessary node packages in the project:
 npm install
