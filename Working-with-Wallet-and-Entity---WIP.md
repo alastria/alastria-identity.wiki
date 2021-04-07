@@ -129,7 +129,7 @@ In the backend, we will find a config.json file, which we will have to modify so
 Once these changes have been made, in both the aforementioned directories, entityFrontend, and entityBackend, we do a npm start to fully lift the system.
  
  Once you have done the process of raising the environment, it usually takes about 3-5 minutes, in a browser, we can access the Entity through the url http: // localhost: 4200. After this process, the first thing we should do is register, so we click on the "Register" link that will take us to the following screen:
-
+![Alastria Register Screen](https://github.com/CarlosMoralesSal/images/blob/main/Image4.png)
 We fill in the data, and we click Register now, taking us to the next screen where on the left we can see the data filled in by us and on the right, we will find three links where we can choose between Edit Profile, Reset password and Alastria ID.
 
 Clicking on Alastria ID, it shows us the following screen
