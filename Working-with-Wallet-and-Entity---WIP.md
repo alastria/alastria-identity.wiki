@@ -129,6 +129,7 @@ We fill in the data, and we click Register now, taking us to the next screen whe
 
 Clicking on Alastria ID, it shows us the following screen
 
+
 By clicking on Create Alastria ID, a screen with a QR will appear, and after inspecting the element, taking the title part, which is in a JWT format, we can go to the Wallet, and clicking on Read QR, a box of text where we will introduce the JWT that we have taken in the entity part. 
 
 Once this process is done, if everything is correct, a Congratulations message will appear in the Entity part if the link has been made correctly, and in the Wallet part, a message saying that it has been done correctly.
