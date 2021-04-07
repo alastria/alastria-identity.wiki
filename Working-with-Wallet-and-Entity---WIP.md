@@ -6,12 +6,15 @@ In order to run the projects without any problem, the following components must 
 
 First, Nodejs will be installed, whose version to install is 10.X. To do this from the terminal, it can be installed as follows:
 
-`sudo apt install curl \  
-sudo apt install git \  
-cd ~ \
-curl -sL https://deb.nodesource.com/setup_10.x -o nodesource_setup.sh \ 
-sudo bash nodesource_setup.sh \  
-sudo apt install nodejs` 
+```
+sudo apt install curl 
+sudo apt install git  
+cd ~
+curl -sL https://deb.nodesource.com/setup_10.x -o nodesource_setup.sh
+sudo bash nodesource_setup.sh
+sudo apt install nodejs
+```
+
 
 It is also necessary to install the make command, and for this, from the terminal where we have installed nodejs, we execute the following command:
 
@@ -36,24 +39,18 @@ For correct operation, it is necessary to install an extension in Firefox to be 
 This part can be considered as the website of a bank, an entity that gives us credentials, or a website where you want to acquire the services of a car to go on vacation where the Sovereign Digital Identity is necessary.
 
 To install the Alastria Identity entity, it is necessary to install Docker and Docker-compose, for this, we carry out the following actions:
- 
-**sudo apt update**
-  
-**sudo apt install apt-transport-https ca-certificates curl software-properties-common**
- 
-  **curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -**
- 
-**sudo add-apt-repository "deb [arch = amd64] https://download.docker.com/linux/ubuntu focal stable"**
-**sudo apt update**
-**apt-cache policy docker-ce**
- 
-**sudo apt install docker-ce**
- 
-**sudo usermod -aG docker $ {USER}**
- 
-**sudo curl -L "https://github.com/docker/compose/releases/download/1.26.0/docker-compose-$(uname -s) - $ (uname -m)" -o / usr / local / bin / docker-compose**
- 
-**sudo chmod + x / usr / local / bin / docker-compose**
+```
+sudo apt update
+sudo apt install apt-transport-https ca-certificates curl software-properties-common
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb [arch = amd64] https://download.docker.com/linux/ubuntu focal stable"
+sudo apt update
+apt-cache policy docker-ce
+sudo apt install docker-ce
+sudo usermod -aG docker $ {USER}
+sudo curl -L "https://github.com/docker/compose/releases/download/1.26.0/docker-compose-$(uname -s) - $ (uname -m)" -o / usr / local / bin / docker-compose
+sudo chmod + x / usr / local / bin / docker-compose
+```
 
 Once this is done, so that the Docker daemon works correctly without having to use sudo, we restart and once done in the folder where we have everything related to Alastria ID, we execute the following command:
 
@@ -61,7 +58,7 @@ Once this is done, so that the Docker daemon works correctly without having to u
 
 We go to the develop branch with the git checkout develop command and in it, we start the Docker that is in the project, for this we enter the following command in the console:
 
-    **docker-compose up -d mongo-express**
+    docker-compose up -d mongo-express
  
 Opening another terminal window, we go to the entityFrontend directory and execute the npm i command, waiting for all the packages in the package.json to install correctly.
 
@@ -71,15 +68,16 @@ After that, we go into the entityBackend directory, and perform the same action 
 
 And we replace the following line at the end of the file:
 
-**node: false**
+`node: false`
 
 For this other:
 
-**node: {crypto: true, stream: true, buffer: true}**
+`node: {crypto: true, stream: true, buffer: true}`
 
 In the backend, we will find a config.json file, which we will have to modify so that the database that we have built with Docker can store the data related to the registration of the credentials, and the url of the Callback that instead of the IP we put localhost. In this file, we find the following content:
 
-`{
+```
+{
   "Log": {
     "level": "debug"
   },
@@ -119,7 +117,7 @@ In the backend, we will find a config.json file, which we will have to modify so
   "typeCredential": ["VerifiableCredential", "AlastriaVerifiableCredential", "UniversityDegreeCredential"],
   "typePresentation": ["VerifiablePresentationRequest", "AlastriaVerifiablePresentationRequest"]
 }
-`
+```
 
 
 
