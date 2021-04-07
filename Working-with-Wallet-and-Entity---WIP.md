@@ -1,7 +1,6 @@
 In order to work with the Alastria ID ecosystem, firstly, it is recommended to have the wallet project, the entity project, the library, examples and Smart contracts in the same folder. It can be put for example on the desktop as shown in the following picture.
 
 
-
 In order to run the projects without any problem, the following components must be installed.
 
 # Wallet
