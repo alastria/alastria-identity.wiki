@@ -1,5 +1,6 @@
 In order to work with the Alastria ID ecosystem, firstly, it is recommended to have the wallet project, the entity project, the library, examples and Smart contracts in the same folder. It can be put for example on the desktop as shown in the following picture.
 
+![Alastria Projects Download](https://github.com/CarlosMoralesSal/images/blob/main/Image1.png)
 
 In order to run the projects without any problem, the following components must be installed.
 
@@ -30,8 +31,11 @@ npm run start: browser
 During the startup process, it will ask us a couple of times to say Y or N, we give Y twice, and after waiting about 5-7 minutes, we can start the wallet. Although it appears that we can access through the url: localhost: 8000, we access through the 127.0.0.1:8000,
 
 And we can see the wallet interface:
+![Alastria Wallet Interface](https://github.com/CarlosMoralesSal/images/commit/ce099932f726138b51edd344c022ed63943e4cc1)
 
 Once the access codes have been entered, it will take us to the following screen: 
+
+![First screen of the Wallet](https://github.com/CarlosMoralesSal/images/commit/ce099932f726138b51edd344c022ed63943e4cc1)
 
 For correct operation, it is necessary to install an extension in Firefox to be able to work correctly with CORS. This extension is CORS Everywhere, which can be found at the following url: https://addons.mozilla.org/en-US/firefox/addon/cors-everywhere/
 
