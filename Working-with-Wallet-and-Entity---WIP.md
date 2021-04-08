@@ -133,11 +133,12 @@ Once these changes have been made, in both the aforementioned directories, entit
 We fill in the data, and we click Register now, taking us to the next screen where on the left we can see the data filled in by us and on the right, we will find three links where we can choose between Edit Profile, Reset password and Alastria ID.
 
 Clicking on Alastria ID, it shows us the following screen
-
+![Create Alastria ID Screen](https://github.com/CarlosMoralesSal/images/blob/main/Image5.png)
 
 By clicking on Create Alastria ID, a screen with a QR will appear, and after inspecting the element, taking the title part, which is in a JWT format, we can go to the Wallet, and clicking on Read QR, a box of text where we will introduce the JWT that we have taken in the entity part. 
-
+![QR Scanning](https://github.com/CarlosMoralesSal/images/blob/main/Image6.png)
 Once this process is done, if everything is correct, a Congratulations message will appear in the Entity part if the link has been made correctly, and in the Wallet part, a message saying that it has been done correctly.
+![Scanning Success](https://github.com/CarlosMoralesSal/images/blob/main/Image6.png)
 
 After that, the part to the right of the Entity, in your profile, where the link to Alastria ID previously appeared, will change to Fill your AlastriaID profile.
 
