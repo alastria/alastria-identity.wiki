@@ -523,7 +523,7 @@ These examples contain the following folder structure:
 * **examplePublicKey**: In this directory we will find 3 scripts that will allow us to first obtain the Current Public Key that subject 1 has, in the second script we can find the current Public Key of entity 3, and in the last script we can validate if the provided Public Key is valid for a certain date.
 * **exampleServiceProvider**: In this directory, we can find the necessary scripts so that an entity can act as a ServiceProvider
 * **exampleTokens**: This directory contains a script to generate an AlastriaToken, AlastriaSession, Credentials, AlastriaIdentity
-*** keystores**: This directory contains the keystores of the accounts that will intervene in the examples.
+* ** keystores**: This directory contains the keystores of the accounts that will intervene in the examples.
 
 In turn, there is a file in the root called configuration.json, which we will have to manipulate in order to work with these. The file contains the following parameters:
 
