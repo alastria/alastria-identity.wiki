@@ -398,3 +398,295 @@ tx1.wait();
 ```
 
 For the tx2 you need to get the abi encode of the addKey method from the PublicKeyRegistry Smart Contract with the Public Key of the admin account and put it on the parameter of the createAlastriaIdentity method.
+
+To be able to carry out, the tx3 is necessary to obtain the proxy address of the admin for it, with a small JavaScript script we can obtain that address. Said script is the following:
+```
+web3.eth.call({
+              to: config.alastriaIdentityManager,
+              data: web3.eth.abi.encodeFunctionCall(
+                config.contractsAbi.AlastriaIdentityManager.identityKeys,
+                [adminKeystore.address]
+              )
+            })
+            .then((AlastriaIdentity) => {
+              console.log(
+                `alastriaProxyAddress: 0x${AlastriaIdentity.slice(26)}`
+              )
+```
+In adminKeystore.address, we will put the admin's address. Once the address of the Proxy Address is obtained: alastriaProxyAddress: 0x092024441041ad3f4bfcfaef01fd970e0ec329d6, we will execute the tx3 which is the following:
+```
+const tx3 = await imInstance.addIdentityIssuer("0x092024441041ad3f4bfcfaef01fd970e0ec329d6", 3);
+console.log("tx3", tx3);
+
+```
+Finally, we will execute a fourth and fith transactions, which are the following:
+```
+const tx4 = await imInstance.addServiceProvider ("0x092024441041ad3f4bfcfaef01fd970e0ec329d6") 
+const tx5 = await imInstance. addEntity("0x092024441041ad3f4bfcfaef01fd970e0ec329d6","Entidad1" , "A-28964782","www.entidad1.com/logo","www.entidad1.com/AID", "www.entidad1.com/AOA", true)
+```
+where we pass as a parameter the Proxy Address that we have obtained previously. With both tx we will have outputs like this one:
+```
+ubuntu@ubuntu-VirtualBox:~/Escritorio/alastria/alastria-identity$ truffle exec setAdminProxy.js --network testnet
+Using network 'testnet'.
+
+tx3 { nonce: 18,
+  gasPrice: BigNumber { _hex: '0x00', _isBigNumber: true },
+  gasLimit: BigNumber { _hex: '0xd519', _isBigNumber: true },
+  to: '0xc59934952968B99De371baceb8226eC72778E164',
+  value: BigNumber { _hex: '0x00', _isBigNumber: true },
+  data:
+   '0x889776a8000000000000000000000000092024441041ad3f4bfcfaef01fd970e0ec329d60000000000000000000000000000000000000000000000000000000000000003',
+  chainId: 9535753591,
+  v: 19071507217,
+  r:
+   '0x854fe4ec228a6ba4369c53cbbc10269c8de7edd817d5f3f01bb8880fc3f623ce',
+  s:
+   '0x73148c2f2833cb76d121b6218491d4d5a400090b95f0a71e58be03f985fbde2d',
+  from: '0x64101C4f6B3394C249933983592ac0bBaF6B2F14',
+  hash:
+   '0xc11f9fed7689398466f726a76f571474fdcf212803cddbd471e3888f9ab6c743',
+  wait: [Function] }
+```
+# Library
+Before starting to work with the library, we proceed to install typescript, to do this, we execute the following command npm install -g typescript.
+Later, to work with the library, the first thing to do within it is to execute the npm install command, in this way all the dependencies that may exist. With this command also within the library the repository of Smart Contracts with which we have worked previously will be cloned. Due to this, we copy the repository with which we have worked previously in the main directory of the library, replacing the one that has just been cloned with the one that we have already worked with. Once this is done, we go to the src folder that is in the root directory of the library repository. Inside src we edit the configFile.js file, checking that the contractsPath is correct.
+```
+#!/usr/bin/node
+const fs = require('fs')
+const path = require('path')
+
+const contractsPath = '../alastria-identity/contracts'
+var _contractsAbi = {}
+
+// Process the abi dir for getting an object with all the abi functions
+fs.readdirSync(path.join(__dirname, `${contractsPath}/abi`)).forEach((file) => {
+  const abi = {}
+  const abiFile = JSON.parse(
+    fs.readFileSync(path.join(__dirname, `${contractsPath}/abi`, file), 'utf8')
+  )
+  abiFile.forEach((element) => {
+    if (element.type === 'constructor') {
+      abi.constructor = element
+    } else {
+      abi[element.name] = element
+    }
+  })
+  _contractsAbi[file.match(/sol_(.*)\.abi/)[1]] = abi
+})
+
+// Read file ContractInfo.md and take rows to aobtain the addres of each contract
+const contractsInfo = fs.readFileSync(
+  path.join(__dirname, `${contractsPath}/`, 'ContractInfo.md'),
+  'utf8'
+)
+const contractInfoRow = contractsInfo.split('\n')
+
+const config = {
+  alastriaIdentityManager: contractInfoRow[3].split(' | ')[1],
+  alastriaCredentialRegistry: contractInfoRow[4].split(' | ')[1],
+  alastriaPresentationRegistry: contractInfoRow[5].split(' | ')[1],
+  alastriaPublicKeyRegistry: contractInfoRow[6].split(' | ')[1],
+  basicTransaction: {
+    to: '0x0000000000000000000000000000000000000000',
+    data: '0x0',
+    gasLimit: 0,
+    gasPrice: 0
+  },
+  contractsAbi: _contractsAbi,
+  zeroValue:
+    '00000000000000000000000000000000000000000000000000000000000000000000'
+}
+
+function getConfig() {
+  fs.writeFileSync(
+    './src/config.ts',
+    `export const config = ${JSON.stringify(config)}`
+  )
+}
+
+getConfig()
+```
+After this we proceed to execute first of all a tsc command and after that a node configFile.js. Carrying out this action, the addresses of the deployed contracts will be copied to the config.ts file.
+# Examples
+Inside the Examples repository, we execute the following command:
+npm install -save github:alastria/alastria-identity-lib.git. The previous command will generate a folder with the necessary dependencies to be able to work with the examples. Apart from this, having modified the library in the previous point, we copy the folder of the library that we have modified previously in the node_modules folder and we get inside it to transpile its content using the tsc command. With this we can now make use of the contracts that we have displayed in our node referring to the addresses of the contracts.
+As well,  you can use npm link instead of copy the folder, just you have to go to your library folder and run a npm link inside the folder. After that the libray it will be put as global , and it will have a symlink in the global folder, so all changes you have done in your liberary folder will be replicated to the global folder.
+In order to work properly with the Examples, we must make sure that we have the Proxy Address of the address that will be the admin, that is, the address that has displayed the proxied contracts. Therefore, it is necessary to have previously executed the point  2.3 setProxyAdmin.
+These examples contain the following folder structure:
+* **dev-tools**: In this directory we are going to find a script that will allow us to execute the rest of the scripts found in the following directories in order to generate the digital identities necessary to make use of the examples. Inside the script it will make calls to the scripts that are in the directories exampleFirstEntity, exampleCreateAlastriaID, exampleIssuer and exampleServiceProvider.
+* **exampleAuthentication**: In this directory we will find a script to authenticate the generated Alastria Token and verify the Alastria Session through the generated JWT.
+* **exampleCreateAlastriaID**: In this directory we will find the scripts that will be executed to generate the identities related to the second and third entity. Apart from that, we will find two scripts to generate the identities of two subjects. Therefore, it is important that both the identity of entity1 and the identity of entity2 have been previously created.
+* **exampleEntities**: In this directory we will find the necessary scripts to be able to provision a new entity that we are going to use in our examples. In these scripts we will find one to list all the entities that we have, in another to obtain one that interests us, in another to be able to put the name, to be able to put the Cif, Addresses, Identity and Logo
+*** exampleFirstEntity**: As its name indicates, in this directory we will find the necessary scripts to be able to generate the first identity related to the entities. Inside this directory, are the first scripts that are executed if we execute the dev-tools script
+* **exampleIssuer**: In this directory, we can find the necessary scripts so that an entity can act as issuer
+*** examplePresentations**: In this directory, we can find the necessary scripts to be able to create Presentations and list them. If you want to make use of the presentations, if in the scripts 2.getSubjectPresentationStatus.js, 5.getEntity2PresentationStatus.js and 7.getPresentationStatus.js the result is {exist: false, status: '0'}, this means that it is not working correctly because probably the DID of the subject or entity has been overwritten and it will be necessary to run the examples located in the exampleCreateAlastriaID folder again.
+* **examplePublicKey**: In this directory we will find 3 scripts that will allow us to first obtain the Current Public Key that subject 1 has, in the second script we can find the current Public Key of entity 3, and in the last script we can validate if the provided Public Key is valid for a certain date.
+* **exampleServiceProvider**: In this directory, we can find the necessary scripts so that an entity can act as a ServiceProvider
+* **exampleTokens**: This directory contains a script to generate an AlastriaToken, AlastriaSession, Credentials, AlastriaIdentity
+*** keystores**: This directory contains the keystores of the accounts that will intervene in the examples.
+
+In turn, there is a file in the root called configuration.json, which we will have to manipulate in order to work with these. The file contains the following parameters:
+
+```
+{
+	    "nodeURL": "http://63.33.206.111/rpc",
+	    "addressPassword": "Passw0rd",
+	    "rawPublicKeySubject": "03fdd57adec3d438ea237fe46b33ee1e016eda6b585c3e27ea66686c2ea5358479",
+	    "rawPublicKeyReceiver": "8b82bb2b1b5b4c1d56beeb88c98fcf894c23e8dee598d94c1c77099d3a80367f46",
+	    "adminPubk": "0x0ce5edc204ae977d6d69fcc6b339a57b544ef4d094929f3eb918a77dfba26998e77ec5b29a379dd59bbe962e2b22745143aa2b52c4a875b7492c137eeebf4055",
+	    "entity1Pubk": "0x356e3fce435d8729062e52d263c0c705b3c5e201a9a9608cdb070764e6b8df30ae8423b439a7af2bcc3529778341ab06c1e44411352f217b68ce44a673a1df63",
+	    "entity2Pubk": "0xa33e56a80b9dc83a4456265d877c0765cea76146e625572fc679804f8867222ca3c816433a9b6e6690b0b8e919ffa874982706e812314aae09d85fc62fc4fa3c",
+	    "entity3Pubk": "0xf6aa52924a7280241bd84d098d7c03b4e3a7e08f206b68868f439b65a6c3b26b1bd30b960325be8670339a66258b851ae170691429248149b601da5798f42d28",
+	    "subject1Pubk": "0x2e507af01167c98a6accc0cd46ab2a256dd6b6c69ec1c0c28f80fb62e1f7d70233768b0c58dbbdac1fc358b8141c075a520483cf9779e4ea98d13df2833f3767",
+	    "subject2Pubk": "0xaca7aa42e831f41b6f246d089fbcabe73e1c6ce01a1bb5d944fda4e148e1d6930f6ebb5138b1d103e3e384c893962a238e4088a549bfe84867da96942931f69a",
+	    "rawPrivateKey": "278a5de700e29faae8e40e366ec5012b5ec63d36ec77e8a2417154cc1d25383f",
+	    "context": [
+	        "https://w3id.org/did/v1",
+	        "JWT"
+	    ],
+	    "type": [
+	        "CustomType"
+	    ],
+	    "signedTxCreateAlastriaID" : "0xf901888203f180830927c094bd4a2c84edb97be5beff7cd341bd63567e73f8c980b901246d69d99a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000c450382c1a000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000803265353037616630313136376339386136616363633063643436616232613235366464366236633639656331633063323866383066623632653166376437303233333736386230633538646262646163316663333538623831343163303735613532303438336366393737396534656139386431336466323833336633373637000000000000000000000000000000000000000000000000000000001ca0e3e05abb1592bd15dc72e57d8930c24efdd0e286437a34ca2f118372ad428b25a0480ac816c93a5c1e8eff1dfd96f850dc664c5daa1ff94a88bdf789b0652ebfd3",
+	    "userPublicKey": "AE2309349218937HASKHIUE9287432",
+	    "providerURL": "https://regular.telsius.blockchainbyeveris.io:2000",
+	    "callbackURL": "https://serviceprovider.alastria.blockchainbyeveris.io/api/login/",
+	    "alastriaNetId": "Alastria network",
+	    "tokenExpTime": 1563783392,
+	    "tokenActivationDate": 1563782792,
+	    "tokenNotBefore": 123456789,
+	    "jsonTokenId": "ze298y42sba",
+	    "network": "quor",
+	    "networkId": "redT",
+	    "tokenPayload": {
+	        "header": {
+	            "alg": "ES256K",
+	            "typ": "JWT",
+	            "kid": "did:ala:quor:redt:0x12eeaCCA9eEbB78eB97d7cac6b#keys-1",
+	            "jwk": "0x12345"
+	        },
+	        "payload": {
+	            "iss": "did:ala:quor:redT:e53d78c1c6fc694a0f29b3f24bee439338acbe3e",
+	            "gwu": "http://1.2.3.4:8097/alastria/presentation",
+	            "cbu": "http://1.2.3.4:8097/alastria/presentation",
+	            "iat": 1590569132,
+	            "ani": "redT",
+	            "exp": 1563783392
+	        }
+	    },
+	    "jti": "https://www.empresa.com/alastria/credentials/3734",
+	    "kidCredential": "did:ala:quor:redt:12eeaCCA9eEbB78eB97d7cac6b#keys-1",
+	    "subjectAlastriaID": "did:ala:quor:redt:0x12eeaCCA9eEbB78eB97d7cac6b",
+	    "credentialKey": "StudentID",
+	    "credentialValue": "11235813",
+	    "uri": "www.google.com",
+	    "procUrl": "https://www.empresa.com/alastria/businessprocess/4583",
+	    "procHash": "H398sjHd...kldjUYn475n",
+	    "data": [
+	        {
+	            "@context": "JWT",
+	            "levelOfAssurance": 3,
+	            "required": true,
+	            "field_name": "name"
+	        },
+	        {
+	            "@context": "JWT",
+	            "levelOfAssurance": 3,
+	            "required": true,
+	            "field_name": "email"
+	        }
+	    ],
+	    "entity1": "0xd2f868f056ef3a48bbc8d446dfed411e9bf93ab0",
+	    "didEntity1": "did:ala:quor:redT:d2f868f056ef3a48bbc8d446dfed411e9bf93ab0",
+	    "entity2": "0xf86484b4ae0148de488f4b66d0bf578bb3779fcd",
+	    "didEntity2": "did:ala:quor:redT:0xf86484b4ae0148de488f4b66d0bf578bb3779fcd",
+	    "entity3": "0xb0462601a17581ed1b5dda86272aee5e49e2f5f7",
+	    "didEntity3": "did:ala:quor:redT:0xb0462601a17581ed1b5dda86272aee5e49e2f5f7",
+	    "subject1": "0x87ff106536c5c129e8a5e1434888eb1c5fb5a927",
+	    "didSubject1": "did:ala:quor:redT:0x87ff106536c5c129e8a5e1434888eb1c5fb5a927",
+	    "subject2": "0x5a6d79a6240ce5724f551922a2d1addee9fcfa4c",
+	    "didSubject2": "did:ala:quor:redT:0x5a6d79a6240ce5724f551922a2d1addee9fcfa4c",
+	    "issuerLevel": 2,
+	    "updateSubject1PresentationTo": 2,
+	    "updateEntity2PresentationTo": 1,
+	    "updateIssuerCredentialTo": 2,
+	    "subject1PresentationStatus": {
+	        "exist": true,
+	        "status": "2"
+	    },
+	    "entity2PresentationStatus": {
+	        "exist": true,
+	        "status": "1"
+	    },
+	    "entityData1": {
+	        "name": "Entidad1",
+	        "cif": "A-28964782",
+	        "urlLogo": "www.entidad1.com/logo",
+	        "urlCreateAID": "www.entidad1.com/AID",
+	        "urlAOA": "www.entidad1.com/AOA",
+	        "status": true
+	    },
+	    "entityData2": {
+	        "name": "Entidad2",
+	        "cif": "A-95974786",
+	        "urlLogo": "www.entidad2.com/logo",
+	        "urlCreateAID": "www.entidad2.com/AID",
+	        "urlAOA": "www.entidad2.com/AOA",
+	        "status": true
+	    },
+	    "entityData3": {
+	        "name": "Entidad3",
+	        "cif": "A-49934581",
+	        "urlLogo": "www.entidad3.com/logo",
+	        "urlCreateAID": "www.entidad3.com/AID",
+	        "urlAOA": "www.entidad3.com/AOA",
+	        "status": true
+	    }
+	}
+```
+In this file, the following parameters will have to be modified initially so that the examples work correctly:
+"nodeURL": "http://63.33.206.111/rpc",
+"addressPassword": "Passw0rd",
+"adminPubk": "0x0ce5edc204ae977d6d69fcc6b339a57b544ef4d094929f3eb918a77dfba26998e77ec5b29a379dd59bbe962e2b22745143aa2b52c4a875b7492c137eeebf4055",
+"entity1Pubk": "0x356e3fce435d8729062e52d263c0c705b3c5e201a9a9608cdb070764e6b8df30ae8423b439a7af2bcc3529778341ab06c1e44411352f217b68ce44a673a1df63",
+"entity2Pubk": "0xa33e56a80b9dc83a4456265d877c0765cea76146e625572fc679804f8867222ca3c816433a9b6e6690b0b8e919ffa874982706e812314aae09d85fc62fc4fa3c",
+"entity3Pubk": "0xf6aa52924a7280241bd84d098d7c03b4e3a7e08f206b68868f439b65a6c3b26b1bd30b960325be8670339a66258b851ae170691429248149b601da5798f42d28",
+
+In nodeURL we will put the url of the node where we will have everything related to Identity displayed
+In AddressPassword, we will put the Password of the address that has displayed the contracts that will act as admin, and it will be our first issuer and who will generate the next issuer. In case you use different passwords for all accounts, you must change the password in every example. In the Alastria repository, all accounts have the same password which is Passw0rd. 
+In adminPubK we will put the Public Key of the address that we are going to use as admin. In order to obtain said key, a script can be made that takes it from the keystore, or if we have the private key, there are online options such as: ABDK Toolkit, with which we can obtain the rest of the Necessary data (address, short Public Key, long Public Key….). Or, we can use the following script to obtain the public key of each of the keystores that we want to use for the examples.
+```
+/* Example of how to obtain the public key through
+ * a private key using a keystore
+ */
+
+/* Requires needed. You have to install the following
+ * packages
+ * npm install ethereumjs-wallet keythereum
+ */
+const hdkey = require('ethereumjs-wallet/hdkey')
+const privateKey = hdkey.fromMasterSeed('random')._hdkey._privateKey
+const Wallet = require('ethereumjs-wallet')
+const keythereum = require('keythereum')
+const fs = require('fs')
+
+// Account's password. 
+const password = "Passw0rd" // Add the account password if needed
+
+// Load keystores
+let keyData = fs.readFileSync('./keystore.json')
+let keystoreData = JSON.parse(keyData)
+
+// Obtain the private key account1 from the keystore
+let account1PrivK
+try{
+account1PrivK = keythereum.recover(password, keystoreData) 
+}catch(error){
+console.log("ERROR: ", error)
+}
+
+// Get the public key
+const account1Puk = Wallet.fromPrivateKey(account1PrivK)
+console.log("account1 pubk:", account1Puk.getPublicKeyString(),"\n")
+```
+In the entity [1-3] PubK we will put the public keys of the accounts that we are going to use in the examples as entities, which as it has been done with the public key of admin, we do it with them.
