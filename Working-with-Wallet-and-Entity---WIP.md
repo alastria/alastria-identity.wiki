@@ -156,10 +156,15 @@ Once read, it will tell us to check the data to be accessed, and after checking 
 ![Scanning Success](https://github.com/CarlosMoralesSal/images/blob/main/Image7.png)
 
 Again, in the Entity, in the service on which we have performed the action, a message will appear with a green tick like the one shown in the image.
+![Service Success](https://github.com/CarlosMoralesSal/images/blob/main/Image12.png)
 
 If we check the Activity in the Wallet, on the Presentations tab, this presentation can be made about the service in which the contract has been made.
+![Presentations](https://github.com/CarlosMoralesSal/images/blob/main/Image13.png)
 
 In turn, these presentations can be revoked, by clicking on the one that interests us, a button will appear with the Revoke action, after clicking on it, said Presentation will appear as revoked.
+![Revoke presentation](https://github.com/CarlosMoralesSal/images/blob/main/Image14.png)
 
 The same happens in Entity, in the Profile we can revoke the data that we have inserted. By clicking on Revoke profile Data, we can see the list of registered credentials and that by selecting them we can revoke them.
 
+![Profile](https://github.com/CarlosMoralesSal/images/blob/main/Image15.png)
+![Revokation](https://github.com/CarlosMoralesSal/images/blob/main/Image16.png)
