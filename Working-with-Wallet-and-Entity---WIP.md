@@ -143,7 +143,7 @@ Once this process is done, if everything is correct, a Congratulations message w
 After that, the part to the right of the Entity, in your profile, where the link to Alastria ID previously appeared, will change to Fill your AlastriaID profile.
 
 In this section, fill your AlastriaID profile, you can add the Certified information in our identity, to be able to make use of it in the different services where we want to use it. 
-
+![AlastriaID Profile](https://github.com/CarlosMoralesSal/images/blob/main/Image8.png)
 Once the information that we want to use has been selected, a QR will appear that, as was done in the previous process when we created the identity, we must scan. This time, the part of the qr tag that we must take is the title, which will appear with a url like this:
 
 When we copy it, in the wallet, click on Read QR, and enter the url that we have copied in the text box, and we will be able to see in the Activity part, the credentials that we have just registered.
