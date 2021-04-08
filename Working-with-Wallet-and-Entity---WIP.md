@@ -147,10 +147,13 @@ In this section, fill your AlastriaID profile, you can add the Certified informa
 Once the information that we want to use has been selected, a QR will appear that, as was done in the previous process when we created the identity, we must scan. This time, the part of the qr tag that we must take is the title, which will appear with a url like this:
 ![QR Inspector](https://github.com/CarlosMoralesSal/images/blob/main/Image9.png)
 When we copy it, in the wallet, click on Read QR, and enter the url that we have copied in the text box, and we will be able to see in the Activity part, the credentials that we have just registered.
+![Credentials](https://github.com/CarlosMoralesSal/images/blob/main/Image10.png)
 
 From the Entity part, if we go to Home and select one of the services, clicking on Click for show qr to fill, it will show us a qr code, whose title part when we inspect the element, will show us a url that from the Wallet, we will have to read. 
+![Service Provider QR](https://github.com/CarlosMoralesSal/images/blob/main/Image11.png)
 
 Once read, it will tell us to check the data to be accessed, and after checking it and clicking OK, if everything has gone correctly, it will show us a Success message.
+![Scanning Success](https://github.com/CarlosMoralesSal/images/blob/main/Image7.png)
 
 Again, in the Entity, in the service on which we have performed the action, a message will appear with a green tick like the one shown in the image.
 
