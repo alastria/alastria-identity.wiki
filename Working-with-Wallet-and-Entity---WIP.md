@@ -145,7 +145,7 @@ After that, the part to the right of the Entity, in your profile, where the link
 In this section, fill your AlastriaID profile, you can add the Certified information in our identity, to be able to make use of it in the different services where we want to use it. 
 ![AlastriaID Profile](https://github.com/CarlosMoralesSal/images/blob/main/Image8.png)
 Once the information that we want to use has been selected, a QR will appear that, as was done in the previous process when we created the identity, we must scan. This time, the part of the qr tag that we must take is the title, which will appear with a url like this:
-
+![QR Inspector](https://github.com/CarlosMoralesSal/images/blob/main/Image9.png)
 When we copy it, in the wallet, click on Read QR, and enter the url that we have copied in the text box, and we will be able to see in the Activity part, the credentials that we have just registered.
 
 From the Entity part, if we go to Home and select one of the services, clicking on Click for show qr to fill, it will show us a qr code, whose title part when we inspect the element, will show us a url that from the Wallet, we will have to read. 
