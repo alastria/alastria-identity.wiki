@@ -82,6 +82,13 @@ The following fields are mandatory:
 - “exp”: ExpirationTime. The Expiration time of the AT.
 
 The following standard JWT fields are recommended but optional:
+- "type": It should be at least "AlastriaToken" (it is optional as it is a new addition in this artifact)
+  - It is also possible to add the use flow for this artifact, for AT valid values are:
+     - US12: Identity Creation
+     - US211: Authentication
+     - US221: Credential Issuance
+     - US231: Present presentation (this will change shortly)
+
 - “nbf”: NotBefore. Token activation date
 - “jti”: JWTID. JWT unique identifier
 - "mfau": MFA (Multi Factor Authentication) URL. An optional URL for MFA callbacks, improves security in stories like US 1.2 Identity Creation
@@ -101,6 +108,7 @@ Alastria Token payload examples:
 ```
 ```
 {
+  "type": ["AlastriaToken","US12"]
   "nbf": 1587712704319,
   "gwu": "http://url/rpc",
   "cbu": "http://url/loginAID",
@@ -123,6 +131,10 @@ Header and signature parts follow JWT rules as explained in  section [0. Objects
 The following fields are mandatory:
 - "@context": It should be at least "https://alastria.github.io/identity/artifacts/v1", more urls with other specifications are allowed
 - "type": It should be at least "AlastriaSession"
+  - It is also possible to add the use flow for this artifact, for AS valid values are:
+     - US211: Authentication
+     - US221: Credential Issuance
+
 - “iss”: Issuer. DID of the issuer of the Alastria Session. It is usually the subject/user in Alastria ID model.
 - "alastriaToken": VerifiedAT. Coded as a 64BaseURL JWT. The original  [Alastria Token (AT)](0.1 Alastria Token (AT)) to which this Alastria Session is sent as answer.
 
@@ -137,7 +149,7 @@ Alastria Session payload example:
 {
   "jti": "ze298y42sba"  
   "@context": ["https://alastria.github.io/identity/artifacts/v1"],
-  "type": ["AlastriaSession"]
+  "type": ["AlastriaSession","US211"]
   "iss": "did:ala:quor:redT:07dba616e17a45fca5cfc999a584180e45353aa9",
   "iat": 1587712763,
   "exp": 1563783392,
@@ -155,6 +167,8 @@ Header and signature parts follow JWT rules as explained in  section [0. Objects
 The following fields are mandatory:
 - "@context": It should be at least "https://alastria.github.io/identity/artifacts/v1", more urls with other specifications are allowed
 - "type": It should be "AlastriaIdentityCreation"
+  - It is also possible to add the use flow for this artifact, for AIC valid values are:
+     - US12: Alastria Identity Creation
 - "createAlastriaTX": Hex coded (with initial 0x) createAlastriaID Transaction, signed by the subject.
 - "alastriaToken": Originally received (coded as a 64BaseURL) Alastria Token JWT, the Alastria token is **not signed by the subject**, because it is included in a **subject signed** JWT, the AIC.
 - "publicKey": Hex coded (with initial 0x) Subject's Public Key.
@@ -169,7 +183,7 @@ Alastria Identity Creation payload examples:
 ```
 {
   "@context": ["https://alastria.github.io/identity/artifacts/v1"],
-  "type": ["AlastriaIdentityCreation"],
+  "type": ["AlastriaIdentityCreation","US12"],
   "createAlastriaTX":"0xf9...",
   "alastriaToken":"ey...",
   "publicKey":"0x2e...",
@@ -200,6 +214,8 @@ The following fields are mandatory:
 
 - "@context": It should be at least "https://alastria.github.io/identity/artifacts/v1", more urls with other specifications are allowed
 - "type": It should be "AlastriaIdentityRecovery"
+  - It is also possible to add the use flow for this artifact, for AIR valid values are:
+     - US31: Identity Recovery
 - "recoverAlastriaTX": Hex coded (with initial 0x) recoverAlastriaID Transaction, signed by the subject with the new Private Key.
 - "alastriaToken": Originally received (coded as a 64BaseURL) Alastria Token JWT, the Alastria token is not signed by the subject, because it is included in a subject signed JWT, the AIR.
 - "publicKey": Hex coded (with initial 0x) Subject's Public Key.
@@ -214,7 +230,7 @@ Alastria Identity Recovery payload example:
 ```
 {
   "@context": ["https://alastria.github.io/identity/artifacts/v1"],
-  "type": ["AlastriaIdentityRecovery"],
+  "type": ["AlastriaIdentityRecovery","US31"],
   "recoverAlastriaTX":"0xf9...",
   "alastriaToken":"ey...",
   "publicKey":"0x2e...",
