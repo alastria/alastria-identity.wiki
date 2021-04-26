@@ -288,7 +288,8 @@ Presentations status transitions ![](https://github.com/alastria/alastria-identi
 [Presentations transitions source](https://github.com/alastria/alastria-identity/blob/master/docs/diagrams/Credentials_Presentations.drawio.xml)
 
 ### US-2.3.1 Present Presentation
-[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.4%20Alastria%20ID%20Present%20Presentation.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.3.1%20Present%20Presentation.png)
+
 It uses no artifacts
 ### US-2.3.2 Withdraw Presentation
 [UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.5%20Alastria%20ID%20Withdraw%20Presentation.png)
