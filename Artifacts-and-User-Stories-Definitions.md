@@ -256,7 +256,8 @@ Used artifact is Alastria Token
 ## US-2.1 Alastria ID Authentication
 
 ### US-2.1.1 Alastria ID Authentication
-[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.1%20Alastria%20ID%20Authentication.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.1.1%20Alastria%20ID%20Authentication.png)
+
 Used artifact are Alastria Token and Alastria Session
 ## US-2-2 Credentials
 
