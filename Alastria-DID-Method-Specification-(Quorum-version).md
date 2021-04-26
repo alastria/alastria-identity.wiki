@@ -427,6 +427,7 @@ Many of the fields in the JWT payload of a presentation are the same as in a ver
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
+  "jtipr": "metrovacesa/alastria/presentationrequest/7864",
   "vp": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
@@ -457,6 +458,8 @@ The following is a brief description of the fields in the example Presentation:
     Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
 * "**nbf**" (Not Before): [OPTIONAL] The "nbf" (not before) field identifies the time before which the JWT (presentation) MUST NOT be accepted for processing. The processing of the "nbf" field requires that the current date/time MUST be after or equal to the not-before date/time listed in the "nbf" field. Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
+
+* "**jtipr**" (jti of related Presentation Request): [OPTIONAL] This is a field that links this presetation to the originally sent presentation request (using that Presentation Request's jti).
 
 * **"vp"**: [REQUIRED] It is the structure that contains the actual presentation data.
 
