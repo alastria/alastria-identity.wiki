@@ -266,7 +266,8 @@ Credentials status transitions ![](https://github.com/alastria/alastria-identity
 [Credentials transitions source](https://github.com/alastria/alastria-identity/blob/master/docs/diagrams/Credentials_Presentations.drawio.xml)
 
 ### US-2.2.1 Credential Issuance
-[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.2%20Alastria%20ID%20Credential%20Issuance.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.2.1%20Credential%20Issuance.png)
+
 It uses no artifacts
 ### US-2.2.2 Credential Revocation
 [UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.png)
