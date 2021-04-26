@@ -529,6 +529,7 @@ We are going to use an example payload for a Presentation Request to explain its
     "type": ["VerifiablePresentationRequest", "AlastriaVerifiablePresentationRequest"],
     "procHash": "H398sjHd...kldjUYn475n",
     "procUrl": "https://www.example-company.com/alastria/businessprocess/4583",
+    "procDesc": "Short description of the presentation request purpose",
     "data": [
       {
         "@context": ["https://alastria.github.io/identity/covid/v1"],
@@ -570,6 +571,8 @@ The following is a brief description of the fields in the example Presentation R
 * "**procHash**" (Process Hash): [REQUIRED] The hash of an external document describing the intended purpose of the data that the service provider is requesting. This hash links the presentation to a specific Business Process Name & Description.
 
 * "**procUrl**" (Process URL): [REQUIRED] The URL of an external document describing the intended purpose of the data that the service provider is receiving.
+
+* "**procDesc**" (Process Description): [OPTIONAL] Short text description of the process where the credentials will be used.
 
 * **"data"**: [REQUIRED] It is the structure (JSON Array) that contains the actual Presentation Request data items. Each item in the array specifies a different field:
     *  **"@context"**: [REQUIRED] The context will be an array with https://alastria.github.io/identity/credentials/v1 and also the own of W3C https://www.w3.org/2018/credentials/v1. You can add more additional urls but these two will be compulsory.
