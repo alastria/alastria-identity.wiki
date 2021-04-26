@@ -270,7 +270,8 @@ Credentials status transitions ![](https://github.com/alastria/alastria-identity
 
 It uses no artifacts
 ### US-2.2.2 Credential Revocation
-[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.2.2%20Credential%20Revocation.png)
+
 It uses no artifacts
 ### US-2.2.3 Credential Query Status
 [UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.6%20Alastria%20ID%20Credential%20Query%20Status.png)
