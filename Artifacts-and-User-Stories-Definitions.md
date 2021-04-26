@@ -292,10 +292,12 @@ Presentations status transitions ![](https://github.com/alastria/alastria-identi
 
 It uses no artifacts
 ### US-2.3.2 Withdraw Presentation
-[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.5%20Alastria%20ID%20Withdraw%20Presentation.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.3.2%20Withdraw%20Presentation.png)
+
 It uses no artifacts
 ### US-2.3.3 Presentation Query Status
-[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.7%20Alastria%20ID%20Presentation%20Query%20Status.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.3.3%20Presentation%20Query%20Status.png)
+
 It uses no artifacts
 ### US-2.3.4 Expiring Presentation
 _Out of MVP Scope_
