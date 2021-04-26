@@ -274,7 +274,7 @@ It uses no artifacts
 
 It uses no artifacts
 ### US-2.2.3 Credential Query Status
-[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.6%20Alastria%20ID%20Credential%20Query%20Status.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.2.3%20Credential%20Query%20Status.png)
 It uses no artifacts
 ### US-2.2.4 Expiring Credential
 _Out of MVP Scope_
