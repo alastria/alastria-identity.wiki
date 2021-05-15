@@ -159,7 +159,7 @@ Alastria Session payload example:
 ```
 
 ## 0.3 Alastria Identity Creation (AIC)
-Is the JWT object sent by the subject from her wallet to register an Alastria DID, thus completing the creation of an Alastria ID.
+Is the JWT object sent by the subject from his/her wallet to register an Alastria DID, thus completing the creation of an Alastria ID.
 Header and signature parts follow JWT rules as explained in  section [0. Objects Definition](0.-Objects-Definition)
 
 **PAYLOAD**
