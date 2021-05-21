@@ -59,15 +59,14 @@ We are a SCRUM team. This is our story mapping and our tools.
 
 ##  AlastriaID - MPV2
 
-AlastriaID MPV1 implementation ends in early 2020, MPV2 implementation has begun, which will feature upgradeable SmartContrats as a core part of the comprehensive solution. The deployment will be deployed out on the "T" network (Quorum implementation in Alastria, with more than 200 nodes), and in the near future on the "B" network (implementation of Hyperledger Besu in Alastria) and with an interoperability scheme on other networks DLT (as "H" network of Hyperledger Fabric)
+AlastriaID MPV1 implementation ends in early 2020, MPV2 implementation has begun, which will feature upgradeable SmartContrats as a core part of the comprehensive solution. The deployment will be deployed out on the "T" network (GoQuorum implementation in Alastria, with more than 200 nodes), and in the near future on the "B" network (implementation of Hyperledger Besu in Alastria) and with an interoperability scheme on other networks DLT (as "H" network of Hyperledger Fabric)
 
 Some utils and standars:
 * Eternal Storage Pattern from [OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-labs/tree/master/upgradeability_using_eternal_storage)
 * Adoption of Unit Testing (TO_BE_DEFINED)
-* Use of [Truffe SDK](https://www.trufflesuite.com/) with Ganache 
-* Use of Solidity ^0.5.17 (as well-know stable version, close to a TLS release)
-
-Notes of the mettings in [Confluence](https://alastria.atlassian.net/wiki/spaces/ALASTRIAID/pages/3571713/2020-05-18+Meeting+notes+Smart+contracts)
+* Use of [Truffe](https://www.trufflesuite.com/truffle) with [Ganache](https://www.trufflesuite.com/ganache) from [Truffle Suite](https://www.trufflesuite.com/), a Conensys Company
+* Use of [Solidity ^0.5.17$](https://github.com/ethereum/solidity/releases/tag/v0.5.17) (as well-know stable version, close to a TLS release)
+* Notes of the mettings in [Confluence](https://alastria.atlassian.net/wiki/spaces/ALASTRIAID/)
 
 ## Need Help?
 Our identity core team will be happy to listen to you at [slack #identidaddigital](https://github.com/alastria/alastria-node/wiki/HELP)
