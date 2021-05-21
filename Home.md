@@ -29,8 +29,8 @@ The Alastria Identity project has different a layer architecture. The code is di
 ![Alastria Identity Architecture](https://github.com/alastria/alastria-identity/blob/develop/docs/img/architecture.jpg)
 
 
-|Repository| URL |What it is |  
-|:----------------- |:-------------|:-------------| 
+|Repository | URL | What it is |  
+|:--- |:--- |:--- |
 | alastria-wallet     |https://github.com/alastria/alastria-wallet | IONIC application for final users to manage identity and credentials|  
 | alastria-identity     |https://github.com/alastria/alastria-identity     |Smart Contracts in Solidity| 
 | alastria-identity-lib    |https://github.com/alastria/alastria-identity-lib |Typescript Library to easily interact with the alastria-identity smart contracts|
@@ -51,7 +51,8 @@ We are a SCRUM team. This is our story mapping and our tools.
 [Story Mapping](https://github.com/alastria/alastria-identity/blob/develop/docs/img/1_Alastria%20ID%20equipo%20Scrum-story%20mapping.jpg)
 
 |Tool | What | URL |
-|:----------------- |:------------- |:-------------|
+|:--- |:---  |:--- |
+|Github|User Stories|https://github.com/orgs/alastria/projects/1|
 |Trello|Scrum Tasks (Login in tello.com required)|https://trello.com/alastriaidentitycoreteam/home|
 |Miro|Scrum Board|https://miro.com/app/board/o9J_kwujtto=/|
 |Miro|Screens flows|https://miro.com/app/board/o9J_kxVFofw=/|
