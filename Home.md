@@ -53,6 +53,8 @@ We are a SCRUM team. This is our story mapping and our tools.
 |Tool | What | URL |
 |:--- |:---  |:--- |
 |Github|User Stories|https://github.com/orgs/alastria/projects/1|
+|Slack |Real-Time Chat|https://alastria.slack.com
+|Confluence|Mettings  |https://alastria.atlassian.net/wiki/spaces/ALASTRIAID/)
 |Trello|Scrum Tasks (Login in tello.com required)|https://trello.com/alastriaidentitycoreteam/home|
 |Miro|Scrum Board|https://miro.com/app/board/o9J_kwujtto=/|
 |Miro|Screens flows|https://miro.com/app/board/o9J_kxVFofw=/|
@@ -67,7 +69,6 @@ Some utils and standars:
 * Adoption of Unit Testing (TO_BE_DEFINED)
 * Use of [Truffe](https://www.trufflesuite.com/truffle) with [Ganache](https://www.trufflesuite.com/ganache) from [Truffle Suite](https://www.trufflesuite.com/), a Conensys Company
 * Use of [Solidity ^0.5.17$](https://github.com/ethereum/solidity/releases/tag/v0.5.17) (as well-know stable version, close to a TLS release)
-* Notes of the mettings in [Confluence](https://alastria.atlassian.net/wiki/spaces/ALASTRIAID/)
 
 ## Need Help?
 Our identity core team will be happy to listen to you at [slack #identidaddigital](https://github.com/alastria/alastria-node/wiki/HELP)
