@@ -18,7 +18,7 @@ To get into the model details, we suggest to read [Alastria ID flows](https://gi
 
 ### Alastria DID Method Specification
 The Alastria DID Method Specification document describes the Alastria DID Scheme and the Alastria DID Document.
-It also includes the format for Alastria Attestations and Claim Presentations in the current Alastria Testnet, based on Quorum.
+It also includes the format for Alastria Attestations and Claim Presentations in the current Alastria T network, based on GoQuorum.
 
 [Alastria DID Method Specification - Quorum](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification-(Quorum-version))
 
