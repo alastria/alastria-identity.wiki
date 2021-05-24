@@ -41,7 +41,7 @@ The subject must **always** be in **status E** having both, Alastria ID and link
 
 ||| User Story | UML Sequence Diagram|Detail|
 |:-|:-|:---------| :--|:--:|
-|US-2.1 Alastria ID Authentication|US-2.1| Alastria ID Authentication| [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.1%20Alastria%20ID%20Authentication.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-211-alastria-id-authentication)|
+|US-2.1 Alastria ID Authentication|US-2.1.1| Alastria ID Authentication| [Link](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.1.1%20Alastria%20ID%20Authentication.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-211-alastria-id-authentication)|
 |US-2.2 Alastria ID Credentials|US-2.2.1|Credential Issuance|  [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.2%20Alastria%20ID%20Credential%20Issuance.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-221-credential-issuance)|
 ||US-2.2.2|Credential Revocation |[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.3%20Alastria%20ID%20Credential%20Revocation.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-122-credential-revocation)|
 ||US-2.2.3|Credential Query Status|[Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-2.6%20Alastria%20ID%20Credential%20Query%20Status.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-123-credential-query-status)|
