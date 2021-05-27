@@ -56,6 +56,9 @@ We are a SCRUM team. This is our story mapping and our tools.
 |Github|User Stories|https://github.com/orgs/alastria/projects/1|
 |Slack |Real-Time Chat|https://alastria.slack.com
 |Confluence|Mettings  |https://alastria.atlassian.net/wiki/spaces/ALASTRIAID/)
+
+|Tool (legacy) | What | URL |
+|:--- |:---  |:--- |
 |Trello|Scrum Tasks (Login in tello.com required)|https://trello.com/alastriaidentitycoreteam/home|
 |Miro|Scrum Board|https://miro.com/app/board/o9J_kwujtto=/|
 |Miro|Screens flows|https://miro.com/app/board/o9J_kxVFofw=/|
