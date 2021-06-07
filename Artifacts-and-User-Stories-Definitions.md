@@ -75,7 +75,7 @@ Header and signature parts follow JWT rules as explained in  section [0. Objects
 
 The following fields are mandatory:
 - “iss”: Issuer. Alastria DID of the sender (issuer) of the AT, could be an Issuer or a Service Provider in Alastria ID model terms.
-- “gwu”: GatewayURL. Sender's url gateway.
+- “gwu”: GatewayURL. Sender's url gateway, also known as "Alastria Open Access". The Wallet should store any gwu it receives along with the provider name so the user can select witch one to use.
 - “cbu”: CallbackURL. Callback URL to which subject answer (including user public key) should be addressed.
 - "ani": AlastriaNetworkId. Network Identifier of an Alastria ID compatible network
 - “iat”: IssueAt. Issuance date of the AT.
