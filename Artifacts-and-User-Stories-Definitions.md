@@ -88,6 +88,7 @@ The following standard JWT fields are recommended but optional:
      - US211: Authentication
      - US221: Credential Issuance
      - US231: Present presentation (this will change shortly)
+     - US142: Legacy ID and Alastria ID vinculation
 
 - “nbf”: NotBefore. Token activation date
 - “jti”: JWTID. JWT unique identifier
