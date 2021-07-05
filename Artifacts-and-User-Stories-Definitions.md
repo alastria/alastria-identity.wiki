@@ -135,6 +135,7 @@ The following fields are mandatory:
   - It is also possible to add the use flow for this artifact, for AS valid values are:
      - US211: Authentication
      - US221: Credential Issuance
+     - US142: Legacy ID and Alastria ID vinculation
 
 - “iss”: Issuer. DID of the issuer of the Alastria Session. It is usually the subject/user in Alastria ID model.
 - "alastriaToken": VerifiedAT. Coded as a 64BaseURL JWT. The original  [Alastria Token (AT)](0.1 Alastria Token (AT)) to which this Alastria Session is sent as answer.
