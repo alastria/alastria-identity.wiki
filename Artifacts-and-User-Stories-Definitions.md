@@ -253,10 +253,10 @@ Used artifacts are Alastria Token and Alastria Identity Creation
 It uses no artifacts
 ## US-1.4 Alastria ID & Legacy ID Linking
 ### US-1.4.1 Alastria ID & Legacy ID Linking
-[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-1.4%20Alastria%20ID%20%26%20Legacy%20ID%20Linking.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-1.4.1%20Alastria%20ID%20%26%20Legacy%20ID%20Linking.png)
 Used artifact is Alastria Token
 ### US-1.4.2 Legacy ID & Alastria ID Linking
-[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-1.4%20Alastria%20ID%20%26%20Legacy%20ID%20Linking.png)
+[UML diagram](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-1.4.2%20%20Legacy%20ID%20%26%20Alastria%20IDLinking.png)
 # 2. Alastria ID Regular Use Flows
 ## US-2.1 Alastria ID Authentication
 
