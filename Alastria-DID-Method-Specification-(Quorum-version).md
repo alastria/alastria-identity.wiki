@@ -270,7 +270,7 @@ The following is a brief description of the fields in the example credential:
 
     A **NumericDate** value is a JSON numeric value representing the number of seconds from 1970-01-01T00:00:00Z UTC until the specified UTC date/time, ignoring leap seconds. This is equivalent to the IEEE Std 1003.1,  2013 Edition [POSIX.1] definition "Seconds Since the Epoch", in which each day is accounted for by exactly 86400 seconds, other than that non-integer values can be represented.  See RFC 3339 [RFC3339] for details regarding date/times in general and UTC in particular.
 
-* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (credential) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field.
+* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (credential) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field. **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
 
     Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
@@ -453,7 +453,7 @@ The following is a brief description of the fields in the example Presentation:
 
 * **"iat"** (Issued at): [REQUIRED] Identifies the time at which the JWT (that is, the presentation) was issued. This field can be used to determine the age of the presentation.  Its value MUST be a number containing a NumericDate value.
 
-* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (presentation) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field.
+* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (presentation) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field. **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
 
     Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
@@ -567,7 +567,7 @@ The following is a brief description of the fields in the example Presentation R
 
     A **NumericDate** value is a JSON numeric value representing the number of seconds from 1970-01-01T00:00:00Z UTC until the specified UTC date/time, ignoring leap seconds. This is equivalent to the IEEE Std 1003.1,  2013 Edition [POSIX.1] definition "Seconds Since the Epoch", in which each day is accounted for by exactly 86400 seconds, other than that non-integer values can be represented.  See RFC 3339 [RFC3339] for details regarding date/times in general and UTC in particular.
 
-* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (Presentation Request) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field.
+* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (Presentation Request) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field. **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
 
     Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
