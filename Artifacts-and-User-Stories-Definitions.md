@@ -79,7 +79,7 @@ The following fields are mandatory:
 - “cbu”: CallbackURL. Callback URL to which subject answer (including user public key) should be addressed.
 - "ani": AlastriaNetworkId. Network Identifier of an Alastria ID compatible network
 - “iat”: IssueAt. Issuance date of the AT.
-- “exp”: ExpirationTime. The Expiration time of the AT.
+- “exp”: ExpirationTime. The Expiration time of the AT. **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
 
 The following standard JWT fields are recommended but optional:
 - "type": It should be at least "AlastriaToken" (it is optional as it is a new addition in this artifact)
@@ -143,7 +143,7 @@ The following fields are mandatory:
 The following standard JWT fields are recommended but optional:
 - ["jti"](https://tools.ietf.org/html/rfc7519#section-4.1.7)
 - ["iat"](https://tools.ietf.org/html/rfc7519#section-4.1.6)
-- ["exp"](https://tools.ietf.org/html/rfc7519#section-4.1.4)
+- ["exp"](https://tools.ietf.org/html/rfc7519#section-4.1.4) **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
 - ["nbf"](https://tools.ietf.org/html/rfc7519#section-4.1.5)
 
 Alastria Session payload example:
@@ -178,7 +178,7 @@ The following fields are mandatory:
 The following standard JWT fields are recommended but optional:
 - ["jti"](https://tools.ietf.org/html/rfc7519#section-4.1.7)
 - ["iat"](https://tools.ietf.org/html/rfc7519#section-4.1.6)
-- ["exp"](https://tools.ietf.org/html/rfc7519#section-4.1.4)
+- ["exp"](https://tools.ietf.org/html/rfc7519#section-4.1.4) **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
 - ["nbf"](https://tools.ietf.org/html/rfc7519#section-4.1.5)
 
 Alastria Identity Creation payload examples:
@@ -225,7 +225,7 @@ The following fields are mandatory:
 The following standard JWT fields are recommended but optional:
 - ["jti"](https://tools.ietf.org/html/rfc7519#section-4.1.7)
 - ["iat"](https://tools.ietf.org/html/rfc7519#section-4.1.6)
-- ["exp"](https://tools.ietf.org/html/rfc7519#section-4.1.4)
+- ["exp"](https://tools.ietf.org/html/rfc7519#section-4.1.4) **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
 - ["nbf"](https://tools.ietf.org/html/rfc7519#section-4.1.5)
 
 Alastria Identity Recovery payload example:
