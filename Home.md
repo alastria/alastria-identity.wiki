@@ -25,19 +25,17 @@ It also includes the format for Alastria Attestations and Claim Presentations in
 ## GitHub Repositories
 The Alastria Identity project has different a layer architecture. The code is divided in different repositories.
 
-
 ![Alastria Identity Architecture](https://github.com/alastria/alastria-identity/blob/develop/docs/img/architecture.jpg)
-
 
 |Repository | URL | What it is |  
 |:--- |:--- |:--- |
-| alastria-wallet     |https://github.com/alastria/alastria-wallet | IONIC application for final users to manage identity and credentials|  
-| alastria-identity     |https://github.com/alastria/alastria-identity     |Smart Contracts in Solidity| 
-| alastria-identity-lib    |https://github.com/alastria/alastria-identity-lib |Typescript Library to easily interact with the alastria-identity smart contracts|
-| alastria-identity-example |https://github.com/alastria/alastria-identity-example| Example of how to interact with the libraries from alastria-identity-lib|
-| alastria-identity-entity |https://github.com/alastria/alastria-identity-entity| Example of Entity in Alastria|
-| alastria-JSON-objects |https://github.com/alastria/alastria-identity-JSON-objects| Alastria Model Objects and Artifacts|
-| alastriaID-truffle-contracts | https://github.com/alastria/temp-alastriaID-truffle-contracts | Alastria Smart Contracts |
+| alastria-wallet |https://github.com/alastria/alastria-wallet | IONIC application for final users to manage identity and credentials |  
+| alastria-identity |https://github.com/alastria/alastria-identity |Smart Contracts in Solidity | 
+| alastria-identity-lib |https://github.com/alastria/alastria-identity-lib |Typescript Library to easily interact with the alastria-identity smart contracts |
+| alastria-identity-example |https://github.com/alastria/alastria-identity-example | Example of how to interact with the libraries from alastria-identity-lib |
+| alastria-identity-entity |https://github.com/alastria/alastria-identity-entity | Example of Entity in Alastria |
+| alastria-JSON-objects |https://github.com/alastria/alastria-identity-JSON-objects | Alastria Model Objects and Artifacts |
+| alastriaID-truffle-contracts | https://github.com/alastria/alastriaID-truffle-contracts | Alastria Smart Contracts |
 
 
 ## User Experience
@@ -54,8 +52,8 @@ We are a SCRUM team. This is our story mapping and our tools.
 |Tool | What | URL |
 |:--- |:---  |:--- |
 |Github|User Stories|https://github.com/orgs/alastria/projects/1|
-|Slack |Real-Time Chat|https://alastria.slack.com
-|Confluence|Mettings  |https://alastria.atlassian.net/wiki/spaces/ALASTRIAID/)
+|Slack|Real-Time Chat|https://alastria.slack.com|
+|Confluence|Mettings|https://alastria.atlassian.net/wiki/spaces/ALASTRIAID/|
 
 |Tool (legacy) | What | URL |
 |:--- |:---  |:--- |
