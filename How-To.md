@@ -1,6 +1,6 @@
 # Alastria Smart Contracts deployment explained
 
-In the "Working with the Library, Smart Contracts and Examples WIP" section you can learn what to do to deploy all the contracts in the Alastria Identity Ecosystem. In this section we will explain why things are done this way as a more newbie friendly explanation.
+In the "Working with the Library, Smart Contracts and Examples WIP" section you can learn what to do to deploy all the contracts in the Alastria Identity Ecosystem. In this section we will explain why things are done this way in a newbie-friendly way.
 
 ## Deployment using Truffle
 Truffle is a Smart Contract testing framework and it makes the deployment proccess easier too. For truffle to work we have to edit the truffle.js config file to suit our environment. This is the truffle.js file mentioned in the other section:
