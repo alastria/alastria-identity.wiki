@@ -81,15 +81,19 @@ The components specific to the Alastria DID are the following:
 
 * **"ala"**: specifies that this is a DID for Alastria.
 
-* **network**: specifies the underlying technology for the specific Alastria network. The mechanisms and algorithms used to resolve and manage DID documents can be very different across technologies, so this component tells application developers what algorithm to use for a given DID instance. The current value for this component is "**quor**" for the Quorum-based networks, but it is expected that a network using “**fabr**” will be added soon. Other values will be added as Alastria ID is implemented on top of other technologies.
+* **network**: specifies the underlying technology for the specific Alastria network. The mechanisms and algorithms used to resolve and manage DID documents can be very different across technologies, so this component tells application developers what algorithm to use for a given DID instance. The current value for this component is "**quor**" for the Quorum-based network, "**besu**" for the Besu-based one, but it is expected that a network using “**fabr**” will be added soon. Other values will be added as Alastria ID is implemented on top of other technologies.
 
-* **net-id**: defines the specific Alastria blockchain network instance. Currently the only value accepted is "**testnet1**".
+* **net-id**: defines the specific Alastria blockchain network instance. Currently, the accepted valures are "**redT**" and "*redB*".
 
 Example DIDs can be:
 
 For the current Red T, based on Quorum:
 
-**_"did:ala:quor:redt:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1"_**
+**_"did:ala:quor:redT:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1"_**
+
+For the current Red B, based on Besu:
+
+**_"did:ala:quor:redB:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1"_**
 
 For a possible Hyperledger Fabric testnet:
 
@@ -161,7 +165,7 @@ The "id" of the “publicKey” has two components:
 ```javascript
 {
   "@context": "https://w3id.org/did/v1",
-  "id": "did:ala:quor:testnet1:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
+  "id": "did:ala:quor:redT:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
   "publicKey": [{
     "id": "did:ala:quor:testnet1:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1#keys-1",
     "type": ["CryptographicKey", "EcdsaKoblitzPublicKey"],
@@ -179,7 +183,7 @@ The DID Document resolution process describes how to obtain the DID Document ass
 
 In Alastria, the process is basically the following:
 
-1. From the DID, determine the type of network (Quorum or Fabric), and the specific instance (Testnet1, for example).
+1. From the DID, determine the type of network (Quorum or Fabric), and the name of the Network.
 
 2. Use the DID to obtain the associated public key using the "**AlastriaPublicKeyRegistry**" Smart Contract.
 
@@ -528,7 +532,7 @@ We are going to use an example payload for a Presentation Request to explain its
 ```javascript
 {
   "jti": "metrovacesa/alastria/presentationrequest/7864",
-  "iss": "did:alastria:quorum:testnet1:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
+  "iss": "did:alastria:quorum:redT:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1",
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
