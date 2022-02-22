@@ -13,14 +13,14 @@ We work with the Alastria Standards Commission, which actively participates in a
 
 To understand Alastria Id model and proposal we recommend to read at least the main presentation: Alastria_Id_2019_06_11_EN.pdf, the [most current Alastria Id proposal overview](https://portal.r2docuo.com/alastria/document?L3110FC15F) and [this technical presentation](https://portal.r2docuo.com/alastria/document?L097EBB43D).
 
-To get into the model details, we suggest to read [Alastria ID flows](https://github.com/alastria/alastria-identity/wiki/Alastria-ID-flows) defining Alastria ID related actions, before going deep in all the information, code, test, etc. available on the GitHub. You can also find the specification of the [objects](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification-(Quorum-version)) and [artifacts](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions) Both technical schemas are published in https://alastria.github.io/identity/credentials/v1 and https://alastria.github.io/identity/artifacts/v1
+To get into the model details, we suggest to read [Alastria ID flows](https://github.com/alastria/alastria-identity/wiki/Alastria-ID-flows) defining Alastria ID related actions, before going deep in all the information, code, test, etc. available on the GitHub. You can also find the specification of the [objects](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification) and [artifacts](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions) Both technical schemas are published in https://alastria.github.io/identity/credentials/v1 and https://alastria.github.io/identity/artifacts/v1
 
 
 ### Alastria DID Method Specification
 The Alastria DID Method Specification document describes the Alastria DID Scheme and the Alastria DID Document.
 It also includes the format for Alastria Attestations and Claim Presentations in the current Alastria T network, based on GoQuorum.
 
-[Alastria DID Method Specification - Quorum](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification)
+[Alastria DID Method Specification](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification)
 
 ## GitHub Repositories
 The Alastria Identity project has different a layer architecture. The code is divided in different repositories.
@@ -64,7 +64,7 @@ We are a SCRUM team. This is our story mapping and our tools.
 
 ##  AlastriaID - MPV2
 
-AlastriaID MPV1 implementation ends in early 2020, MPV2 implementation has begun, which will feature upgradeable SmartContrats as a core part of the comprehensive solution. The deployment will be deployed out on the "T" network (GoQuorum implementation in Alastria, with more than 200 nodes), and in the near future on the "B" network (implementation of Hyperledger Besu in Alastria) and with an interoperability scheme on other networks DLT (as "H" network of Hyperledger Fabric)
+AlastriaID MPV1 implementation ends in early 2020, MPV2 implementation has begun, which will feature upgradeable SmartContrats as a core part of the comprehensive solution. The deployment will be deployed out on the "T" network (GoQuorum implementation in Alastria, with more than 200 nodes), and in the  "B" network (implementation of Hyperledger Besu in Alastria) and with an interoperability scheme on other networks DLT (as future "H" network of Hyperledger Fabric)
 
 Some utils and standars:
 * Eternal Storage Pattern from [OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-labs/tree/master/upgradeability_using_eternal_storage)
