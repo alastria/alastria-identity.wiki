@@ -238,7 +238,6 @@ An example payload for a credential of the name of a natural person is the follo
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "validUntil": 1625465044,
   "vc": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
@@ -275,13 +274,22 @@ The following is a brief description of the fields in the example credential:
 
     A **NumericDate** value is a JSON numeric value representing the number of seconds from 1970-01-01T00:00:00Z UTC until the specified UTC date/time, ignoring leap seconds. This is equivalent to the IEEE Std 1003.1,  2013 Edition [POSIX.1] definition "Seconds Since the Epoch", in which each day is accounted for by exactly 86400 seconds, other than that non-integer values can be represented.  See RFC 3339 [RFC3339] for details regarding date/times in general and UTC in particular.
 
-* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (credential) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field. **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
+* **"exp"** (Expiration time): [OPTIONAL] **2022/03/01 Reversion from previous agreement.** 
+Due to the fact that W3C uses "expirationDate" property for the expression of credential expiration information, as stated at:  
+[https://www.w3.org/TR/vc-data-model/#expiration](https://www.w3.org/TR/vc-data-model/#expiration)
+It is clearly a property of functional propose. W3C then adds a note: 
+_It is expected that the next version of this specification will add the validUntil property in a way that deprecates, but preserves backwards compatability with the expirationDate property. Implementers are advised that the validUntil property is reserved and its use for any other purpose is discouraged._
 
-    Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
+   And finally at [https://www.w3.org/TR/vc-data-model/#jwt-encoding](https://www.w3.org/TR/vc-data-model/#jwt-encoding) it notes:
+_exp MUST represent the expirationDate property, encoded as a UNIX timestamp (NumericDate)._
+
+   Due to this the Alastria ID Architecture group decided that _valid_until_ field would be removed and _exp_ will adopt the W3C meaning of credential information validity.
+
+   Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
 * "**nbf**" (Not Before): [OPTIONAL] The "nbf" (not before) field identifies the time before which the JWT (credential) MUST NOT be accepted for processing. The processing of the "nbf" field requires that the current date/time MUST be after or equal to the not-before date/time listed in the "nbf" field. Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
-* "**validUntil**" (ValidUntil): [OPTIONAL] This field marks the limit of validity of the -functional- data in the object.
+* "**validUntil**" (ValidUntil): [REMOVED] **2022/03/01 Reversion from previous agreement. See _exp_ above.** 
 
 * **"vc"**: [REQUIRED] It is the structure that contains the actual credential data.
 
@@ -308,7 +316,6 @@ Note that the "**jti**" fields are different, identifying different credentials.
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "validUntil": 1625465044,
   "vc": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
@@ -337,7 +344,6 @@ Note that the "**jti**" fields are different, identifying different credentials.
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "validUntil": 1625465044,
   "vc": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
@@ -438,7 +444,6 @@ Many of the fields in the JWT payload of a presentation are the same as in a ver
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "validUntil": 1625465044,
   "jtipr": "metrovacesa/alastria/presentationrequest/7864",
   "vp": {
     "@context": [
@@ -465,13 +470,22 @@ The following is a brief description of the fields in the example Presentation:
 
 * **"iat"** (Issued at): [REQUIRED] Identifies the time at which the JWT (that is, the presentation) was issued. This field can be used to determine the age of the presentation.  Its value MUST be a number containing a NumericDate value.
 
-* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (presentation) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field. **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
+* **"exp"** (Expiration time): [OPTIONAL] **2022/03/01 Reversion from previous agreement.** 
+Due to the fact that W3C uses "expirationDate" property for the expression of credential expiration information, as stated at:  
+[https://www.w3.org/TR/vc-data-model/#expiration](https://www.w3.org/TR/vc-data-model/#expiration)
+It is clearly a property of functional propose. W3C then adds a note: 
+_It is expected that the next version of this specification will add the validUntil property in a way that deprecates, but preserves backwards compatability with the expirationDate property. Implementers are advised that the validUntil property is reserved and its use for any other purpose is discouraged._
 
-    Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
+   And finally at [https://www.w3.org/TR/vc-data-model/#jwt-encoding](https://www.w3.org/TR/vc-data-model/#jwt-encoding) it notes:
+_exp MUST represent the expirationDate property, encoded as a UNIX timestamp (NumericDate)._
+
+   Due to this the Alastria ID Architecture group decided that _valid_until_ field would be removed and _exp_ will adopt the W3C meaning of credential information validity.
+
+   Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
 * "**nbf**" (Not Before): [OPTIONAL] The "nbf" (not before) field identifies the time before which the JWT (presentation) MUST NOT be accepted for processing. The processing of the "nbf" field requires that the current date/time MUST be after or equal to the not-before date/time listed in the "nbf" field. Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
-* "**validUntil**" (ValidUntil): [OPTIONAL] This field marks the limit of validity of the -functional- data in the object.
+* "**validUntil**" (ValidUntil): [REMOVED] **2022/03/01 Reversion from previous agreement. See _exp_ above.**
 
 * "**jtipr**" (jti of related Presentation Request): [OPTIONAL] This is a field that links this presetation to the originally sent presentation request (using that Presentation Request's jti).
 
@@ -536,9 +550,8 @@ We are going to use an example payload for a Presentation Request to explain its
   "iat": 1525465044,
   "exp": 1530735444,
   "nbf": 1525465044,
-  "validUntil": 1625465044,
-  "cbu": "https://www.metrovacesa.com/alastria/presentation?jtipr=7864"
-
+  "cbu": "https://www.metrovacesa.com/alastria/presentation?jtipr=7864",
+  "p_exp": 1630735444,
   "pr": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
@@ -582,13 +595,26 @@ The following is a brief description of the fields in the example Presentation R
 
     A **NumericDate** value is a JSON numeric value representing the number of seconds from 1970-01-01T00:00:00Z UTC until the specified UTC date/time, ignoring leap seconds. This is equivalent to the IEEE Std 1003.1,  2013 Edition [POSIX.1] definition "Seconds Since the Epoch", in which each day is accounted for by exactly 86400 seconds, other than that non-integer values can be represented.  See RFC 3339 [RFC3339] for details regarding date/times in general and UTC in particular.
 
-* **"exp"** (Expiration time): [OPTIONAL] The "exp" (expiration time) field identifies the expiration time on or after which the JWT (Presentation Request) MUST NOT be accepted for processing.  The processing of the "exp" field requires that the current date/time MUST be before the expiration date/time listed in the "exp" field. **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
+* **"exp"** (Expiration time): [OPTIONAL] **2022/03/01 Reversion from previous agreement.** 
+Due to the fact that W3C uses "expirationDate" property for the expression of credential expiration information, as stated at:  
+[https://www.w3.org/TR/vc-data-model/#expiration](https://www.w3.org/TR/vc-data-model/#expiration)
+It is clearly a property of functional propose. W3C then adds a note: 
+_It is expected that the next version of this specification will add the validUntil property in a way that deprecates, but preserves backwards compatability with the expirationDate property. Implementers are advised that the validUntil property is reserved and its use for any other purpose is discouraged._
+
+   And finally at [https://www.w3.org/TR/vc-data-model/#jwt-encoding](https://www.w3.org/TR/vc-data-model/#jwt-encoding) it notes:
+_exp MUST represent the expirationDate property, encoded as a UNIX timestamp (NumericDate)._
+
+   Due to this the Alastria ID Architecture group decided that _valid_until_ field would be removed and _exp_ will adopt the W3C meaning of credential information validity.
+
+   Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
 * "**nbf**" (Not Before): [OPTIONAL] The "nbf" (not before) field identifies the time before which the JWT (credential) MUST NOT be accepted for processing. The processing of the "nbf" field requires that the current date/time MUST be after or equal to the not-before date/time listed in the "nbf" field. Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
-* "**validUntil**" (ValidUntil): [OPTIONAL] This field marks the limit of validity of the -functional- data in the object.
+* "**validUntil**" (ValidUntil): [REMOVED] **2022/03/01 Reversion from previous agreement. See _exp_ above.** 
 
     Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
+
+* "**p_exp**" (Presentation requested expiration): [OPTIONAL] this new field for the Presentation Requests, it contains the suggested _exp_ for the presentation corresponding to this Presentation Request.
 
 * "**procHash**" (Process Hash): [REQUIRED] The hash of an external document describing the intended purpose of the data that the service provider is requesting. This hash links the presentation to a specific Business Process Name & Description.
 
