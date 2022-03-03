@@ -614,7 +614,7 @@ _exp MUST represent the expirationDate property, encoded as a UNIX timestamp (Nu
 
     Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
-* "**p_exp**" (Presentation requested expiration): [OPTIONAL] this new field for the Presentation Requests, it contains the suggested _exp_ for the presentation corresponding to this Presentation Request.
+* "**p_exp**" (Presentation requested expiration): [OPTIONAL] this new field for the Presentation Requests, it contains the suggested expiration date (exp field) to be used by the corresponding presentation in response to this Presentation Request.
 
 * "**procHash**" (Process Hash): [REQUIRED] The hash of an external document describing the intended purpose of the data that the service provider is requesting. This hash links the presentation to a specific Business Process Name & Description.
 
