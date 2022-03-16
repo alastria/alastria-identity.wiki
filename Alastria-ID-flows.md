@@ -108,7 +108,7 @@ The JSON response schema sent by the entity depends on the user story:
 }
 ```
 
-The JSON contains the JWT with the presentation request.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The JSON contains the JWT with the presentation request.
 
 # Identity and Private Keys recovery
 
