@@ -79,6 +79,7 @@ In these cases, the wallet will receive an _Alastria Token (AT)_ from the entity
 
 Once the entity verifies and validates the AS, it will send the wallet a JSON with the required credentials or presentation request.
 
+([Link to the diagram](https://github.com/alastria/alastria-identity/blob/master/docs/diagrams/alastria_tiny_url_v1.png))
 ![alastria_tiny_url_v1](https://user-images.githubusercontent.com/55946462/158570392-7f3c1ebd-1d08-4596-9f7c-8dbc29bb8687.png)
 
 The JSON response schema sent by the entity depends on the user story:
