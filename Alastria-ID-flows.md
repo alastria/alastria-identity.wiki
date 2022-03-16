@@ -62,6 +62,54 @@ The subject must **always** be in **status E** having both, Alastria ID and link
 |:-|:-|:---------| :--|:--:|
 |US-3.1 Alastria ID Identity Recovery |US-3.1| Alastria ID - Identity Recovery | [Link](https://github.com/alastria/alastria-identity/blob/develop/docs/img/US-3.1%20Alastria%20ID%20Identity%20Recovery.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#us-31-identity-recovery)|
 
+### 4. Alastria ID end of life(US-4.x)
+_Out of MVP scope_
+
+### 5. Subprocedures
+
+#### 5.1 TinyURL Subprocedure
+
+A TinyURL will be used in those scenarios where the JWT token would be too big to show as a QR code / deeplink. In Alastria this corresponds to the following user stories:
+
+* [2.2.1 Credential Issuance](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.2.1%20Credential%20Issuance.png)
+
+* [2.3.1.1 Presentation Request](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.3.1.1%20Presentation%20Request.png)
+
+In these cases, the wallet will receive an _Alastria Token (AT)_ from the entity. Once the wallet has verified the AT, it will need to sign and send an Alastria Session (AS) to the specific entity’s endpoint defined by the **CBU parameter inside** the AT. 
+
+Once the entity verifies and validates the AS, it will send the wallet a JSON with the required credentials or presentation request.
+
+![alastria_tiny_url_v1](https://user-images.githubusercontent.com/55946462/158570392-7f3c1ebd-1d08-4596-9f7c-8dbc29bb8687.png)
+
+The JSON response schema sent by the entity depends on the user story:
+
+* 2.2.1 Credential Issuance:
+
+```javascript
+ {
+    "verifiableCredential":[
+       "eyJ0eXAgs...",
+       "eyJ2c3Rga...",
+       (…)
+    ]
+ }
+```
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The JSON contains a list of verifiableCredentials. This is defined in [**3.4 Multiple Credentials**](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification/e5c7328b82e566fed6818cfd42ed5d37f6a5a201#34-multiple-credentials)
+
+* 2.3.1.1 Presentation Request:
+
+```javascript
+{
+   “presentationRequest":[
+      "eyJ0eXA...",
+      (…)
+    ]
+}
+```
+
+The JSON contains the JWT with the presentation request.
+
 # Identity and Private Keys recovery
 
 ## Control keys replacement while having current keys
@@ -95,7 +143,3 @@ In case of loss of the private key, the identity manager is able to reset the li
 It is possible that this replacement can be made by a set of 3 or more issuers previously selected by the user from the whitelist of issuers. FNMT participation in Alastria may expand to other processes.
 
 This way the identity is recovered but all the credentials are lost if there is no external backup
-
-
-### 4. Alastria ID end of life(US-4.x)
-_Out of MVP scope_
