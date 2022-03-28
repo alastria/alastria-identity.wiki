@@ -67,49 +67,9 @@ _Out of MVP scope_
 
 ### 5. Subprocedures
 
-#### 5.1 TinyURL Subprocedure
-
-A TinyURL will be used in those scenarios where the JWT token would be too big to show as a QR code / deeplink. In Alastria this corresponds to the following user stories:
-
-* [2.2.1 Credential Issuance](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.2.1%20Credential%20Issuance.png)
-
-* [2.3.1.1 Presentation Request](https://github.com/alastria/alastria-identity/blob/master/docs/img/US-2.3.1.1%20Presentation%20Request.png)
-
-In these cases, the wallet will receive an _Alastria Token (AT)_ from the entity. Once the wallet has verified the AT, it will need to sign and send an Alastria Session (AS) to the specific entity’s endpoint defined by the **CBU parameter inside** the AT. 
-
-Once the entity verifies and validates the AS, it will send the wallet a JSON with the required credentials or presentation request.
-
-([Link to the diagram](https://github.com/alastria/alastria-identity/blob/master/docs/diagrams/alastria_tiny_url_v1.png))
-![alastria_tiny_url_v1](https://user-images.githubusercontent.com/55946462/158570392-7f3c1ebd-1d08-4596-9f7c-8dbc29bb8687.png)
-
-The JSON response schema sent by the entity depends on the user story:
-
-* 2.2.1 Credential Issuance:
-
-```javascript
- {
-    "verifiableCredential":[
-       "eyJ0eXAgs...",
-       "eyJ2c3Rga...",
-       (…)
-    ]
- }
-```
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The JSON contains a list of verifiableCredentials. This is defined in [**3.4 Multiple Credentials**](https://github.com/alastria/alastria-identity/wiki/Alastria-DID-Method-Specification/e5c7328b82e566fed6818cfd42ed5d37f6a5a201#34-multiple-credentials)
-
-* 2.3.1.1 Presentation Request:
-
-```javascript
-{
-   “presentationRequest":[
-      "eyJ0eXA...",
-      (…)
-    ]
-}
-```
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The JSON contains the JWT with the presentation request.
+||| Subprocedures | UML Sequence Diagram|Detail|
+|:-|:-|:---------| :--|:--:|
+|US-5.1 TinyURL subprocedure |US-5.1| Alastria ID - TinyURL | [Link](https://user-images.githubusercontent.com/55946462/158570392-7f3c1ebd-1d08-4596-9f7c-8dbc29bb8687.png)|[Link](https://github.com/alastria/alastria-identity/wiki/Artifacts-and-User-Stories-Definitions#51-tinyurl-subprocedure)|
 
 # Identity and Private Keys recovery
 
