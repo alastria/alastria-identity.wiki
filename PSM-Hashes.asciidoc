@@ -16,7 +16,7 @@
 
 
 == Introduction: the life cycle of a Credential/Presentation
-The lyfe cycle of Verifiable Credentials (VC) and Verifiable Presentations (VP) should be registered on the blockchain to have digital evidences of the state changes the VC/VP has passed trough. This recording should be done in a privacy preserving way at different levels. As we have seen in the model and interaction definition, VC and VP are sent directly from the Issuer to the Subject (VC) or from the Subject to the Service Provider (VP), so no personal information is exposed.
+The life cycle of Verifiable Credentials (VC) and Verifiable Presentations (VP) should be registered on the blockchain to have digital evidences of the state changes the VC/VP has passed trough. This recording should be done in a privacy preserving way at different levels. As we have seen in the model and interaction definition, VC and VP are sent directly from the Issuer to the Subject (VC) or from the Subject to the Service Provider (VP), so no personal information is exposed.
 
 Recording the state changes does not expose the content of the VC/VP but can potencially expose the relationship between the different parties sharing VC/VP. This potential exposure of the relationship is what must be avoided in the implementation of a Private Metadata Sharing Mechanism that in Alastria Id is implemented using PSM Hashes.
 
