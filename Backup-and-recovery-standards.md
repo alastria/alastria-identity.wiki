@@ -1,5 +1,8 @@
 This section will hold the backup and recovery standards defined for Alastria ID wallets
 
+- **Backup and recovery version**: 1.0
+- **Last revision**: October 2022
+
 # Backup & Recovery rationale
 
 Alastria ID needs a backup and recovery that is standard between different Alastria ID compatible wallets. This enables the user the possibility to move his identity from one wallet provider to another easily.
@@ -26,6 +29,7 @@ Inside this container there will be the following folder and file structure:
   * \dids\
   * checksum_base.json
 * version.json
+* <wallet_provider_folder> _*OPTIONAL*_ 
 
 ## version.json
 
@@ -92,7 +96,76 @@ This file will reference all the keystores matching them with the user's DIDs, a
 >    ]
 > }
 
-## <center>**WORK IN PROGRESS** THIS PAGE IS UNDER CONSTRUCTION AND IS NOT FINISHED </center>
+The keystore files being referenced here will be placed at this level.
 
+## \alastria\keystores\
 
+This folder contains the dids.json file that contains the user DIDs.
 
+###  dids.json
+
+This file contains an array of the different Alastria DIDs the user possesses. The proposed JSON structure is:
+
+> {
+>    "dids":[
+>       {
+>          "did":"did:ala:....",
+>          "active":true,
+>          "revoked":false
+>       },
+>       {
+>          "did":"did:ala:....",
+>          "active":true,
+>          "revoked":false
+>       }
+>    ]
+> }
+
+## \alastria\credentials\
+
+This folder contains all the user's credentials inside credentials.json
+
+###  credentials.json
+
+It consists of an array of all the different credentials tied to the user DID's. The proposed JSON structure is:
+
+> {
+>    "credentials":[
+>       {
+>          "did":"did:ala:....",
+>          "jwt":"…"
+>       },
+>       {
+>          "did":"did:ala:....",
+>          "jwt":"…"
+>       }
+>    ]
+> }
+
+## \alastria\presentation\
+
+Like the credential folder, it contains all the presentation the user has done. 
+
+###  presentations.json
+
+The file has an array of the presentations tied to each DID. The proposed JSON structure is:
+
+> {
+>    “presentations":[
+>       {``
+>          "did":"did:ala:....",
+>          "jwt":"…"``
+>       },
+>       {
+>          "did":"did:ala:....",
+>          "jwt":"…"
+>       }
+>    ]
+> }
+
+## \<wallet_provider_name>
+
+This backup methods adds the possibility for each wallet provider to create their own custom recovery method inside this folder. Each wallet provider can use this folder to include other configuration options or to make a customized backup and recovery for their own wallet. 
+With this folder if the backup and recovery is made with the same wallet provider, the user does not also recover their identity, credentials, and presentation but their own wallet configuration.
+ 
+**Note: This folder is optional and if present, will be ignored by other wallet providers.**
