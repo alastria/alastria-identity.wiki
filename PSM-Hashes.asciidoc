@@ -65,7 +65,7 @@ The same applies to Presentations:
 Is calculated from the concatenation of the Credential and the Issuer Alastria DID.
 
 That is: +
-IssuerCredentialHash == hash (Credential & IssuerAlastriaDID)
+IssuerCredentialHash == hash (Signed Credential & IssuerAlastriaDID)
 
 Graphically, the IssuerCredentialHash calculation is depicted in the image:
 
@@ -75,7 +75,7 @@ image::https://github.com/alastria/alastria-identity/blob/master/docs/img/Subjec
 Is calculated from the concatenation of the Credential and the Subject Alastria DID.
 
 That is: +
-SubjectCredentialHash == hash (Credential & subjectAlastriaDID)
+SubjectCredentialHash == hash (Signed Credential & SubjectAlastriaDID)
 
 Graphically, the SubjectCredentialHash calculation is depicted in the image:
 
