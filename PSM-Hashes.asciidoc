@@ -85,12 +85,12 @@ image::https://github.com/alastria/alastria-identity/blob/master/docs/img/Issuer
 Is calculated from the concatenation of the Presentation and the Subject Alastria DID.
 
 That is: +
-SubjecPresentationHash == hash (Presentation & subjectAlastriaDID)
+SubjecPresentationHash == hash (Signed Presentation & SubjectAlastriaDID)
 
 === SPPresentationHash
 Is calculated from the concatenation of the Presentation and the SP Alastria DID.
 
 That is: +
-SPPresentationHash == hash (Presentation & SPAlastriaDID)
+ServiceProviderPresentationHash == hash (Signed Presentation & ServiceProviderAlastriaDID)
 
 
