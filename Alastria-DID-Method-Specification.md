@@ -298,7 +298,7 @@ _exp MUST represent the expirationDate property, encoded as a UNIX timestamp (Nu
     * "**credential subject**": [REQUIRED] The value of this attribute contains one claim related to the subject of the verifiable credential. This is defined by the following attributes: 
         * "**levelOfAssurance**": [OPTIONAL] Corresponds to the eIDAS assurance levels ("Self", “Low”, “Substantial”, “High”), plus an additional lower level “Self” for self-asserted data. The actual level depends on the entity making the credential and the process used by the entity to verify the attribute. If the field does not exist in the credential, the verifier will have to use the knowledge that it has about the issuing entity to assess the risks associating with accepting that credential.
         * "**<name>**": [REQUIRED] This contains the property of the claim related to the subject. The "<name>" refers to the type of the claim (For example, covid_test, phone_number). It will be followed by the actual claim that can be single-valued or multi-valued. If it's single-valued it will contain a string, date or time with its value. In the case of multi-valued claims, there will be a json-object containing all the different properties related to the claim. Below you can find complete examples of single and multi-valued claims.
-        * **NOTE:In multi-valued claims, the json-object cannot contain other nested multi-valued claims**
+        * ** REVOKED by Architecture decision 20230118 ** **NOTE:In multi-valued claims, the json-object cannot contain other nested multi-valued claims**
 
     * The rest of the fields correspond to the standard claim names in JWT.
 
