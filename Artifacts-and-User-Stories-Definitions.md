@@ -34,6 +34,7 @@ Header example:
           "kid":"-1909572257"}
        ]
      }
+}
 ```
 
 Valid algorithm are as follow:
