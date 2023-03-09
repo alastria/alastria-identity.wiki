@@ -86,11 +86,11 @@ The following fields are mandatory:
 - “iss”: Issuer. Alastria DID of the sender (issuer) of the AT, could be an Issuer or a Service Provider in Alastria ID model terms.
 - “gwu”: GatewayURL. Sender's url gateway, also known as "Alastria Open Access". The Wallet should store any gwu it receives along with the provider name so the user can select witch one to use.
 - “cbu”: CallbackURL. Callback URL to which subject answer (including user public key) should be addressed.
-- "ani": AlastriaNetworkId. Network Identifier of an Alastria ID compatible network
 - “iat”: IssueAt. Issuance date of the AT.
 - “exp”: ExpirationTime. The Expiration time of the AT. **2021/10/05 Clarification.** _This is a technical expiration field, it means that the object cannot be processed after the expiration date. It does not reflect the validity of the data contained in the object, if any._
 
 The following standard JWT fields are recommended but optional:
+- "@context": It should be at least "https://alastria.github.io/identity/artifacts/v1", more urls with other specifications are allowed (it is optional as it is a new addition in this artifact)
 - "type": It should be at least "AlastriaToken" (it is optional as it is a new addition in this artifact)
   - It is also possible to add the use flow for this artifact, for AT valid values are:
      - US12: Identity Creation
@@ -110,7 +110,6 @@ Alastria Token payload examples:
 "iss": ""did:ala:quor:redT:bc0..."",
 "gwu": "http://www.gateway_socio.com",
 "cbu": "http://www.backend_service_provider.com/callback",
-"ani": "1",
 "iat": 14344660338,
 "exp": 15346639338,
 "nbf": 14344660338
@@ -124,7 +123,6 @@ Alastria Token payload examples:
   "cbu": "http://url/loginAID",
   "iss": "did:ala:quor:redT:3235c170482ff9ca250fb2a3b83468cb605f6a4c",
   "exp": 1587799104319,
-  "ani": "redT",
   "iat": 1587712704319,
   "jti": "ze298y42sba",
   "mfau": "http://url/mfa_server"
