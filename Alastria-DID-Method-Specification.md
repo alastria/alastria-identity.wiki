@@ -552,6 +552,7 @@ We are going to use an example payload for a Presentation Request to explain its
   "nbf": 1525465044,
   "cbu": "https://www.metrovacesa.com/alastria/presentation?jtipr=7864",
   "p_exp": 1630735444,
+  "p_exp_delta": 86400,
   "pr": {
     "@context": [
       "https://www.w3.org/2018/credentials/v1",
@@ -614,9 +615,9 @@ _exp MUST represent the expirationDate property, encoded as a UNIX timestamp (Nu
 
     Implementers MAY provide for some small leeway, usually no more than a few minutes, to account for clock skew.  Its value MUST be a number containing a NumericDate value.
 
-* "**p_exp**" (Presentation requested expiration): [OPTIONAL] this new field for the Presentation Requests, it contains the suggested expiration date (exp field) to be used by the corresponding presentation in response to this Presentation Request.
+* "**p_exp**" (Presentation requested expiration): [OPTIONAL] this new field for the Presentation Requests, it contains the suggested expiration date (exp field) to be used by the corresponding presentation in response to this Presentation Request. This shouldn't be use in conjunction to p_exp_delta.
 
-* "**p_exp_delta**" (Presentation requested expiration): [OPTIONAL] this new field for the Presentation Requests, represents a delta value, which wallets can take and use to calculate the expiration date of the presentation in response to this Presentation Request.
+* "**p_exp_delta**" (Presentation requested expiration delta): [OPTIONAL] this new field for the Presentation Requests, represents a delta value, which wallets can take and use to calculate the expiration date of the presentation in response to this Presentation Request. The calculus would be current datetime + p_exp_delta. This shouldn't be used in conjunction to p_exp.
 
 * **"pr"**: [REQUIRED] It is the structure that contains the actual presentation request data.
 
