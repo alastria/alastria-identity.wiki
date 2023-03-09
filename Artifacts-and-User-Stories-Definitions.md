@@ -117,7 +117,8 @@ Alastria Token payload examples:
 ```
 ```
 {
-  "type": ["AlastriaToken","US12"]
+  "type": ["AlastriaToken","US12"],
+  "@context": ["https://alastria.github.io/identity/artifacts/v1"],
   "nbf": 1587712704319,
   "gwu": "http://url/rpc",
   "cbu": "http://url/loginAID",
