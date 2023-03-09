@@ -616,20 +616,28 @@ _exp MUST represent the expirationDate property, encoded as a UNIX timestamp (Nu
 
 * "**p_exp**" (Presentation requested expiration): [OPTIONAL] this new field for the Presentation Requests, it contains the suggested expiration date (exp field) to be used by the corresponding presentation in response to this Presentation Request.
 
-* "**procHash**" (Process Hash): [REQUIRED] The hash of an external document describing the intended purpose of the data that the service provider is requesting. This hash links the presentation to a specific Business Process Name & Description.
+* "**p_exp_delta**" (Presentation requested expiration): [OPTIONAL] this new field for the Presentation Requests, represents a delta value, which wallets can take and use to calculate the expiration date of the presentation in response to this Presentation Request.
 
-* "**procUrl**" (Process URL): [REQUIRED] The URL of an external document describing the intended purpose of the data that the service provider is receiving.
+* **"pr"**: [REQUIRED] It is the structure that contains the actual presentation request data.
 
-* "**procDesc**" (Process Description): [OPTIONAL] Short text description of the process where the credentials will be used.
+    * **"@context"**: [REQUIRED] Refers to the context of the presetnation request. This context will be an array with https://alastria.github.io/identity/credentials/v1 and also the own of W3C https://www.w3.org/2018/credentials/v1. You can add more additional urls but these two will be compulsory.
 
-* **"data"**: [REQUIRED] It is the structure (JSON Array) that contains the actual Presentation Request data items. Each item in the array specifies a different field:
-    *  **"@context"**: [REQUIRED] The context will be an array with https://alastria.github.io/identity/credentials/v1 and also the own of W3C https://www.w3.org/2018/credentials/v1. You can add more additional urls but these two will be compulsory.
     * "**type**": [REQUIRED] The type will be an array with "VerifiablePresentationRequest",  "AlastriaVerifiablePresentationRequest". More additional types can be added but these two will be mandatory.
-    * **"levelOfAssurance"**: [OPTIONAL] Corresponds to the eIDAS assurance levels ("Self", “Low”, “Substantial”, “High”), plus an additional lower level “Self” for self-asserted data. It specifies the minimum LoA for the data field which is required by the entity sending the Presentation Request. If the field is not specified, the default is "Self".
 
-    * **required**: [REQUIRED] Its value specifies if the field is compulsory (true) or optional (false).
+    * "**procHash**" (Process Hash): [REQUIRED] The hash of an external document describing the intended purpose of the data that the service provider is requesting. This hash links the presentation to a specific Business Process Name & Description.
 
-    * **field_name**: [REQUIRED] The name of the required field, as defined in the ontology specified in **@context**.
+    * "**procUrl**" (Process URL): [REQUIRED] The URL of an external document describing the intended purpose of the data that the service provider is receiving.
+
+    * "**procDesc**" (Process Description): [OPTIONAL] Short text description of the process where the credentials will be used.
+
+    * **"data"**: [REQUIRED] It is the structure (JSON Array) that contains the actual Presentation Request data items. Each item in the array specifies a different field:
+        *  **"@context"**: [REQUIRED] Refers to the context of the requested credentials. This context will be an array with https://alastria.github.io/identity/credentials/v1 and also the own of W3C https://www.w3.org/2018/credentials/v1. You can add more additional urls but these two will be compulsory.
+        
+        * **"levelOfAssurance"**: [OPTIONAL] Corresponds to the eIDAS assurance levels ("Self", “Low”, “Substantial”, “High”), plus an additional lower level “Self” for self-asserted data. It specifies the minimum LoA for the data field which is required by the entity sending the Presentation Request. If the field is not specified, the default is "Self".
+
+        * **required**: [REQUIRED] Its value specifies if the field is compulsory (true) or optional (false).
+
+        * **field_name**: [REQUIRED] The name of the required field, as defined in the ontology specified in **@context**.
 
 
 ## 5.3. Presentation Request Signature
