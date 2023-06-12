@@ -369,3 +369,52 @@ The JSON response schema sent by the entity depends on the user story:
 ```
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The JSON contains the JWT with the presentation request.
+
+## 5.2 Deeplink Subprocedure
+
+A deeplink is utilized in situations where there is a requirement to transmit a JWT (JSON Web Token) and employing a QR code is not feasible. One such example is when a mobile application intends to send a JWT to a wallet located within the same device. Deep links have been defined for all of Alastria's US:
+
+* Create AlastriaID:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The create Alastria ID deeplink will have the following structure:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**walletapp://alastria.com/createAI?alastriaToken=** 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Followed by the Alastria Token JWT. For example: 
+```html
+walletapp://alastria.com/createAI?alastriaToken=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NksifQ.eyJpc3MiOiJkaWQ6YWxhOnF1b3I6cmVkVDoyMjZiZDY1NjBhOTgzMDdmNzNiNDcwMDM5NjU2ZjkwZmFlZjMwMzU4IiwiZ3d1IjoiaHR0cDovLzYzLjMzLjIwNi4xMTEvcnBjIiwiY2J1IjoiaHR0cDovLzM0LjI0NC40Ny4yMzM6MTAwMTAvdjEvZW50aXR5L2FsYXN0cmlhL2RpZCIsImlhdCI6MTU4ODYxNTkyNiwiYW5pIjoicmVkVCIsIm5iZiI6MTU4ODYxNTkyNSwiZXhwIjoxNTg4NjE2NTI1LCJqdGkiOiJvcHZjaGgycnAybCJ9.M6Rj89uvL7MAn96qXXUdCSVquL2Mv7ObuuO8qGYra1mPEae-jPlZOCdzrO0xFbAwbs3WtWhJkGkfPPwNfr8Lhw
+```
+
+* Login:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The loging deeplink will have the following structure:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**walletapp://alastria.com/login?alastriaToken=** 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Followed by the Alastria Token JWT. For example: 
+```html
+walletapp://alastria.com/login?alastriaToken=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NksifQ.eyJpc3MiOiJkaWQ6YWxhOnF1b3I6cmVkVDoyMjZiZDY1NjBhOTgzMDdmNzNiNDcwMDM5NjU2ZjkwZmFlZjMwMzU4IiwiZ3d1IjoiaHR0cDovLzYzLjMzLjIwNi4xMTEvcnBjIiwiY2J1IjoiaHR0cDovLzM0LjI0NC40Ny4yMzM6MTAwMTAvdjEvZW50aXR5L2FsYXN0cmlhL2FsYXN0cmlhU2Vzc2lvbiIsImlhdCI6MTU4ODYxNTg2MiwiYW5pIjoicmVkVCIsIm5iZiI6MTU4ODYxNTg2MiwiZXhwIjoxNTg4NjE2NDYyLCJqdGkiOiJpZWFoZ3U4eGd6In0.n4dIcuFhSHRH5UJUMvvab1VohZ7m7QJ39R1B6LCk-TWxyfPy2p4O21N1uN7AB5GHlFUfXBXJna1BbBYgDWsojA
+```
+
+* Create credentials:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The deeplink to send credentials to the wallet will have the following structure:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**walletapp://alastria.com/createCredentials?credentials=** 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Followed by the Alastria Token JWT. For example: 
+```html
+walletapp://alastria.com/createCredentials?credentials=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NksiLCJraWQiOiJkaWQ6YWxhOnF1b3I6cmVkVDo4ZjQ0MDA0OWNiYmU1YzZiYzllZmY0NjM2OWY5MDkxZjFkODEzMzNjI2tleXMtMSJ9.eyJqdGkiOiIyNnhxNWRjbXRjeWkiLCJpc3MiOiJkaWQ6YWxhOnF1b3I6cmVkVDo4ZjQ0MDA0OWNiYmU1YzZiYzllZmY0NjM2OWY5MDkxZjFkODEzMzNjIiwic3ViIjoiZGlkOmFsYTpxdW9yOnJlZFQ6NTVlZGVmZDkyOTUwYmI0MTM0MDU0OTcyYWNmNWI3YTBlZWM2MzA4MSIsImlhdCI6MTU5MTg4NDQ5MCwiZXhwIjoxNTkxOTcwODg5NTYzLCJuYmYiOjE1OTE4ODQ0ODk1NjMsInZjIjp7IkBjb250ZXh0IjpbImh0dHBzOi8vd3d3LnczLm9yZy8yMDE4L2NyZWRlbnRpYWxzL3YxIiwiSldUIl0sInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJBbGFzdHJpYUV4YW1wbGVDcmVkZW50aWFsIl0sImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImxldmVsT2ZBc3N1cmFuY2UiOjMsImZ1bGxuYW1lIjoiRGFuaWVsIGRlIGxhIFNvdGEifX19.BUjRebmKRNI1O_mlzF0aZfu-QFR3B-W2-85yA1zuu5GBBgxe6Khza35sukYNvNuqQ3ky1YfvlRxDjZXKWhQJBA
+```
+
+* Create presentation:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The deeplink to send the presentation request to the wallet will have the following structure:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**walletapp://alastria.com/createPresentations?alastriaToken=** 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Followed by the Alastria Token JWT. For example: 
+```html
+walletapp://alastria.com/createPresentations?alastriaToken=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NksiLCJraWQiOiJkaWQ6YWxhOnF1b3I6cmVkVDo4ZjQ0MDA0OWNiYmU1YzZiYzllZmY0NjM2OWY5MDkxZjFkODEzMzNjI2tleXMtMSJ9.eyJqdGkiOiJrY3VvYzExa3k4byIsImlzcyI6ImRpZDphbGE6cXVvcjpyZWRUOjhmNDQwMDQ5Y2JiZTVjNmJjOWVmZjQ2MzY5ZjkwOTFmMWQ4MTMzM2MiLCJpYXQiOjE1OTE2MTM4OTcsImV4cCI6MTU5MTcwMDI5NzM1MCwibmJmIjoxNTkxNjEzODk3MzUwLCJjYnUiOiJodHRwOi8vMzQuMjQ0LjQ3LjIzMzoxMDAxMC92MS9lbnRpdHkvYWxhc3RyaWEvcHJlc2VudGF0aW9uIiwicHIiOnsiQGNvbnRleHQiOlsiaHR0cHM6Ly93d3cudzMub3JnLzIwMTgvY3JlZGVudGlhbHMvdjEiLCJKV1QiXSwidHlwZSI6WyJWZXJpZmlhYmxlUHJlc2VudGF0aW9uUmVxdWVzdCJdLCJwcm9jVXJsIjoiaHR0cHM6Ly93d3cudzMub3JnLzIwMTgvY3JlZGVudGlhbHMvdjEiLCJwcm9jSGFzaCI6IjB4SDM5OHNqSGQuLi5rbGRqVVluNDc1biIsImRhdGEiOlt7IkBjb250ZXh0IjoiSldUIiwibGV2ZWxPZkFzc3VyYW5jZSI6MywicmVxdWlyZWQiOnRydWUsImZpZWxkX25hbWUiOiJmdWxsbmFtZSJ9LHsiQGNvbnRleHQiOiJKV1QiLCJsZXZlbE9mQXNzdXJhbmNlIjozLCJyZXF1aXJlZCI6ZmFsc2UsImZpZWxkX25hbWUiOiJhZGRyZXNzIn1dfX0.0KKoeO6NaELwWoD0CBDYCoq_cQij-cYmKxOKr0Yj_Jp5E-svznJPrpns8sVvpeA9CNBWwwnnNvqakLO5KqvOJg
+```
+
