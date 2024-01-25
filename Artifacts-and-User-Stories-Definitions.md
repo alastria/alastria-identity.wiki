@@ -143,7 +143,7 @@ The following fields are mandatory:
   - It is also possible to add the use flow for this artifact, for AS valid values are:
      - US211: Authentication
      - US221: Credential Issuance
-     - US2311: Presentation Request
+     - US231: Present Presentation
      - US142: Legacy ID and Alastria ID vinculation
 
 - “iss”: Issuer. DID of the issuer of the Alastria Session. It is usually the subject/user in Alastria ID model.
