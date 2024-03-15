@@ -72,7 +72,7 @@ Alastria DIDs have the following format:
 ```
 did                = "did:ala:" network ":" specific-idstring
 
-network            = ("quor" / "fabr") ":" net-id
+network            = ("quor" / "fabr" / "besu") ":" net-id
 
 specific-idstring  = depends on the network, see below
 ```
@@ -93,7 +93,7 @@ For the current Red T, based on Quorum:
 
 For the current Red B, based on Besu:
 
-**_"did:ala:quor:redB:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1"_**
+**_"did:ala:besu:redB:3eabc53a851fc5039eae2146083cdc42a87aeeacf848efb9924a381cc4b2b5d1"_**
 
 For a possible Hyperledger Fabric testnet:
 
